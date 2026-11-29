@@ -20,7 +20,7 @@
     </queries>
     <permission android:name="com.fastemulator.gba.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.fastemulator.gba.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
-    <application android:allowBackup="false" android:appCategory="game" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="false" android:icon="@drawable/app_icon" android:label="@string/app_name" android:name="com.fastemulator.gba.MyApplication" android:theme="@style/Theme.AppCompat">
+    <application android:allowBackup="false" android:appCategory="game" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="false" android:icon="@drawable/app_icon" android:label="@string/app_name" android:name="com.fastemulator.gba.MyApplication" android:theme="@style/MyBoy.Theme">
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="com.fastemulator.gba.RomListActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -43,8 +43,8 @@
         </activity>
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/cheats" android:name="com.fastemulator.gba.CheatsActivity"/>
         <activity android:name="com.fastemulator.gba.EditCheatActivity"/>
-        <activity android:name="com.fastemulator.gba.SaveSlotsActivity" android:theme="@android:style/Theme.Dialog"/>
-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/select_device" android:name="com.fastemulator.gba.BluetoothDeviceListActivity" android:theme="@android:style/Theme.Dialog"/>
+        <activity android:name="com.fastemulator.gba.SaveSlotsActivity" android:theme="@style/MyBoy.Dialog"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/select_device" android:name="com.fastemulator.gba.BluetoothDeviceListActivity" android:theme="@style/MyBoy.Dialog"/>
         <activity android:label="@string/settings" android:name="com.fastemulator.gba.settings.EmulatorSettings"/>
         <activity android:name="com.fastemulator.gba.settings.KeyMappingsActivity"/>
         <activity android:label="@string/key_mappings" android:name="com.fastemulator.gba.settings.KeyProfilesActivity"/>

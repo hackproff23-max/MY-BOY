@@ -221,7 +221,7 @@
 .end method
 
 .method public p(Ljava/lang/Object;)V
-    .locals 2
+    .locals 3
 
     check-cast p1, Ljava/util/List;
 
@@ -229,11 +229,13 @@
 
     new-instance v0, Landroid/widget/ArrayAdapter;
 
-    const v1, 0x1090016
+    const v1, 0x7f0c0100
+
+    const v2, 0x1020014
 
     iget-object p0, p0, Lf90;->d:Lcom/fastemulator/gba/RomListActivity;
 
-    invoke-direct {v0, p0, v1, p1}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;ILjava/util/List;)V
+    invoke-direct {v0, p0, v1, v2, p1}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;IILjava/util/List;)V
 
     iput-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 

@@ -6989,4 +6989,5 @@
     <public type="xml" name="settings_vkeypad" id="0x7f13000f" />
     <public type="xml" name="syncadapter" id="0x7f130010" />
     <public type="xml" name="splits0" id="0x7f130011" />
+    <public type="layout" name="rom_item" id="0x7f0c0100" />
 </resources>

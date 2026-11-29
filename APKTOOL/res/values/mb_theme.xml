@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mb_bg">#ff080811</color>
+    <color name="mb_card">#ff12121f</color>
+    <color name="mb_card_border">#ff201b3d</color>
+    <color name="mb_card_pressed">#ff1a1a2e</color>
+    <color name="mb_selected">#ff2a1b55</color>
+    <color name="mb_primary">#ff813bff</color>
+    <color name="mb_secondary">#ffa56bff</color>
+    <color name="mb_text">#ffffffff</color>
+    <color name="mb_text2">#ffb4b4c8</color>
+    <color name="mb_ripple">#33813bff</color>
+
+    <style name="MyBoy.Theme" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/mb_bg</item>
+        <item name="colorPrimaryDark">@color/mb_bg</item>
+        <item name="colorAccent">@color/mb_primary</item>
+        <item name="colorControlActivated">@color/mb_primary</item>
+        <item name="colorControlHighlight">@color/mb_ripple</item>
+        <item name="android:colorBackground">@color/mb_bg</item>
+        <item name="android:windowBackground">@color/mb_bg</item>
+        <item name="android:statusBarColor">@color/mb_bg</item>
+        <item name="android:navigationBarColor">@color/mb_bg</item>
+        <item name="android:textColorPrimary">@color/mb_text</item>
+        <item name="android:textColorSecondary">@color/mb_text2</item>
+        <item name="actionBarStyle">@style/MyBoy.ActionBar</item>
+        <item name="alertDialogTheme">@style/MyBoy.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/MyBoy.FrameworkAlert</item>
+    </style>
+
+    <style name="MyBoy.ActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="background">@color/mb_bg</item>
+        <item name="titleTextStyle">@style/MyBoy.ActionBar.Title</item>
+        <item name="elevation">0.0dp</item>
+    </style>
+
+    <style name="MyBoy.ActionBar.Title" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/mb_text</item>
+        <item name="android:textSize">22.0sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MyBoy.AlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/mb_dialog_bg</item>
+        <item name="colorAccent">@color/mb_primary</item>
+        <item name="android:textColorPrimary">@color/mb_text</item>
+        <item name="android:textColorSecondary">@color/mb_text2</item>
+        <item name="buttonBarButtonStyle">@style/MyBoy.DialogButton</item>
+    </style>
+
+    <style name="MyBoy.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/mb_secondary</item>
+    </style>
+
+    <style name="MyBoy.FrameworkAlert" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/mb_dialog_bg</item>
+        <item name="android:colorAccent">@color/mb_primary</item>
+        <item name="android:textColorPrimary">@color/mb_text</item>
+        <item name="android:textColorSecondary">@color/mb_text2</item>
+    </style>
+
+    <style name="MyBoy.Dialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowBackground">@drawable/mb_dialog_bg</item>
+        <item name="colorAccent">@color/mb_primary</item>
+        <item name="colorControlActivated">@color/mb_primary</item>
+        <item name="android:textColorPrimary">@color/mb_text</item>
+        <item name="android:textColorSecondary">@color/mb_text2</item>
+    </style>
+</resources>
