@@ -24,7 +24,7 @@ jobs:
           java -jar apktool.jar if "$JAR" || true
       - name: Compilar com apktool
         run: |
-          java -jar apktool.jar b APKTOOL -o unsigned.apk --use-aapt2
+          java -jar apktool.jar b APKTOOL -o unsigned.apk
       - name: Alinhar e assinar
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
