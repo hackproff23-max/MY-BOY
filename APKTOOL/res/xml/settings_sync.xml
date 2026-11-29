@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreference app:iconSpaceReserved="false" app:key="syncOnStart" app:summary="@string/sync_on_start_summary" app:title="@string/sync_on_start" />
+    <SwitchPreference app:iconSpaceReserved="false" app:key="syncOnChanges" app:summary="@string/sync_on_changes_summary" app:title="@string/sync_on_changes" />
+</PreferenceScreen>

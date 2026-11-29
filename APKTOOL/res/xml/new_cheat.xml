@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <EditTextPreference app:iconSpaceReserved="false" app:key="cheatName" app:persistent="false" app:title="@string/cheat_name" app:useSimpleSummaryProvider="true" />
+    <ListPreference app:defaultValue="auto" app:entries="@array/cheat_type_entries" app:entryValues="@array/cheat_type_entryvalues" app:iconSpaceReserved="false" app:key="cheatType" app:persistent="false" app:title="@string/cheat_type" app:useSimpleSummaryProvider="true" />
+    <EditTextPreference app:iconSpaceReserved="false" app:key="cheatCode" app:persistent="false" app:title="@string/cheat_code" app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

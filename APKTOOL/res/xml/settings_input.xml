@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference app:fragment="com.fastemulator.gba.settings.KeyMappingsFragment" app:iconSpaceReserved="false" app:key="keyMappings" app:summary="@string/key_mappings_summary" app:title="@string/key_mappings" />
+    <Preference app:iconSpaceReserved="false" app:key="keyMappingProfiles" app:summary="@string/keymapping_profiles_summary" app:title="@string/keymapping_profiles" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableVKeypad" app:title="@string/enable_vkeypad" />
+    <Preference app:dependency="enableVKeypad" app:fragment="com.fastemulator.gba.settings.EmulatorSettings$VKeypadFragment" app:iconSpaceReserved="false" app:key="vkeypad" app:summary="@string/vkeypad_settings_summary" app:title="@string/vkeypad_settings" />
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$CartFeaturesFragment" app:iconSpaceReserved="false" app:key="cartfeatures" app:summary="@string/cart_features_summary" app:title="@string/cart_features" />
+    <ListPreference app:defaultValue="none" app:entries="@array/use_sensor_entries" app:entryValues="@array/use_sensor_entryvalues" app:iconSpaceReserved="false" app:key="useSensor" app:title="@string/use_sensor" />
+    <SeekBarPreference android:max="10" app:defaultValue="5" app:iconSpaceReserved="false" app:key="sensorSensitivity" app:title="@string/sensor_sensitivity" />
+    <Preference app:iconSpaceReserved="false" app:key="selectInputMethod" app:title="@string/select_input_method" />
+</PreferenceScreen>

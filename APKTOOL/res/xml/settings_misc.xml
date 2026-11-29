@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreference app:iconSpaceReserved="false" app:key="enableSyncNew" app:summaryOff="@string/enable_sync_summary" app:title="@string/enable_sync" />
+    <Preference app:dependency="enableSyncNew" app:fragment="com.fastemulator.gba.settings.EmulatorSettings$SyncSettingsFragment" app:iconSpaceReserved="false" app:key="syncSettings" app:title="@string/sync_settings" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableCheats" app:title="@string/enable_cheats" />
+    <CheckBoxPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="autoIPS" app:summary="@string/auto_patch_summary" app:title="@string/auto_patch" />
+    <SwitchPreference app:iconSpaceReserved="false" app:key="autoSave" app:summary="@string/auto_save_summary" app:title="@string/auto_save" />
+    <ListPreference app:defaultValue="8x" app:entries="@array/fastforward_speed_entryvalues" app:entryValues="@array/fastforward_speed_entryvalues" app:iconSpaceReserved="false" app:key="fastForwardSpeed" app:title="@string/fastforward_speed" />
+    <ListPreference app:defaultValue="toggle" app:entries="@array/fastforward_trigger_entries" app:entryValues="@array/fastforward_trigger_entryvalues" app:iconSpaceReserved="false" app:key="fastForwardTrigger" app:summary="@string/fastforward_trigger_summary" app:title="@string/fastforward_trigger" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="confirmOnClose" app:title="@string/confirm_on_close" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="fullScreenMode" app:summary="@string/full_screen_mode_summary" app:title="@string/full_screen_mode" />
+    <SwitchPreference app:defaultValue="true" app:dependency="fullScreenMode" app:iconSpaceReserved="false" app:key="fullScreenImmersive" app:summary="@string/full_screen_immersive_summary" app:title="@string/full_screen_immersive" />
+    <Preference app:iconSpaceReserved="false" app:key="importConfig" app:summary="@string/import_config_summary" app:title="@string/import_config" />
+    <Preference app:iconSpaceReserved="false" app:key="openAppFolder" app:title="@string/open_app_folder" />
+</PreferenceScreen>

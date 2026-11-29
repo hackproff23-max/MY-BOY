@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference app:defaultValue="false" app:iconSpaceReserved="false" app:key="stretchToFit" app:summary="@string/stretch_to_fit_summary" app:title="@string/stretch_to_fit" />
+    <Preference app:iconSpaceReserved="false" app:key="screenSize" app:title="@string/screen_size" />
+    <ListPreference app:defaultValue="sensor" app:entries="@array/screen_orientation_entries" app:entryValues="@array/screen_orientation_entryvalues" app:iconSpaceReserved="false" app:key="screenOrientation" app:summary="@string/screen_orientation_summary" app:title="@string/screen_orientation" />
+    <SeekBarPreference android:max="10" android:defaultValue="0" app:iconSpaceReserved="false" app:key="maxFrameSkips" app:showSeekBarValue="true" app:summary="@string/max_frame_skips_summary" app:title="@string/max_frame_skips" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableGl" app:title="@string/enable_gl" />
+    <SwitchPreference app:defaultValue="true" app:dependency="enableGl" app:iconSpaceReserved="false" app:key="linearFiltering" app:title="@string/linear_filtering" />
+    <ListPreference app:defaultValue="none" app:dependency="enableGl" app:iconSpaceReserved="false" app:key="shader" app:summary="@string/shader_summary" app:title="@string/shader" />
+</PreferenceScreen>

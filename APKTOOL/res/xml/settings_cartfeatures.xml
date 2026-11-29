@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableRumble" app:title="@string/enable_rumble" />
+    <SeekBarPreference android:max="10" app:defaultValue="5" app:iconSpaceReserved="false" app:key="gyroSensitivity" app:title="@string/gyro_sensitivity" />
+    <ListPreference app:defaultValue="user_setting" app:entries="@array/solar_emulation_entries" app:entryValues="@array/solar_emulation_entryvalues" app:iconSpaceReserved="false" app:key="solarEmulation" app:title="@string/solar_emulation" />
+    <SwitchPreference app:iconSpaceReserved="false" app:key="lockScreenOrientation" app:title="@string/lock_screen_orientation" />
+</PreferenceScreen>

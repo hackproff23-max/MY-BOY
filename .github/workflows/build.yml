@@ -1,0 +1,37 @@
+name: Build MyBoy HD APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Baixar apktool (ultima versao)
+        run: |
+          URL=$(curl -s https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar' | head -1 | cut -d '"' -f 4)
+          echo "apktool: $URL"
+          curl -L "$URL" -o apktool.jar
+      - name: Instalar framework do SDK mais novo
+        run: |
+          JAR=$(ls -d $ANDROID_HOME/platforms/android-*/android.jar | sort -V | tail -1)
+          echo "framework: $JAR"
+          java -jar apktool.jar if "$JAR" || true
+      - name: Compilar com apktool
+        run: |
+          java -jar apktool.jar b APKTOOL -o unsigned.apk --use-aapt2
+      - name: Alinhar e assinar
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -f -p 4 unsigned.apk aligned.apk
+          $BT/apksigner sign --ks keystore/myboy.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias myboy --out MyBoy-HD.apk aligned.apk
+          $BT/apksigner verify MyBoy-HD.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyBoy-HD-apk
+          path: MyBoy-HD.apk

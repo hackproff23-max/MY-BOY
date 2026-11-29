@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference app:defaultValue="auto" app:entries="@array/cpu_core_entries" app:entryValues="@array/cpu_core_entryvalues" app:iconSpaceReserved="false" app:key="cpuCore" app:title="@string/cpu_core" />
+    <SwitchPreference app:defaultValue="false" app:iconSpaceReserved="false" app:key="useBios" app:summary="@string/use_bios_summary" app:title="@string/use_bios" />
+    <SwitchPreference app:defaultValue="false" app:dependency="useBios" app:iconSpaceReserved="false" app:key="bootBios" app:summary="@string/boot_bios_summary" app:title="@string/boot_bios" />
+    <Preference app:dependency="useBios" app:iconSpaceReserved="false" app:key="biosUri" app:title="@string/bios_file" />
+    <ListPreference app:defaultValue="auto" app:entries="@array/save_type_entries" app:entryValues="@array/save_type_entryvalues" app:iconSpaceReserved="false" app:key="saveType" app:title="@string/save_type" />
+    <SeekBarPreference android:max="5" app:defaultValue="2" app:iconSpaceReserved="false" app:key="smcCheck" app:summary="@string/smc_check_summary" app:title="@string/smc_check" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="speedHack" app:title="@string/speed_hack" />
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableMosaic" app:title="@string/enable_mosaic" />
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/reset">
+        <Preference app:iconSpaceReserved="false" app:key="resetAdvancedSettings" app:title="@string/reset_advanced_settings" />
+    </PreferenceCategory>
+</PreferenceScreen>

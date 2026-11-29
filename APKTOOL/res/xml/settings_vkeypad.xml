@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference app:defaultValue="false" app:iconSpaceReserved="false" app:key="enableVibrator" app:title="@string/enable_vibrator" />
+    <SwitchPreference app:iconSpaceReserved="false" app:key="dpad4Way" app:title="@string/dpad_4way" />
+    <SwitchPreference app:iconSpaceReserved="false" app:key="abButtonPress" app:summary="@string/ab_button_press_summary" app:title="@string/ab_button_press" />
+    <SeekBarPreference android:max="10" app:defaultValue="7" app:iconSpaceReserved="false" app:key="controlsSensitivity" app:summary="@string/controls_sensitivity_summary" app:title="@string/controls_sensitivity" />
+    <SwitchPreference app:disableDependentsState="true" app:iconSpaceReserved="false" app:key="hideControls" app:title="@string/hide_controls" />
+    <SeekBarPreference android:max="10" app:defaultValue="0" app:dependency="hideControls" app:iconSpaceReserved="false" app:key="controlsTransparency" app:title="@string/controls_transparency" />
+    <Preference app:iconSpaceReserved="false" app:key="controlsLayout" app:title="@string/controls_layout" />
+    <Preference app:iconSpaceReserved="false" app:key="importControlsPng" app:summary="Escolha um PNG com o visual dos botões (reabra o jogo depois)" app:title="Importar controle PNG">
+        <intent android:targetPackage="com.fastemulator.gba" android:targetClass="com.fastemulator.gba.settings.ControleImportActivity">
+            <extra android:name="acao" android:value="importar" />
+        </intent>
+    </Preference>
+    <Preference app:iconSpaceReserved="false" app:key="exportControlsTemplate" app:summary="Salva o PNG HD padrão para você editar e importar" app:title="Salvar modelo do controle">
+        <intent android:targetPackage="com.fastemulator.gba" android:targetClass="com.fastemulator.gba.settings.ControleImportActivity">
+            <extra android:name="acao" android:value="exportar" />
+        </intent>
+    </Preference>
+    <Preference app:iconSpaceReserved="false" app:key="resetControlsPng" app:summary="Remove o PNG importado e volta ao visual HD original" app:title="Restaurar controle padrão">
+        <intent android:targetPackage="com.fastemulator.gba" android:targetClass="com.fastemulator.gba.settings.ControleImportActivity">
+            <extra android:name="acao" android:value="resetar" />
+        </intent>
+    </Preference>
+</PreferenceScreen>

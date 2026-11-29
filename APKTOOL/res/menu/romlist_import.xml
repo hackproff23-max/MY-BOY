@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/import_rom_file" android:title="@string/import_rom_file" />
+    <item android:id="@id/import_rom_folder" android:title="@string/import_rom_folder" />
+    <item android:id="@id/import_rom_help" android:title="@string/import_rom_help" />
+</menu>

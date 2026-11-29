@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@android:drawable/ic_menu_edit" android:id="@id/menu_edit_profile" android:title="@string/edit_profile" app:showAsAction="ifRoom" />
+    <item android:icon="@android:drawable/ic_menu_delete" android:id="@id/menu_delete_profile" android:title="@string/delete_profile" />
+</menu>

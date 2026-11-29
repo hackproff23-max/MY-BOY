@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$VideoFragment" app:icon="@drawable/ic_settings_video" app:title="@string/video_settings" />
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$AudioFragment" app:icon="@drawable/ic_settings_audio" app:title="@string/audio_settings" />
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$InputFragment" app:icon="@drawable/ic_settings_input" app:title="@string/input_settings" />
+    <Preference app:icon="@drawable/ic_settings_layout" app:title="@string/screen_layouts">
+        <intent android:targetPackage="com.fastemulator.gba" android:targetClass="com.fastemulator.gba.settings.LayoutsActivity" />
+    </Preference>
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$MiscFragment" app:icon="@drawable/ic_settings_misc" app:title="@string/misc_settings" />
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$AdvancedFragment" app:icon="@drawable/ic_settings_advanced" app:title="@string/advanced_settings" />
+    <Preference app:fragment="com.fastemulator.gba.settings.EmulatorSettings$AboutDialog" app:icon="@drawable/ic_settings_about" app:title="@string/about_settings" />
+</PreferenceScreen>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableSound" app:title="@string/enable_sound" />
+    <SeekBarPreference app:defaultValue="100" app:dependency="enableSound" app:iconSpaceReserved="false" app:key="soundVolume" app:title="@string/sound_volume" />
+    <ListPreference app:defaultValue="44100" app:dependency="enableSound" app:entries="@array/sound_frequency_entries" app:entryValues="@array/sound_frequency_entryvalues" app:iconSpaceReserved="false" app:key="soundFrequency" app:title="@string/sound_frequency" />
+</PreferenceScreen>
