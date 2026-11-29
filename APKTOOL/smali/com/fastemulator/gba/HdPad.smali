@@ -2,7 +2,9 @@
 .super Ljava/lang/Object;
 
 .field public static c:Landroid/content/Context;
+.field public static asked:Z
 .field public static dirty:Z
+.field public static scanned:Z
 .field public static sx:F
 .field public static sy:F
 
@@ -483,4 +485,156 @@
     sput-boolean v3, Lcom/fastemulator/gba/HdPad;->dirty:Z
 
     return v3
+.end method
+
+.method public static imersivo(Landroid/app/Activity;)V
+    .locals 4
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    const/16 v2, 0x1706
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setSystemUiVisibility(I)V
+
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1c
+
+    if-lt v2, v3, :skipcut
+
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v3
+
+    const/4 v2, 0x1
+
+    iput v2, v3, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+
+    invoke-virtual {v0, v3}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+    :skipcut
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1e
+
+    if-lt v2, v3, :end
+
+    invoke-virtual {v0}, Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController;
+
+    move-result-object v0
+
+    if-eqz v0, :end
+
+    const/4 v1, 0x7
+
+    invoke-interface {v0, v1}, Landroid/view/WindowInsetsController;->hide(I)V
+
+    const/4 v1, 0x2
+
+    invoke-interface {v0, v1}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+
+    :end
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static autoScan(Lcom/fastemulator/gba/RomListActivity;)V
+    .locals 4
+
+    sget-boolean v0, Lcom/fastemulator/gba/HdPad;->scanned:Z
+
+    if-nez v0, :ret
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :ret
+
+    invoke-static {}, Landroid/os/Environment;->isExternalStorageManager()Z
+
+    move-result v0
+
+    if-nez v0, :granted
+
+    sget-boolean v0, Lcom/fastemulator/gba/HdPad;->asked:Z
+
+    if-nez v0, :ret
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/fastemulator/gba/HdPad;->asked:Z
+
+    new-instance v0, Lcom/fastemulator/gba/RomListActivity$a;
+
+    invoke-direct {v0}, Lcom/fastemulator/gba/RomListActivity$a;-><init>()V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/t;->getSupportFragmentManager()Landroidx/fragment/app/y;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroidx/fragment/app/i;->show(Landroidx/fragment/app/y;Ljava/lang/String;)V
+
+    return-void
+
+    :granted
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
+
+    if-nez v0, :ready
+
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    new-instance v1, Lcom/fastemulator/gba/HdScan;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v1, p0, v2}, Lcom/fastemulator/gba/HdScan;-><init>(Lcom/fastemulator/gba/RomListActivity;I)V
+
+    const-wide/16 v2, 0x2bc
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+
+    :ready
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/fastemulator/gba/HdPad;->scanned:Z
+
+    new-instance v1, Lcom/fastemulator/gba/HdScan;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, p0, v2}, Lcom/fastemulator/gba/HdScan;-><init>(Lcom/fastemulator/gba/RomListActivity;I)V
+
+    new-instance v0, Ljava/lang/Thread;
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    :ret
+    return-void
 .end method

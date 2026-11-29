@@ -19,6 +19,12 @@
 
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
+    new-instance v0, Lcom/fastemulator/gba/HdLife;
+
+    invoke-direct {v0}, Lcom/fastemulator/gba/HdLife;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
