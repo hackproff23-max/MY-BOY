@@ -12,6 +12,10 @@
 
 .field public d:Lf80;
 
+.field public volatile p:Z
+
+.field public q:Z
+
 
 # virtual methods
 .method public final a(ILandroid/graphics/Rect;Landroid/graphics/Rect;)V

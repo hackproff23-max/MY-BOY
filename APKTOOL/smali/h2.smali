@@ -1111,9 +1111,7 @@
 
     check-cast v6, Lsf;
 
-    iget-object v6, v6, Lsf;->d:Lf80;
-
-    invoke-interface {v5, v6}, Lg80;->o(Lf80;)V
+    invoke-static {v5, v6}, Lcom/fastemulator/gba/HdPad;->drawCtl(Lg80;Lsf;)V
 
     const/4 v6, 0x4
 

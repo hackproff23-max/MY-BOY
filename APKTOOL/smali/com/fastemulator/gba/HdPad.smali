@@ -2,6 +2,7 @@
 .super Ljava/lang/Object;
 
 .field public static c:Landroid/content/Context;
+.field public static el:Lel0;
 .field public static asked:Z
 .field public static dirty:Z
 .field public static scanned:Z
@@ -636,5 +637,73 @@
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     :ret
+    return-void
+.end method
+
+.method public static drawCtl(Lg80;Lsf;)V
+    .locals 8
+
+    iget-boolean v0, p1, Lsf;->p:Z
+
+    iget-boolean v1, p1, Lsf;->q:Z
+
+    if-eq v0, v1, :draw
+
+    sget-object v2, Lcom/fastemulator/gba/HdPad;->el:Lel0;
+
+    if-eqz v2, :draw
+
+    iget-object v3, v2, Lel0;->q:Le80;
+
+    if-eqz v3, :draw
+
+    iget-object v4, p1, Lsf;->b:Landroid/graphics/RectF;
+
+    if-eqz v0, :rest
+
+    new-instance v5, Landroid/graphics/RectF;
+
+    invoke-direct {v5, v4}, Landroid/graphics/RectF;-><init>(Landroid/graphics/RectF;)V
+
+    invoke-virtual {v5}, Landroid/graphics/RectF;->width()F
+
+    move-result v6
+
+    invoke-virtual {v5}, Landroid/graphics/RectF;->height()F
+
+    move-result v7
+
+    const v2, 0x3d4ccccd    # 0.05f
+
+    mul-float/2addr v6, v2
+
+    mul-float/2addr v7, v2
+
+    invoke-virtual {v5, v6, v7}, Landroid/graphics/RectF;->inset(FF)V
+
+    move-object v4, v5
+
+    :rest
+    iget-object v5, p1, Lsf;->c:Landroid/graphics/Rect;
+
+    invoke-static {v5}, Lcom/fastemulator/gba/HdPad;->s(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+
+    move-result-object v5
+
+    iget-object v6, p1, Lsf;->d:Lf80;
+
+    invoke-interface {p0, v6, v4, v5, v3}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
+
+    move-result-object v6
+
+    iput-object v6, p1, Lsf;->d:Lf80;
+
+    iput-boolean v0, p1, Lsf;->q:Z
+
+    :draw
+    iget-object v6, p1, Lsf;->d:Lf80;
+
+    invoke-interface {p0, v6}, Lg80;->o(Lf80;)V
+
     return-void
 .end method

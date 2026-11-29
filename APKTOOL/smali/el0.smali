@@ -64,6 +64,8 @@
 
     iput-object p1, p0, Lel0;->g:Landroid/content/SharedPreferences;
 
+    sput-object p0, Lcom/fastemulator/gba/HdPad;->el:Lel0;
+
     return-void
 .end method
 
@@ -477,6 +479,8 @@
     goto :goto_6
 
     :cond_c
+    invoke-virtual {v0}, Lel0;->hdSync()V
+
     invoke-virtual {v0, v3}, Lel0;->c(I)V
 
     const/4 v0, 0x1
@@ -495,4 +499,62 @@
         :pswitch_1
         :pswitch_1
     .end packed-switch
+.end method
+
+.method public final hdSync()V
+    .locals 5
+
+    iget-object v0, p0, Lel0;->j:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :clr
+    if-ge v2, v1, :clr_done
+
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lsf;
+
+    const/4 v4, 0x0
+
+    iput-boolean v4, v3, Lsf;->p:Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :clr
+
+    :clr_done
+    iget-object v0, p0, Lel0;->o:Landroid/util/SparseArray;
+
+    invoke-virtual {v0}, Landroid/util/SparseArray;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :set
+    if-ge v2, v1, :set_done
+
+    invoke-virtual {v0, v2}, Landroid/util/SparseArray;->valueAt(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lsf;
+
+    const/4 v4, 0x1
+
+    iput-boolean v4, v3, Lsf;->p:Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :set
+
+    :set_done
+    return-void
 .end method
