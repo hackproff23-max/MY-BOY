@@ -643,6 +643,14 @@
 .method public static drawCtl(Lg80;Lsf;)V
     .locals 8
 
+    instance-of v0, p1, Lkk0;
+
+    if-nez v0, :tiled
+
+    instance-of v0, p1, Lmj;
+
+    if-nez v0, :tiled
+
     iget-boolean v0, p1, Lsf;->p:Z
 
     iget-boolean v1, p1, Lsf;->q:Z
@@ -704,6 +712,398 @@
     iget-object v6, p1, Lsf;->d:Lf80;
 
     invoke-interface {p0, v6}, Lg80;->o(Lf80;)V
+
+    return-void
+
+    :tiled
+    invoke-static {p0, p1}, Lcom/fastemulator/gba/HdPad;->drawTiled(Lg80;Lsf;)V
+
+    return-void
+.end method
+
+# ---- animacao por botao (tiles) ----------------------------------------
+
+# mascara de tiles apertados: kk0 -> bit0 = esquerda(e), bit1 = direita(f)
+# mj (dpad 3x3) -> bit = linha*3+coluna; cantos so quando as 2 direcoes juntas
+.method public static pm(Lsf;)I
+    .locals 6
+
+    iget v0, p0, Lsf;->k:I
+
+    instance-of v1, p0, Lkk0;
+
+    if-eqz v1, :notkk
+
+    check-cast p0, Lkk0;
+
+    const/4 v1, 0x0
+
+    iget v2, p0, Lkk0;->e:I
+
+    and-int/2addr v2, v0
+
+    if-eqz v2, :k1
+
+    const/4 v1, 0x1
+
+    :k1
+    iget v2, p0, Lkk0;->f:I
+
+    and-int/2addr v2, v0
+
+    if-eqz v2, :k2
+
+    or-int/lit8 v1, v1, 0x2
+
+    :k2
+    return v1
+
+    :notkk
+    instance-of v1, p0, Lmj;
+
+    if-eqz v1, :none
+
+    const/4 v1, 0x0
+
+    and-int/lit16 v2, v0, 0x40
+
+    and-int/lit16 v3, v0, 0x80
+
+    and-int/lit16 v4, v0, 0x20
+
+    and-int/lit16 v5, v0, 0x10
+
+    if-eqz v2, :no_up
+
+    or-int/lit8 v1, v1, 0x2
+
+    if-eqz v4, :up_nl
+
+    or-int/lit8 v1, v1, 0x1
+
+    :up_nl
+    if-eqz v5, :no_up
+
+    or-int/lit8 v1, v1, 0x4
+
+    :no_up
+    if-eqz v3, :no_dn
+
+    or-int/lit16 v1, v1, 0x80
+
+    if-eqz v4, :dn_nl
+
+    or-int/lit8 v1, v1, 0x40
+
+    :dn_nl
+    if-eqz v5, :no_dn
+
+    or-int/lit16 v1, v1, 0x100
+
+    :no_dn
+    if-eqz v4, :no_l
+
+    or-int/lit8 v1, v1, 0x8
+
+    :no_l
+    if-eqz v5, :no_r
+
+    or-int/lit8 v1, v1, 0x20
+
+    :no_r
+    return v1
+
+    :none
+    const/4 v1, 0x0
+
+    return v1
+.end method
+
+.method public static tileDst(Landroid/graphics/RectF;IIII)Landroid/graphics/RectF;
+    .locals 9
+
+    iget v0, p0, Landroid/graphics/RectF;->left:F
+
+    iget v1, p0, Landroid/graphics/RectF;->top:F
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->height()F
+
+    move-result v3
+
+    int-to-float v4, p2
+
+    int-to-float v5, p4
+
+    div-float/2addr v2, v4
+
+    div-float/2addr v3, v5
+
+    int-to-float v6, p1
+
+    mul-float/2addr v6, v2
+
+    add-float/2addr v6, v0
+
+    int-to-float v7, p3
+
+    mul-float/2addr v7, v3
+
+    add-float/2addr v7, v1
+
+    add-float v4, v6, v2
+
+    add-float v5, v7, v3
+
+    new-instance v8, Landroid/graphics/RectF;
+
+    invoke-direct {v8, v6, v7, v4, v5}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v8
+.end method
+
+.method public static tileSrc(Landroid/graphics/Rect;IIII)Landroid/graphics/Rect;
+    .locals 9
+
+    iget v0, p0, Landroid/graphics/Rect;->left:I
+
+    iget v1, p0, Landroid/graphics/Rect;->top:I
+
+    invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/graphics/Rect;->height()I
+
+    move-result v3
+
+    mul-int v4, v2, p1
+
+    div-int/2addr v4, p2
+
+    add-int/2addr v4, v0
+
+    add-int/lit8 v5, p1, 0x1
+
+    mul-int/2addr v5, v2
+
+    div-int/2addr v5, p2
+
+    add-int/2addr v5, v0
+
+    mul-int v6, v3, p3
+
+    div-int/2addr v6, p4
+
+    add-int/2addr v6, v1
+
+    add-int/lit8 v7, p3, 0x1
+
+    mul-int/2addr v7, v3
+
+    div-int/2addr v7, p4
+
+    add-int/2addr v7, v1
+
+    new-instance v8, Landroid/graphics/Rect;
+
+    invoke-direct {v8, v4, v6, v5, v7}, Landroid/graphics/Rect;-><init>(IIII)V
+
+    return-object v8
+.end method
+
+.method public static buildTiles(Lg80;Lsf;I)V
+    .locals 13
+
+    sget-object v0, Lcom/fastemulator/gba/HdPad;->el:Lel0;
+
+    if-eqz v0, :ret
+
+    iget-object v0, v0, Lel0;->q:Le80;
+
+    if-eqz v0, :ret
+
+    instance-of v1, p1, Lkk0;
+
+    if-eqz v1, :dp
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    goto :go
+
+    :dp
+    const/4 v1, 0x3
+
+    const/4 v2, 0x3
+
+    :go
+    mul-int v3, v1, v2
+
+    iget-object v4, p1, Lsf;->t:[Lf80;
+
+    if-nez v4, :have
+
+    new-array v4, v3, [Lf80;
+
+    iput-object v4, p1, Lsf;->t:[Lf80;
+
+    :have
+    const/4 v5, 0x0
+
+    :loop
+    if-ge v5, v3, :done
+
+    rem-int v6, v5, v1
+
+    div-int v7, v5, v1
+
+    iget-object v8, p1, Lsf;->b:Landroid/graphics/RectF;
+
+    invoke-static {v8, v6, v1, v7, v2}, Lcom/fastemulator/gba/HdPad;->tileDst(Landroid/graphics/RectF;IIII)Landroid/graphics/RectF;
+
+    move-result-object v9
+
+    shr-int v10, p2, v5
+
+    and-int/lit8 v10, v10, 0x1
+
+    if-eqz v10, :nopress
+
+    invoke-virtual {v9}, Landroid/graphics/RectF;->width()F
+
+    move-result v10
+
+    invoke-virtual {v9}, Landroid/graphics/RectF;->height()F
+
+    move-result v11
+
+    const v12, 0x3dcccccd    # 0.1f
+
+    mul-float/2addr v10, v12
+
+    mul-float/2addr v11, v12
+
+    invoke-virtual {v9, v10, v11}, Landroid/graphics/RectF;->inset(FF)V
+
+    :nopress
+    iget-object v8, p1, Lsf;->c:Landroid/graphics/Rect;
+
+    invoke-static {v8, v6, v1, v7, v2}, Lcom/fastemulator/gba/HdPad;->tileSrc(Landroid/graphics/Rect;IIII)Landroid/graphics/Rect;
+
+    move-result-object v8
+
+    invoke-static {v8}, Lcom/fastemulator/gba/HdPad;->s(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+
+    move-result-object v8
+
+    aget-object v10, v4, v5
+
+    invoke-interface {p0, v10, v9, v8, v0}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
+
+    move-result-object v10
+
+    aput-object v10, v4, v5
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :loop
+
+    :done
+    iput p2, p1, Lsf;->r:I
+
+    :ret
+    return-void
+.end method
+
+.method public static freeTiles(Lg80;Lsf;)V
+    .locals 5
+
+    iget-object v0, p1, Lsf;->t:[Lf80;
+
+    if-eqz v0, :ret
+
+    array-length v1, v0
+
+    const/4 v2, 0x0
+
+    :loop
+    if-ge v2, v1, :done
+
+    aget-object v3, v0, v2
+
+    if-eqz v3, :skip
+
+    invoke-interface {p0, v3}, Lg80;->b(Lf80;)V
+
+    :skip
+    add-int/lit8 v2, v2, 0x1
+
+    goto :loop
+
+    :done
+    const/4 v4, 0x0
+
+    iput-object v4, p1, Lsf;->t:[Lf80;
+
+    const/4 v4, 0x0
+
+    iput v4, p1, Lsf;->r:I
+
+    :ret
+    return-void
+.end method
+
+.method public static drawTiled(Lg80;Lsf;)V
+    .locals 4
+
+    invoke-static {p1}, Lcom/fastemulator/gba/HdPad;->pm(Lsf;)I
+
+    move-result v0
+
+    if-eqz v0, :rest
+
+    iget v1, p1, Lsf;->r:I
+
+    if-eq v1, v0, :have
+
+    invoke-static {p0, p1, v0}, Lcom/fastemulator/gba/HdPad;->buildTiles(Lg80;Lsf;I)V
+
+    :have
+    iget v1, p1, Lsf;->r:I
+
+    if-eqz v1, :rest
+
+    iget-object v1, p1, Lsf;->t:[Lf80;
+
+    if-eqz v1, :rest
+
+    array-length v2, v1
+
+    const/4 v0, 0x0
+
+    :tl
+    if-ge v0, v2, :end
+
+    aget-object v3, v1, v0
+
+    invoke-interface {p0, v3}, Lg80;->o(Lf80;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :tl
+
+    :end
+    return-void
+
+    :rest
+    iget-object v0, p1, Lsf;->d:Lf80;
+
+    invoke-interface {p0, v0}, Lg80;->o(Lf80;)V
 
     return-void
 .end method

@@ -16,6 +16,14 @@
 
 .field public q:Z
 
+.field public k:I
+
+.field public m:I
+
+.field public r:I
+
+.field public t:[Lf80;
+
 
 # virtual methods
 .method public final a(ILandroid/graphics/Rect;Landroid/graphics/Rect;)V

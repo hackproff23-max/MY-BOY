@@ -469,9 +469,15 @@
 
     invoke-virtual {v6, v7, v8}, Lsf;->b(FF)I
 
-    move-result v6
+    move-result v7
 
-    or-int/2addr v3, v6
+    or-int/2addr v3, v7
+
+    iget v8, v6, Lsf;->m:I
+
+    or-int/2addr v8, v7
+
+    iput v8, v6, Lsf;->m:I
 
     :cond_b
     add-int/lit8 v4, v4, 0x1
@@ -524,6 +530,14 @@
     const/4 v4, 0x0
 
     iput-boolean v4, v3, Lsf;->p:Z
+
+    iget v4, v3, Lsf;->m:I
+
+    iput v4, v3, Lsf;->k:I
+
+    const/4 v4, 0x0
+
+    iput v4, v3, Lsf;->m:I
 
     add-int/lit8 v2, v2, 0x1
 

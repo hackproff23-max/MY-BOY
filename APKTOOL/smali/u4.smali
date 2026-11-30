@@ -240,6 +240,8 @@
 
     check-cast v10, Lsf;
 
+    invoke-static {v0, v10}, Lcom/fastemulator/gba/HdPad;->freeTiles(Lg80;Lsf;)V
+
     iget-object v11, v10, Lsf;->d:Lf80;
 
     if-eqz v11, :cond_0
