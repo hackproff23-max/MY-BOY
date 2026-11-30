@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mn_bg">#ff080611</color>
+    <color name="mn_panel">#ff110b22</color>
+    <color name="mn_panel2">#ff1b1035</color>
+    <color name="mn_purple">#ff7900ff</color>
+    <color name="mn_neon">#ffa020ff</color>
+    <color name="mn_border">#ff4a1fa0</color>
+    <color name="mn_lilac">#ffd5a6ff</color>
+    <color name="mn_white">#fff5f0ff</color>
+</resources>
