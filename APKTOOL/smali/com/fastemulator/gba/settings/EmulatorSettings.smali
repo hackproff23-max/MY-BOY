@@ -157,3 +157,12 @@
 
     return-void
 .end method
+
+
+.method public mbBack(Landroid/view/View;)V
+    .locals 0
+
+    invoke-virtual {p0}, Landroid/app/Activity;->onBackPressed()V
+
+    return-void
+.end method

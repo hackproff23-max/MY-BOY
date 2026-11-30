@@ -70,3 +70,27 @@
 
     return-object p0
 .end method
+
+
+.method public onStart()V
+    .locals 2
+
+    invoke-super {p0}, Landroidx/fragment/app/i;->onStart()V
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :mb_done
+
+    invoke-static {}, Landroid/os/Environment;->isExternalStorageManager()Z
+
+    move-result v0
+
+    if-eqz v0, :mb_done
+
+    invoke-virtual {p0}, Landroidx/fragment/app/i;->dismissAllowingStateLoss()V
+
+    :mb_done
+    return-void
+.end method
