@@ -227,7 +227,7 @@
 
     sget v0, Lcom/fastemulator/gba/RomListActivity;->I:I
 
-    new-instance v0, Landroid/widget/ArrayAdapter;
+    new-instance v0, Lcom/fastemulator/gba/CatAdapter;
 
     const v1, 0x7f0c0100
 
@@ -235,7 +235,7 @@
 
     iget-object p0, p0, Lf90;->d:Lcom/fastemulator/gba/RomListActivity;
 
-    invoke-direct {v0, p0, v1, v2, p1}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;IILjava/util/List;)V
+    invoke-direct {v0, p0, v1, v2, p1}, Lcom/fastemulator/gba/CatAdapter;-><init>(Landroid/content/Context;IILjava/util/List;)V
 
     iput-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 

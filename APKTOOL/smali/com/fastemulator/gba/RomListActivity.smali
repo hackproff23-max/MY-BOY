@@ -331,6 +331,10 @@
 .method public final j(Landroid/content/ContentResolver;Lrn;)I
     .locals 4
 
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Lcom/fastemulator/gba/Cat;->select(Lcom/fastemulator/gba/RomListActivity;I)V
+
     new-instance v0, Lq;
 
     const/16 v1, 0x15
@@ -463,6 +467,8 @@
     move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
+
+    invoke-static {p0}, Lcom/fastemulator/gba/Cat;->upd(Lcom/fastemulator/gba/RomListActivity;)V
 
     return-void
 .end method
@@ -709,4 +715,92 @@
     move-result p0
 
     return p0
+.end method
+
+
+.method public mbCat(Landroid/view/View;)V
+    .locals 1
+
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-static {p0, v0}, Lcom/fastemulator/gba/Cat;->select(Lcom/fastemulator/gba/RomListActivity;I)V
+
+    return-void
+.end method
+
+.method public mbSettings(Landroid/view/View;)V
+    .locals 2
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/fastemulator/gba/settings/EmulatorSettings;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public mbSync(Landroid/view/View;)V
+    .locals 3
+
+    invoke-static {p0}, Lt50;->a(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "enableSyncNew"
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    new-instance v0, Lug0;
+
+    invoke-direct {v0}, Lug0;-><init>()V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/t;->getSupportFragmentManager()Landroidx/fragment/app/y;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroidx/fragment/app/i;->show(Landroidx/fragment/app/y;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/fastemulator/gba/settings/EmulatorSettings;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-class v1, Lcom/fastemulator/gba/settings/EmulatorSettings$MiscFragment;
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "initialPage"
+
+    invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+
+    return-void
 .end method
