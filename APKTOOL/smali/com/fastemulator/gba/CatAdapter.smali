@@ -129,11 +129,9 @@
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v3
 
-    move-object v3, p1
-
-    invoke-static {p1}, Lcom/fastemulator/gba/Cat;->of(Ljava/lang/String;)I
+    invoke-static {v3}, Lcom/fastemulator/gba/Cat;->of(Ljava/lang/String;)I
 
     move-result p1
 
@@ -175,31 +173,50 @@
 
     move-result v1
 
-    invoke-static {p3, v3}, Lcom/fastemulator/gba/LogoDb;->get(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
-
-    move-result-object v2
-
-    if-eqz v2, :oldlogo
-
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    goto :done
-
-    :oldlogo
-    invoke-static {p3, v3}, Lcom/fastemulator/gba/Logo;->find(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result v2
-
-    if-eqz v2, :nologo
-
-    move v1, v2
-
-    :nologo
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    invoke-static {p3}, Lcom/fastemulator/gba/Cover;->pad(Landroid/content/Context;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-static {p3, v0, v3}, Lcom/fastemulator/gba/Cover;->bind(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;)V
 
     :done
     return-object p2
 .end method
+
+.method public final all()Ljava/util/ArrayList;
+    .locals 4
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-super {p0}, Landroid/widget/ArrayAdapter;->getCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :lp
+    if-ge v2, v1, :dn
+
+    invoke-super {p0, v2}, Landroid/widget/ArrayAdapter;->getItem(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :lp
+
+    :dn
+    return-object v0
+.end method
+
 
 .method public notifyDataSetChanged()V
     .locals 0
