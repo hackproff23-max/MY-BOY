@@ -867,3 +867,66 @@
 
     return-void
 .end method
+
+
+.method public mbCheats(Landroid/view/View;)V
+    .locals 3
+
+    sget-boolean v0, Lcom/fastemulator/gba/HdCheats;->running:Z
+
+    if-eqz v0, :go
+
+    const-string v1, "Os cheats ja estao sendo baixados..."
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :go
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
+
+    instance-of v1, v0, Lcom/fastemulator/gba/CatAdapter;
+
+    if-nez v1, :ok
+
+    return-void
+
+    :ok
+    check-cast v0, Lcom/fastemulator/gba/CatAdapter;
+
+    invoke-virtual {v0}, Lcom/fastemulator/gba/CatAdapter;->all()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    sput-boolean v1, Lcom/fastemulator/gba/HdCheats;->running:Z
+
+    new-instance v1, Lcom/fastemulator/gba/HdCheats;
+
+    invoke-direct {v1, p0, v0}, Lcom/fastemulator/gba/HdCheats;-><init>(Lcom/fastemulator/gba/RomListActivity;Ljava/util/ArrayList;)V
+
+    new-instance v2, Ljava/lang/Thread;
+
+    invoke-direct {v2, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v2}, Ljava/lang/Thread;->start()V
+
+    const-string v1, "Baixando cheats... aguarde o aviso final."
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method

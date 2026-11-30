@@ -37,5 +37,7 @@
 
     sput-object p0, Lch;->h:Ljava/io/File;
 
+    invoke-static {}, Lcom/fastemulator/gba/HdAuto;->dirs()V
+
     return-void
 .end method

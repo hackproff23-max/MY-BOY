@@ -595,6 +595,20 @@
     return-void
 
     :granted
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/fastemulator/gba/HdAuto;->root(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v0
+
+    sput-object v0, Lch;->h:Ljava/io/File;
+
+    invoke-static {}, Lcom/fastemulator/gba/HdAuto;->dirs()V
+
     iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 
     if-nez v0, :ready

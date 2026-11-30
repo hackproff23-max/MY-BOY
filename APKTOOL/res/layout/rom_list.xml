@@ -64,6 +64,7 @@
                     <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:text="Lista de Jogos" />
                     <TextView android:id="@+id/mb_count" android:textSize="13.0sp" android:textColor="@color/mb_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <ImageButton android:background="@null" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@android:drawable/stat_sys_download" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Baixar capas" android:onClick="mbCovers" />
+                    <ImageButton android:background="@null" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@android:drawable/ic_menu_edit" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Baixar cheats" android:onClick="mbCheats" />
                 </LinearLayout>
                 <ListView android:id="@id/rom_list" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:divider="@null" android:dividerHeight="0.0dp" android:listSelector="@android:color/transparent" android:clipToPadding="false" android:scrollbars="none" android:paddingBottom="72.0dp" />
             </LinearLayout>

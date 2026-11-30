@@ -402,3 +402,35 @@
     :out
     return-void
 .end method
+
+
+
+# cria as subpastas (cheat, save) dentro da raiz atual (MY-BOY se tiver
+# "acesso a todos os arquivos")
+.method public static dirs()V
+    .locals 2
+
+    :ts
+    sget-object v0, Lch;->h:Ljava/io/File;
+
+    if-eqz v0, :out
+
+    const-string v0, "cheat"
+
+    invoke-static {v0}, Lch;->u(Ljava/lang/String;)Ljava/io/File;
+
+    const-string v0, "save"
+
+    invoke-static {v0}, Lch;->u(Ljava/lang/String;)Ljava/io/File;
+
+    :out
+    return-void
+
+    :te
+    .catch Ljava/lang/Throwable; {:ts .. :te} :ce
+
+    :ce
+    move-exception v0
+
+    return-void
+.end method
