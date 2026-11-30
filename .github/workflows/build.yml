@@ -14,7 +14,7 @@ jobs:
           java-version: '17'
       - name: Baixar apktool (ultima versao)
         run: |
-          URL=$(curl -s https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar' | head -1 | cut -d '"' -f 4)
+          URL=$(curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar' | head -1 | cut -d '"' -f 4)
           echo "apktool: $URL"
           curl -L "$URL" -o apktool.jar
       - name: Instalar framework do SDK mais novo
