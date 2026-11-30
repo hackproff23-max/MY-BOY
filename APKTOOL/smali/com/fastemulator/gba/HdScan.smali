@@ -44,6 +44,8 @@
     const/4 v3, 0x0
 
     invoke-static {v0, v1, v2, v3}, Lcom/fastemulator/gba/HdScan;->walk(Lcom/fastemulator/gba/RomListActivity;Landroid/content/ContentResolver;Ljava/io/File;I)V
+
+    invoke-static {v0}, Lcom/fastemulator/gba/HdRename;->go(Lcom/fastemulator/gba/RomListActivity;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
