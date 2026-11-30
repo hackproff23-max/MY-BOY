@@ -45,7 +45,7 @@
         <activity android:name="com.fastemulator.gba.EditCheatActivity"/>
         <activity android:name="com.fastemulator.gba.SaveSlotsActivity" android:theme="@style/MyBoy.Dialog"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/select_device" android:name="com.fastemulator.gba.BluetoothDeviceListActivity" android:theme="@style/MyBoy.Dialog"/>
-        <activity android:label="@string/settings" android:name="com.fastemulator.gba.settings.EmulatorSettings"/>
+        <activity android:label="@string/settings" android:name="com.fastemulator.gba.settings.EmulatorSettings" android:theme="@style/MyBoy.Theme.Home"/>
         <activity android:name="com.fastemulator.gba.settings.KeyMappingsActivity"/>
         <activity android:label="@string/key_mappings" android:name="com.fastemulator.gba.settings.KeyProfilesActivity"/>
         <activity android:name="com.fastemulator.gba.settings.LayoutEditor" android:theme="@style/DarkTheme.NoActionBar.Fullscreen"/>
