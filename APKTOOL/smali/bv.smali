@@ -510,6 +510,15 @@
 
     iget p0, p0, Ldu;->d:I
 
+    # tela cheia: sem margem na area da camera
+    const/4 p2, 0x0
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 p0, 0x0
+
     invoke-virtual {p1, p2, v0, v1, p0}, Landroid/view/View;->setPadding(IIII)V
 
     sget-object p0, Lzp0;->b:Lzp0;
