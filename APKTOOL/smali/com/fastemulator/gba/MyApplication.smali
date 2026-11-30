@@ -31,6 +31,10 @@
 
     move-result-object p0
 
+    invoke-static {p0}, Lcom/fastemulator/gba/HdAuto;->root(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object p0
+
     sput-object p0, Lch;->h:Ljava/io/File;
 
     return-void

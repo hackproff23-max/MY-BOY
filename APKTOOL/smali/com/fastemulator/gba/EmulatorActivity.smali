@@ -935,7 +935,7 @@
     move v6, v5
 
     :goto_0
-    const/16 v7, 0xb
+    const/16 v7, 0x10
 
     if-ge v6, v7, :cond_4
 
@@ -3114,6 +3114,8 @@
 
     invoke-super {p0}, Landroidx/fragment/app/t;->onPause()V
 
+    invoke-static {}, Lcom/fastemulator/gba/HdAuto;->stop()V
+
     iget-object v0, p0, Lcom/fastemulator/gba/EmulatorActivity;->d:Lhm;
 
     iget-boolean v1, v0, Lhm;->o:Z
@@ -3162,6 +3164,8 @@
     .locals 4
 
     invoke-super {p0}, Landroidx/fragment/app/t;->onResume()V
+
+    invoke-static {p0}, Lcom/fastemulator/gba/HdAuto;->start(Lcom/fastemulator/gba/EmulatorActivity;)V
 
     iget-object v0, p0, Lcom/fastemulator/gba/EmulatorActivity;->J:Ljava/util/ArrayList;
 

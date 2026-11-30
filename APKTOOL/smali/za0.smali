@@ -73,6 +73,17 @@
 
     iget-object p0, p0, Lza0;->f:Lcom/fastemulator/gba/SaveSlotsActivity;
 
+    const/16 v1, 0xa
+
+    if-le v0, v1, :hd_nr
+
+    invoke-static {v0}, Lcom/fastemulator/gba/HdAuto;->label(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :hd_nr
     if-eqz v0, :cond_1
 
     const/16 v1, 0xa

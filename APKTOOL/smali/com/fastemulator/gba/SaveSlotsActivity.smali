@@ -21,7 +21,7 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    const/16 v0, 0xb
+    const/16 v0, 0x10
 
     new-array v0, v0, [I
 
@@ -54,6 +54,11 @@
         0x7
         0x8
         0x9
+        0xb
+        0xc
+        0xd
+        0xe
+        0xf
     .end array-data
 
     :array_1
@@ -332,7 +337,7 @@
 
     :cond_1
     :goto_2
-    const/16 v4, 0xb
+    const/16 v4, 0x10
 
     if-ge v1, v4, :cond_3
 

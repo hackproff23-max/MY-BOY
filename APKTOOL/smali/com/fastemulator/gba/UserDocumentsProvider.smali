@@ -960,6 +960,10 @@
     goto :goto_0
 
     :cond_0
+    invoke-static {v0}, Lcom/fastemulator/gba/HdAuto;->root(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v0
+
     iput-object v0, p0, Lcom/fastemulator/gba/UserDocumentsProvider;->c:Ljava/io/File;
 
     const/4 p0, 0x1
