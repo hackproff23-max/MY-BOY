@@ -175,6 +175,17 @@
 
     move-result v1
 
+    invoke-static {p3, v3}, Lcom/fastemulator/gba/LogoDb;->get(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v2
+
+    if-eqz v2, :oldlogo
+
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    goto :done
+
+    :oldlogo
     invoke-static {p3, v3}, Lcom/fastemulator/gba/Logo;->find(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v2
