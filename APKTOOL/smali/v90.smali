@@ -6539,6 +6539,88 @@
 .method public static r(Landroid/content/ContentResolver;Landroid/net/Uri;)Lrn;
     .locals 9
 
+    invoke-virtual {p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "file"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :mb_content
+
+    invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/io/File;
+
+    invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
+
+    move-result v0
+
+    if-nez v0, :mb_found
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "file not found"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :mb_found
+    new-instance v0, Lrn;
+
+    invoke-direct {v0, p1}, Lrn;-><init>(Landroid/net/Uri;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    iput-object v2, v0, Lrn;->c:Ljava/lang/String;
+
+    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, ".zip"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    const-string v3, "application/octet-stream"
+
+    if-eqz v2, :mb_mime
+
+    const-string v3, "application/zip"
+
+    :mb_mime
+    iput-object v3, v0, Lrn;->b:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/io/File;->length()J
+
+    move-result-wide v2
+
+    iput-wide v2, v0, Lrn;->d:J
+
+    invoke-virtual {v1}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v2
+
+    iput-wide v2, v0, Lrn;->e:J
+
+    return-object v0
+
+    :mb_content
+
     const-string v0, "_display_name"
 
     const-string v1, "_size"
