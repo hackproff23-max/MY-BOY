@@ -46,7 +46,7 @@
 
     invoke-direct {p1, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string p2, "package:com.android.externalstorage"
+    const-string p2, "package:com.fastemulator.gba"
 
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 

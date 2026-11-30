@@ -206,6 +206,33 @@
 
     sput p1, Lcom/fastemulator/gba/Cat;->cur:I
 
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    if-eq v0, v1, :mb_ui
+
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
+
+    instance-of v1, v0, Lcom/fastemulator/gba/CatAdapter;
+
+    if-eqz v1, :mb_bg
+
+    check-cast v0, Lcom/fastemulator/gba/CatAdapter;
+
+    const/4 v1, 0x0
+
+    iput-object v1, v0, Lcom/fastemulator/gba/CatAdapter;->map:[I
+
+    :mb_bg
+    return-void
+
+    :mb_ui
+
     iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 
     instance-of v1, v0, Lcom/fastemulator/gba/CatAdapter;

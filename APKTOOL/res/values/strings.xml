@@ -32,7 +32,7 @@
     <string name="about_settings">Sobre</string>
     <string name="add_control">Adicionar controle</string>
     <string name="advanced_settings">Avançado</string>
-    <string name="all_files_access_message">O acesso a todos os arquivos do “Armazenamento externo” está desativado. Vá até as configurações do sistema e ative esta opção antes de continuar.</string>
+    <string name="all_files_access_message">O acesso a todos os arquivos está desativado para o emulador. Vá até as configurações do sistema e ative esta opção antes de continuar.</string>
     <string name="all_files_access_settings">Ir para as configurações</string>
     <string name="all_files_access_title">Ativar acesso</string>
     <string name="androidx_startup">androidx.startup</string>
