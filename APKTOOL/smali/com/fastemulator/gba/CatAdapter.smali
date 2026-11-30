@@ -131,6 +131,8 @@
 
     move-result-object p1
 
+    move-object v3, p1
+
     invoke-static {p1}, Lcom/fastemulator/gba/Cat;->of(Ljava/lang/String;)I
 
     move-result p1
@@ -173,6 +175,15 @@
 
     move-result v1
 
+    invoke-static {p3, v3}, Lcom/fastemulator/gba/Logo;->find(Landroid/content/Context;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :nologo
+
+    move v1, v2
+
+    :nologo
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :done
