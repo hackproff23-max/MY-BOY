@@ -5,6 +5,7 @@
 # interfaces
 .implements Landroid/content/DialogInterface$OnClickListener;
 .implements Landroid/content/DialogInterface$OnKeyListener;
+.implements Landroid/widget/AdapterView$OnItemClickListener;
 
 
 # instance fields
@@ -100,8 +101,20 @@
     return-void
 .end method
 
+.method public final onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, p3}, Lhz;->onClick(Landroid/content/DialogInterface;I)V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/i;->dismiss()V
+
+    return-void
+.end method
+
 .method public final onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;
-    .locals 3
+    .locals 10
 
     const/4 p1, 0x0
 
@@ -125,37 +138,127 @@
 
     invoke-interface {v0, p0, p1}, Lgz;->c(Lhz;I)V
 
-    new-instance p1, Landroid/app/AlertDialog$Builder;
-
     invoke-virtual {p0}, Landroidx/fragment/app/o;->requireContext()Landroid/content/Context;
 
     move-result-object v0
 
-    invoke-direct {p1, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    new-instance v1, Landroid/app/Dialog;
 
-    iget-object v0, p0, Lhz;->d:[Ljava/lang/CharSequence;
+    invoke-direct {v1, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    iget v1, p0, Lhz;->f:I
+    const/4 v2, 0x1
 
-    invoke-static {v0, v1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+    invoke-virtual {v1, v2}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    move-result-object v0
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    check-cast v0, [Ljava/lang/CharSequence;
+    move-result-object v2
 
-    invoke-virtual {p1, v0, p0}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v3
 
-    invoke-virtual {p1, p0}, Landroid/app/AlertDialog$Builder;->setOnKeyListener(Landroid/content/DialogInterface$OnKeyListener;)Landroid/app/AlertDialog$Builder;
+    const-string v4, "mb_menu"
 
-    move-result-object p0
+    const-string v5, "layout"
 
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+    invoke-virtual {v2, v4, v5, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result-object p0
+    move-result v4
 
-    return-object p0
+    invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v5
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v4, v6}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/view/ViewGroup;
+
+    invoke-virtual {v4}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v5
+
+    add-int/lit8 v5, v5, -0x1
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/ListView;
+
+    iget v6, p0, Lhz;->f:I
+
+    iget-object v7, p0, Lhz;->d:[Ljava/lang/CharSequence;
+
+    invoke-static {v7, v6}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, [Ljava/lang/CharSequence;
+
+    iget-object v8, p0, Lhz;->c:[I
+
+    invoke-static {v8, v6}, Ljava/util/Arrays;->copyOf([II)[I
+
+    move-result-object v8
+
+    new-instance v9, Lcom/fastemulator/gba/MbAdapter;
+
+    invoke-direct {v9, v0, v7, v8}, Lcom/fastemulator/gba/MbAdapter;-><init>(Landroid/content/Context;[Ljava/lang/CharSequence;[I)V
+
+    invoke-virtual {v5, v9}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
+
+    invoke-virtual {v5, p0}, Landroid/widget/AdapterView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
+
+    invoke-virtual {v1, v4}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
+
+    invoke-virtual {v1, p0}, Landroid/app/Dialog;->setOnKeyListener(Landroid/content/DialogInterface$OnKeyListener;)V
+
+    invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v5
+
+    new-instance v6, Landroid/graphics/drawable/ColorDrawable;
+
+    const/4 v7, 0x0
+
+    invoke-direct {v6, v7}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v5, v6}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v6
+
+    iget v7, v6, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    int-to-float v7, v7
+
+    const v8, 0x3f666666    # 0.9f
+
+    mul-float/2addr v7, v8
+
+    iget v6, v6, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v8, 0x43dc0000    # 440.0f
+
+    mul-float/2addr v6, v8
+
+    invoke-static {v7, v6}, Ljava/lang/Math;->min(FF)F
+
+    move-result v6
+
+    float-to-int v6, v6
+
+    const/4 v7, -0x2
+
+    invoke-virtual {v5, v6, v7}, Landroid/view/Window;->setLayout(II)V
+
+    return-object v1
 .end method
 
 .method public final onKey(Landroid/content/DialogInterface;ILandroid/view/KeyEvent;)Z

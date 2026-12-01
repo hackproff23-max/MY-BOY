@@ -29,7 +29,7 @@
             </intent-filter>
         </activity>
         <activity android:exported="false" android:name="com.fastemulator.gba.RomPickerActivity"/>
-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:launchMode="singleTask" android:name="com.fastemulator.gba.EmulatorActivity" android:theme="@style/DarkTheme.NoActionBar.Fullscreen">
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:launchMode="singleTask" android:name="com.fastemulator.gba.EmulatorActivity" android:theme="@style/MyBoy.Emu">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>

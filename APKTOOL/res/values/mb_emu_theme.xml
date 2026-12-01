@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MyBoy.Emu" parent="DarkTheme.NoActionBar.Fullscreen">
+        <item name="android:alertDialogTheme">@style/MyBoy.FrameworkAlert</item>
+    </style>
+</resources>
