@@ -45,145 +45,7 @@
     return-void
 .end method
 
-# libretro "A+B+C" -> "tipo<TAB>COD1;COD2". 16 hex = gs3, 12 hex = cb. null se nao der.
-.method public static conv(Ljava/lang/String;)Ljava/lang/String;
-    .locals 9
 
-    const-string v0, "\\+"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    array-length v3, v0
-
-    const/4 v4, 0x0
-
-    :lp
-    if-ge v4, v3, :dn
-
-    aget-object v5, v0, v4
-
-    const-string v6, "[^0-9A-Fa-f]"
-
-    const-string v7, ""
-
-    invoke-virtual {v5, v6, v7}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    sget-object v6, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/String;->length()I
-
-    move-result v6
-
-    const/16 v7, 0x10
-
-    if-ne v6, v7, :n16
-
-    const-string v6, "gs3"
-
-    goto :chk
-
-    :n16
-    const/16 v7, 0xc
-
-    if-ne v6, v7, :bad
-
-    const-string v6, "cb"
-
-    :chk
-    if-nez v1, :cmp
-
-    move-object v1, v6
-
-    goto :add
-
-    :cmp
-    invoke-virtual {v1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :bad
-
-    :add
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v6
-
-    if-eqz v6, :first
-
-    const-string v6, ";"
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :first
-    const/4 v6, 0x0
-
-    const/16 v7, 0x8
-
-    invoke-virtual {v5, v6, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v6, " "
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v4, v4, 0x1
-
-    goto :lp
-
-    :dn
-    if-nez v1, :ok
-
-    :bad
-    const/4 v0, 0x0
-
-    return-object v0
-
-    :ok
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v3, "\t"
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-.end method
 
 
 # virtual methods
@@ -560,51 +422,44 @@
 
     iput-object v1, p0, Lcom/fastemulator/gba/CheatLibActivity;->game:Ljava/lang/String;
 
-    const-string v0, "cheat\\d+_desc\\s*=\\s*\"([^\"]*)\"\\s*cheat\\d+_code\\s*=\\s*\"([^\"]*)\""
+    const-string v0, "\n"
 
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    invoke-virtual {v2, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
+
+    array-length v3, v0
+
+    const/4 v4, 0x0
 
     :lp
-    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
+    if-ge v4, v3, :dn
 
-    move-result v3
+    aget-object v5, v0, v4
 
-    if-eqz v3, :dn
+    add-int/lit8 v4, v4, 0x1
 
-    const/4 v3, 0x2
+    const/16 v6, 0x9
 
-    invoke-virtual {v0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    invoke-virtual {v5, v6}, Ljava/lang/String;->indexOf(I)I
 
-    move-result-object v3
+    move-result v6
 
-    invoke-static {v3}, Lcom/fastemulator/gba/CheatLibActivity;->conv(Ljava/lang/String;)Ljava/lang/String;
+    if-lez v6, :lp
 
-    move-result-object v3
+    const/4 v7, 0x0
 
-    if-eqz v3, :lp
+    invoke-virtual {v5, v7, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    const/4 v4, 0x1
+    move-result-object v7
 
-    invoke-virtual {v0, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    add-int/lit8 v6, v6, 0x1
 
-    move-result-object v4
+    invoke-virtual {v5, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
-    invoke-virtual {v4}, Ljava/lang/String;->length()I
+    move-result-object v8
 
-    move-result v5
-
-    if-nez v5, :nm
-
-    const-string v4, "(sem nome)"
-
-    :nm
-    invoke-virtual {p0, v4, v3}, Lcom/fastemulator/gba/CheatLibActivity;->add(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p0, v7, v8}, Lcom/fastemulator/gba/CheatLibActivity;->add(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :lp
 
@@ -639,7 +494,7 @@
 
     if-nez v0, :end
 
-    const-string v0, "Esse jogo nao tem codigos compativeis"
+    const-string v0, "Esse jogo nao tem cheats na lista"
 
     invoke-virtual {p0, v0}, Lcom/fastemulator/gba/CheatLibActivity;->msg(Ljava/lang/String;)V
 
@@ -651,6 +506,19 @@
 .method public final put(Ljava/lang/String;Ljava/lang/String;)I
     .locals 12
 
+    const-string v0, "x\t"
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cont
+
+    const/4 v0, 0x2
+
+    return v0
+
+    :cont
     sget-object v0, Lcom/fastemulator/gba/Link;->c:Lcom/fastemulator/gba/Link;
 
     if-nez v0, :lk
@@ -836,14 +704,23 @@
 
     move-result p1
 
-    if-nez p1, :ok
+    if-nez p1, :nz
 
     const-string p1, "Ja adicionado: "
 
     goto :sh
 
-    :ok
+    :nz
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :ex
+
     const-string p1, "Adicionado: "
+
+    goto :sh
+
+    :ex
+    const-string p1, "So na lista (sem efeito no jogo): "
 
     :sh
     invoke-virtual {p1, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
@@ -911,7 +788,13 @@
 
     move-result v4
 
-    add-int/2addr v3, v4
+    const/4 v5, 0x1
+
+    if-ne v4, v5, :sk
+
+    add-int/lit8 v3, v3, 0x1
+
+    :sk
 
     add-int/lit8 v2, v2, 0x1
 
