@@ -65,6 +65,15 @@
     goto/16 :goto_3
 
     :cond_0
+    const/4 v0, 0x3
+
+    if-ne p1, v0, :orig_ok
+
+    invoke-virtual {p0}, Lcom/fastemulator/gba/CheatsActivity;->mbSync()V
+
+    return-void
+
+    :orig_ok
     new-instance p2, Leb;
 
     invoke-direct {p2}, Ljava/lang/Object;-><init>()V
@@ -822,5 +831,62 @@
     iput-boolean v6, p0, Lcom/fastemulator/gba/CheatsActivity;->i:Z
 
     :cond_5
+    return-void
+.end method
+
+
+.method public mbLib(Landroid/view/View;)V
+    .locals 2
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/fastemulator/gba/CheatLibActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {p0, v0, v1}, Lld;->startActivityForResult(Landroid/content/Intent;I)V
+
+    return-void
+.end method
+
+.method public final mbSync()V
+    .locals 6
+
+    iget-object v0, p0, Lcom/fastemulator/gba/CheatsActivity;->g:Landroid/widget/ArrayAdapter;
+
+    invoke-virtual {v0}, Landroid/widget/ArrayAdapter;->notifyDataSetChanged()V
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lcom/fastemulator/gba/CheatsActivity;->i:Z
+
+    invoke-virtual {v0}, Landroid/widget/ArrayAdapter;->getCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :lp
+    if-ge v2, v1, :dn
+
+    iget-object v3, p0, Lcom/fastemulator/gba/CheatsActivity;->d:Landroid/widget/ListView;
+
+    invoke-virtual {v0, v2}, Landroid/widget/ArrayAdapter;->getItem(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Leb;
+
+    iget-boolean v4, v4, Leb;->a:Z
+
+    invoke-virtual {v3, v2, v4}, Landroid/widget/AbsListView;->setItemChecked(IZ)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :lp
+
+    :dn
     return-void
 .end method

@@ -104,5 +104,6 @@
         <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
         <meta-data android:name="com.android.vending.derived.apk.id" android:value="2"/>
         <activity android:exported="false" android:name="com.fastemulator.gba.settings.ControleImportActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+            <activity android:name="com.fastemulator.gba.CheatLibActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>
