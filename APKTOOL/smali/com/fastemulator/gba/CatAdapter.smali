@@ -184,6 +184,8 @@
     invoke-static {p3, v0, v3}, Lcom/fastemulator/gba/Cover;->bind(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;)V
 
     :done
+    invoke-static {p3, p2, v3, p0}, Lcom/fastemulator/gba/HdBase;->decorate(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;Lcom/fastemulator/gba/CatAdapter;)V
+
     return-object p2
 .end method
 

@@ -406,7 +406,7 @@
     goto :nx
 
     :novo
-    invoke-static {v0, v10, v9}, Lcom/fastemulator/gba/Cover;->idx(Landroid/content/Context;Ljava/lang/String;Landroid/net/Uri;)I
+    invoke-static {v0, v10, v9}, Lcom/fastemulator/gba/HdBase;->idx(Landroid/content/Context;Ljava/lang/String;Landroid/net/Uri;)I
 
     move-result v14
 
