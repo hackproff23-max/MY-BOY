@@ -126,6 +126,45 @@
 .end method
 
 # serial "AGB-BPRE-USA" -> BPRE ; "BPRE" -> BPRE ; senao null
+# acha serial "XXX" em qualquer ponto da linha (vale para "rom ( ... serial "AGB-XXXX-USA" )")
+.method public static ser(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    const-string v0, "serial \""
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v1
+
+    if-ltz v1, :no
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    add-int/2addr v1, v2
+
+    const/16 v2, 0x22
+
+    invoke-virtual {p0, v2, v1}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v2
+
+    if-gt v2, v1, :ok
+
+    :no
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :ok
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public static cd(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
@@ -381,19 +420,13 @@
     goto :lp
 
     :sr
-    const-string v6, "serial \""
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :lp
-
     if-eqz v4, :lp
 
-    invoke-static {v5}, Lcom/fastemulator/gba/HdBase;->q(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5}, Lcom/fastemulator/gba/HdBase;->ser(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
+
+    if-eqz v6, :lp
 
     invoke-static {v6}, Lcom/fastemulator/gba/HdBase;->cd(Ljava/lang/String;)Ljava/lang/String;
 
