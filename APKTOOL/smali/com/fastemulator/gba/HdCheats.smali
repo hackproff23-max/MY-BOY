@@ -317,9 +317,11 @@
 .method public final run()V
     .locals 16
 
-    iget-object v0, p0, Lcom/fastemulator/gba/HdCheats;->a:Lcom/fastemulator/gba/RomListActivity;
+    move-object/from16 v15, p0
 
-    iget-object v1, p0, Lcom/fastemulator/gba/HdCheats;->l:Ljava/util/ArrayList;
+    iget-object v0, v15, Lcom/fastemulator/gba/HdCheats;->a:Lcom/fastemulator/gba/RomListActivity;
+
+    iget-object v1, v15, Lcom/fastemulator/gba/HdCheats;->l:Ljava/util/ArrayList;
 
     invoke-static {v0}, Lcom/fastemulator/gba/Cover;->load(Landroid/content/Context;)V
 
