@@ -87,8 +87,8 @@ vec3 mbGammaScan(vec3 c, vec2 uv, vec2 texSize) {
     }
     return clamp(c, 0.0, 1.0);
 }
-const float sharpness  = SHARPNESS;
-const float lcd_amount = LCD_OPACITY;
+float sharpness  = SHARPNESS;
+float lcd_amount = LCD_OPACITY;
 // -------------------------------------------------------------------------
 
 const float coef          = 2.0;

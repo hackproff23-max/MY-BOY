@@ -350,6 +350,10 @@
     invoke-static {v1, v2, v3}, Landroid/opengl/GLES20;->glUniform2f(IFF)V
 
     :cond_0
+    iget v1, v0, Lgs;->a:I
+
+    invoke-static {v1}, Lcom/fastemulator/gba/ShaderParams;->apply(I)V
+
     iget v1, v0, Lgs;->c:I
 
     if-eqz v1, :cond_1
