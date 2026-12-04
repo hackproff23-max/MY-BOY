@@ -1,54 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/content" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_width="240dp" android:layout_height="130dp" android:src="@drawable/mb_stripes_top" android:scaleType="fitXY" android:importantForAccessibility="no" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-            <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/mb_header" android:scaleType="fitXY" android:adjustViewBounds="true" android:importantForAccessibility="no" />
-            <LinearLayout android:orientation="vertical" android:layout_gravity="center_vertical|end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="14.0dp">
-                <ImageButton android:background="@null" android:layout_width="46.0dp" android:layout_height="46.0dp" android:src="@android:drawable/ic_menu_preferences" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Configurações" android:onClick="mbSettings" />
-                <ImageButton android:background="@null" android:layout_width="46.0dp" android:layout_height="46.0dp" android:src="@drawable/ic_menu_sync" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Sincronizar saves" android:onClick="mbSync" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="16dp" android:paddingTop="10dp" android:paddingRight="8dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_width="64dp" android:layout_height="40dp" android:src="@drawable/mb_logo_app" android:importantForAccessibility="no" />
+            <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_weight="1.0">
+                <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Boy" />
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/mb_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GBA" />
             </LinearLayout>
-        </FrameLayout>
-        <ProgressBar android:id="@id/progress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="3.0dp" style="@android:style/Widget.ProgressBar.Horizontal" />
-        <LinearLayout android:orientation="vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
-            <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
-                <LinearLayout android:id="@+id/mb_cats" android:orientation="horizontal" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_0" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="0" android:onClick="mbCat" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="84dp" android:layout_height="82dp" android:layout_marginRight="7dp">
-                    <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_cat_0" android:importantForAccessibility="no" />
-                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1"  android:text="Todos" />
-                </LinearLayout>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_11" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="11" android:onClick="mbCat" android:padding="5dp" android:layout_width="104dp" android:layout_height="82dp" android:layout_marginRight="7dp"><ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_cat_1" android:importantForAccessibility="no"/><TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/mb_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pokémon"/></LinearLayout>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_1" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="1" android:onClick="mbCat" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="92dp" android:layout_height="82dp" android:layout_marginRight="7dp">
-                    <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_cat_1" android:importantForAccessibility="no" />
-                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1"  android:text="RPG" />
-                </LinearLayout>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_2" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="2" android:onClick="mbCat" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="92dp" android:layout_height="82dp" android:layout_marginRight="7dp">
-                    <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_cat_2" android:importantForAccessibility="no" />
-                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1"  android:text="Ação" />
-                </LinearLayout>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_10" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="10" android:onClick="mbCat" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="92dp" android:layout_height="82dp" android:layout_marginRight="7dp">
-                    <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_cat_10" android:importantForAccessibility="no" />
-                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1"  android:text="Outros" />
-                </LinearLayout>
-                </LinearLayout>
-            </HorizontalScrollView>
-            <LinearLayout android:orientation="vertical" android:background="@drawable/mb_panel_bg" android:padding="6.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="8dp" android:layout_weight="1.0">
-                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                    <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/mb_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:text="Lista de Jogos" />
-                    <TextView android:id="@+id/mb_count" android:textSize="13.0sp" android:textColor="@color/mb_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
-                        <ImageButton android:background="@null" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@android:drawable/ic_menu_edit" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Baixar cheats" android:onClick="mbCheats" />
-                        <ImageButton android:background="@null" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@android:drawable/stat_sys_download" android:tint="#ffa56bff" android:scaleType="centerInside" android:contentDescription="Baixar capas" android:onClick="mbCovers" />
-                    </LinearLayout>
-                </LinearLayout>
-                <ListView android:id="@id/rom_list" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:divider="@null" android:dividerHeight="0.0dp" android:listSelector="@android:color/transparent" android:clipToPadding="false" android:scrollbars="none" android:paddingBottom="72.0dp" />
-            </LinearLayout>
+            <ImageButton android:background="@null" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/mb_ic_more" android:scaleType="centerInside" android:contentDescription="Menu" android:onClick="mbMenu" />
         </LinearLayout>
-        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/mb_footer_bg" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_marginBottom="8.0dp">
-            <ImageView android:layout_width="56.0dp" android:layout_height="wrap_content" android:src="@drawable/mb_console" android:adjustViewBounds="true" android:importantForAccessibility="no" />
-            <View android:background="#ff3a2a7a" android:layout_width="1.0dp" android:layout_height="36.0dp" android:layout_marginLeft="12.0dp" android:layout_marginRight="12.0dp" />
-            <TextView android:textSize="13.0sp" android:textColor="#ffd0d0e8" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:text="Jogue seus games favoritos do Game Boy Advance!" />
+        <ProgressBar android:id="@id/progress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="3.0dp" style="@android:style/Widget.ProgressBar.Horizontal" />
+        <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:id="@+id/mb_cats" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingTop="6dp" android:paddingRight="6dp" android:paddingBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_0" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="0" android:onClick="mbCat" android:layout_width="88dp" android:layout_height="78dp" android:layout_marginRight="8dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_chip_all" android:tint="@color/mb_chip_tint" android:importantForAccessibility="no" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/mb_chip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Todos" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_11" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="11" android:onClick="mbCat" android:layout_width="96dp" android:layout_height="78dp" android:layout_marginRight="8dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_chip_poke" android:importantForAccessibility="no" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/mb_chip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Pokémon" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_1" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="1" android:onClick="mbCat" android:layout_width="88dp" android:layout_height="78dp" android:layout_marginRight="8dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_chip_rpg" android:tint="@color/mb_chip_tint" android:importantForAccessibility="no" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/mb_chip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="RPG" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_2" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="2" android:onClick="mbCat" android:layout_width="88dp" android:layout_height="78dp" android:layout_marginRight="8dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_chip_action" android:tint="@color/mb_chip_tint" android:importantForAccessibility="no" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/mb_chip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Ação" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/mb_cat_item_10" android:background="@drawable/mb_cat_bg" android:clickable="true" android:focusable="true" android:tag="10" android:onClick="mbCat" android:layout_width="88dp" android:layout_height="78dp" android:layout_marginRight="8dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_chip_other" android:tint="@color/mb_chip_tint" android:importantForAccessibility="no" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/mb_chip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Outros" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+        <TextView android:id="@+id/mb_count" android:gravity="end" android:textSize="13.0sp" android:textColor="@color/mb_text2" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingRight="22dp" android:paddingBottom="2dp" />
+        <ListView android:id="@id/rom_list" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:divider="@null" android:dividerHeight="0.0dp" android:listSelector="@android:color/transparent" android:clipToPadding="false" android:scrollbars="vertical" android:scrollbarThumbVertical="@drawable/mb_scroll_thumb" android:scrollbarStyle="outsideOverlay" android:paddingLeft="10dp" android:paddingRight="10dp" android:paddingBottom="88dp" />
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/mb_nav_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_nav_games" android:importantForAccessibility="no" />
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff6b2cf5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Jogos" />
+            <View android:background="@drawable/mb_nav_underline" android:layout_width="64dp" android:layout_height="4dp" android:layout_marginTop="5dp" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="mbSettings" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_nav_gear" android:importantForAccessibility="no" />
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff47467a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Configurações" />
+            <View android:layout_width="64dp" android:layout_height="4dp" android:layout_marginTop="5dp" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="mbAbout" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/mb_nav_info" android:importantForAccessibility="no" />
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff47467a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Sobre" />
+            <View android:layout_width="64dp" android:layout_height="4dp" android:layout_marginTop="5dp" />
+        </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@id/import_rom" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="92.0dp" android:layout_marginEnd="20.0dp" app:backgroundTint="@color/mb_primary" app:tint="@color/mb_text" app:borderWidth="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:srcCompat="@drawable/ic_baseline_add_24" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@id/import_rom" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="104.0dp" android:layout_marginEnd="20.0dp" app:backgroundTint="@color/mb_primary" app:tint="#ffffffff" app:borderWidth="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:srcCompat="@drawable/ic_baseline_add_24" />
 </androidx.constraintlayout.widget.ConstraintLayout>

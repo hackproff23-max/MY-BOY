@@ -892,7 +892,7 @@
 
     new-instance v5, Landroid/text/style/ForegroundColorSpan;
 
-    const v6, 0xffa56bff
+    const v6, 0xff8f86c4
 
     invoke-direct {v5, v6}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
 
