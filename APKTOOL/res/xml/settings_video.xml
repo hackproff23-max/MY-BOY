@@ -8,4 +8,11 @@
     <SwitchPreference app:defaultValue="true" app:iconSpaceReserved="false" app:key="enableGl" app:title="@string/enable_gl" />
     <SwitchPreference app:defaultValue="true" app:dependency="enableGl" app:iconSpaceReserved="false" app:key="linearFiltering" app:title="@string/linear_filtering" />
     <ListPreference app:defaultValue="none" app:dependency="enableGl" app:iconSpaceReserved="false" app:key="shader" app:summary="@string/shader_summary" app:title="@string/shader" />
+    <SeekBarPreference android:max="100" android:defaultValue="50" app:iconSpaceReserved="false" app:key="sh_brightness" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="Filtros xBRZ / xBR / Puro. 50 = normal" app:title="Brilho" />
+    <SeekBarPreference android:max="100" android:defaultValue="50" app:iconSpaceReserved="false" app:key="sh_contrast" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="50 = normal" app:title="Contraste" />
+    <SeekBarPreference android:max="200" android:defaultValue="100" app:iconSpaceReserved="false" app:key="sh_saturation" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="100 = normal, 0 = preto e branco" app:title="Saturação" />
+    <SeekBarPreference android:max="150" android:defaultValue="50" app:iconSpaceReserved="false" app:key="sh_gamma" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="50 = normal (1.0), 150 = 2.0" app:title="Gamma" />
+    <SeekBarPreference android:max="100" android:defaultValue="0" app:iconSpaceReserved="false" app:key="sh_sharpness" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="0 = desligado" app:title="Nitidez" />
+    <SeekBarPreference android:max="100" android:defaultValue="0" app:iconSpaceReserved="false" app:key="sh_lcd" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="0 = desligado" app:title="Grade LCD" />
+    <SeekBarPreference android:max="100" android:defaultValue="0" app:iconSpaceReserved="false" app:key="sh_scanlines" app:showSeekBarValue="true" app:dependency="enableGl" app:summary="0 = desligado" app:title="Scanlines" />
 </PreferenceScreen>

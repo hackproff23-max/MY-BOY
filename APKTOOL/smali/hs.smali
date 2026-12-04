@@ -623,6 +623,10 @@
 
     move-result-object v5
 
+    invoke-static {v5}, Lcom/fastemulator/gba/ShaderParams;->inject(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
     invoke-static {v1, v5}, Lhs;->d(ILjava/lang/String;)I
 
     move-result v1

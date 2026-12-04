@@ -69,7 +69,7 @@
 
     const-string v1, "array"
 
-    const-string v2, "com.fastemulator.shaderpack"
+    const-string v2, "com.fastemulator.gba"
 
     iget-object v3, v0, Landroidx/preference/Preference;->c:Landroid/content/Context;
 

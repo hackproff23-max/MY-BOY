@@ -116,4 +116,36 @@
         <item>left_right</item>
         <item>tl_tr</item>
     </string-array>
+    <string-array name="shaders">
+        <item>xbrz.shader</item>
+        <item>xbr.shader</item>
+        <item>nearest.shader</item>
+        <item>linear.shader</item>
+        <item>gba-color.shader</item>
+        <item>grayscale.shader</item>
+        <item>hq2x.shader</item>
+        <item>hq4x.shader</item>
+        <item>2xbr.shader</item>
+        <item>4xbr.shader</item>
+        <item>motion-blur.shader</item>
+        <item>lcd3x.shader</item>
+        <item>scanlines.shader</item>
+        <item>quilez.shader</item>
+    </string-array>
+    <string-array name="shader_names">
+        <item>xBRZ (com controles)</item>
+        <item>xBR (com controles)</item>
+        <item>Puro - Nearest (com controles)</item>
+        <item>Puro - Linear (com controles)</item>
+        <item>GBA color</item>
+        <item>Grayscale</item>
+        <item>HQ2x</item>
+        <item>HQ4x</item>
+        <item>2xBR</item>
+        <item>4xBR</item>
+        <item>Motion blur</item>
+        <item>LCD3x</item>
+        <item>Scanlines</item>
+        <item>Quilez</item>
+    </string-array>
 </resources>

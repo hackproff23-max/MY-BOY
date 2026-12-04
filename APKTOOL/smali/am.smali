@@ -93,6 +93,8 @@
 
     iget-object v4, v0, Lcom/fastemulator/gba/EmulatorActivity;->i:Landroid/content/SharedPreferences;
 
+    invoke-static {v4}, Lcom/fastemulator/gba/ShaderParams;->build(Landroid/content/SharedPreferences;)V
+
     const-string v5, "shader"
 
     const-string v6, "none"
@@ -108,7 +110,7 @@
     if-nez v5, :cond_1
 
     :try_start_1
-    const-string v5, "com.fastemulator.shaderpack"
+    const-string v5, "com.fastemulator.gba"
 
     const/4 v6, 0x0
 
