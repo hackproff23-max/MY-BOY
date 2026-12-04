@@ -1,3 +1,6 @@
 unsigned.apk
 aligned.apk
 apktool.jar
+APKTOOL/build/
+*.apk
+*.bak

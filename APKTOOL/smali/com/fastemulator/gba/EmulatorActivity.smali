@@ -860,6 +860,19 @@
 
 .method public final b(I)V
     .locals 11
+    const v0, 0x7f0901f0
+
+    if-ne p1, v0, :sm_not
+
+    new-instance v1, Lcom/fastemulator/gba/ShaderMenu;
+
+    invoke-direct {v1, p0}, Lcom/fastemulator/gba/ShaderMenu;-><init>(Lcom/fastemulator/gba/EmulatorActivity;)V
+
+    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
+
+    return-void
+
+    :sm_not
 
     const v0, 0x7f090149
 
@@ -1658,6 +1671,12 @@
     invoke-virtual {p1, p0, v0}, Lhz;->h(II)V
 
     :cond_6
+    const p0, 0x7f0901f0
+
+    const v0, 0x7f1001b1
+
+    invoke-virtual {p1, p0, v0}, Lhz;->h(II)V
+
     const p0, 0x7f090148
 
     const v0, 0x7f1001a6
@@ -4855,6 +4874,35 @@
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
+    return-void
+.end method
+
+.method public final reloadShader()V
+    .locals 5
+
+    iget-object v0, p0, Lcom/fastemulator/gba/EmulatorActivity;->T:Lbm;
+
+    iget v1, v0, Lbm;->f:I
+
+    if-eqz v1, :cond_0
+
+    iget v2, v0, Lbm;->g:I
+
+    iget-object v3, p0, Lcom/fastemulator/gba/EmulatorActivity;->g:Landroid/view/SurfaceView;
+
+    invoke-virtual {v3}, Landroid/view/SurfaceView;->getHolder()Landroid/view/SurfaceHolder;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Lbm;->surfaceDestroyed(Landroid/view/SurfaceHolder;)V
+
+    invoke-virtual {v0, v3}, Lbm;->surfaceCreated(Landroid/view/SurfaceHolder;)V
+
+    const/4 v4, 0x4
+
+    invoke-virtual {v0, v3, v4, v1, v2}, Lbm;->surfaceChanged(Landroid/view/SurfaceHolder;III)V
+
+    :cond_0
     return-void
 .end method
 
