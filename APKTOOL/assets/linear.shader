@@ -53,10 +53,7 @@ void main() {
     res = (res - 0.5) * CONTRAST + 0.5;
     float g = dot(res, vec3(0.2126, 0.7152, 0.0722));
     res = mix(vec3(g), res, SATURATION);
-    if (LCD_OPACITY > 0.0) {
-        vec2 sc = vTexCoord * rubyTextureSize * 3.14159265;
-        res *= mix(1.0, clamp(abs(sin(sc.x)) * abs(sin(sc.y)) + 0.03, 0.0, 1.0), LCD_OPACITY);
-    }
+    if (LCD_OPACITY > 0.0) res *= 1.0 - 0.6 * LCD_OPACITY * max(step(0.66, fract(vTexCoord.x * rubyTextureSize.x)), step(0.66, fract(vTexCoord.y * rubyTextureSize.y)));
     gl_FragColor = vec4(mbGammaScan(res, vTexCoord, rubyTextureSize), 1.0);
 }
 ]]></fragment>

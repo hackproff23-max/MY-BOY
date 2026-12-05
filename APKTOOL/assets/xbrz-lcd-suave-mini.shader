@@ -125,8 +125,8 @@ vec3 applyLCDGrid(vec3 color, vec2 uv, vec2 textureSize) {
     if (LCD_OPACITY <= 0.0) return color;
 
     vec2 subcoord = uv * textureSize * 3.0; // Simulando R, G, B
-    vec2 grid = abs(sin(subcoord * 3.14159265));
-    float mask = grid.x * grid.y;
+    vec2 grid = step(0.66, fract(subcoord / 3.0));
+    float mask = 1.0 - 0.6 * max(grid.x, grid.y);
     
     // Interpola entre a cor normal e a cor com sombra de subpixel/linhas LCD
     float factor = mix(1.0, mask, LCD_OPACITY);

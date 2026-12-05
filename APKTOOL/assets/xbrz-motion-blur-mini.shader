@@ -238,8 +238,8 @@ void main() {
     // Efeito LCD Grid
     if (LCD_OPACITY > 0.0) {
         vec2 subcoord = vTexCoord * rubyTextureSize * 3.0;
-        vec2 grid = abs(sin(subcoord * 3.14159265));
-        float mask = grid.x * grid.y;
+        vec2 grid = step(0.66, fract(subcoord / 3.0));
+        float mask = 1.0 - 0.6 * max(grid.x, grid.y);
         res *= mix(1.0, mask, LCD_OPACITY);
     }
 

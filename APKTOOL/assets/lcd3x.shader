@@ -100,8 +100,8 @@ vec3 applyLCDGrid(vec3 color, vec2 uv, vec2 textureSize) {
     if (LCD_OPACITY <= 0.0) return color;
 
     vec2 subcoord = uv * textureSize * 3.0; // Simulando R, G, B
-    vec2 grid = abs(sin(subcoord * 3.14159265));
-    float mask = grid.x * grid.y;
+    vec2 grid = step(0.66, fract(subcoord / 3.0));
+    float mask = 1.0 - 0.6 * max(grid.x, grid.y);
     
     // Eleva a iluminação base da grade LCD em +3%
     mask = clamp(mask + 0.03, 0.0, 1.0);

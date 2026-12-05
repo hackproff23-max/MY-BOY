@@ -142,10 +142,7 @@ vec3 mbPost(vec3 c, vec2 uv, vec2 ts) {
     c = (c - 0.5) * CONTRAST + 0.5;
     float g = dot(c, vec3(0.2126, 0.7152, 0.0722));
     c = clamp(mix(vec3(g), c, SATURATION), 0.0, 1.0);
-    if (LCD_OPACITY > 0.0) {
-        vec2 gr = abs(sin(uv * ts * 9.42477796));
-        c *= mix(1.0, clamp(gr.x * gr.y + 0.03, 0.0, 1.0), LCD_OPACITY);
-    }
+    if (LCD_OPACITY > 0.0) c *= 1.0 - 0.6 * LCD_OPACITY * max(step(0.66, fract(uv.x * ts.x)), step(0.66, fract(uv.y * ts.y)));
     return mbGammaScan(c, uv, ts);
 }
 

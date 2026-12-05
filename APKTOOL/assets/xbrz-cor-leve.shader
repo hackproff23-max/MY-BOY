@@ -172,7 +172,7 @@ void main() {
     if (BRIGHTNESS != 0.0) res += BRIGHTNESS;
     if (CONTRAST != 1.0) res = (res - 0.5) * CONTRAST + 0.5;
     if (SATURATION != 1.0) res = mix(vec3(dot(res, vec3(0.2126, 0.7152, 0.0722))), res, SATURATION);
-    if (LCD_OPACITY > 0.0) res *= mix(1.0, abs(sin(vTexCoord.x * rubyTextureSize.x * 9.42477)) * abs(sin(vTexCoord.y * rubyTextureSize.y * 9.42477)), LCD_OPACITY);
+    if (LCD_OPACITY > 0.0) res *= 1.0 - 0.6 * LCD_OPACITY * max(step(0.66, fract(vTexCoord.x * rubyTextureSize.x)), step(0.66, fract(vTexCoord.y * rubyTextureSize.y)));
 
     res = mbGammaScan(res, vTexCoord, rubyTextureSize);
     gl_FragColor = vec4(clamp(res, 0.0, 1.0), 1.0);
