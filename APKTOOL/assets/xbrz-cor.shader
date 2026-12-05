@@ -18,15 +18,40 @@ precision mediump float;
 uniform sampler2D rubyTexture;
 uniform vec2 rubyTextureSize;
 varying vec2 vTexCoord;
+// ==== MYBOY PARAMS (o emulador pode injetar #defines ANTES deste bloco) ====
+#ifndef BRIGHTNESS
+#define BRIGHTNESS  0.00
+#endif
+#ifndef CONTRAST
+#define CONTRAST    1.00
+#endif
+#ifndef SATURATION
+#define SATURATION  1.00
+#endif
+#ifndef GAMMA
+#define GAMMA       1.00
+#endif
+#ifndef SHARPNESS
+#define SHARPNESS   0.00
+#endif
+#ifndef LCD_OPACITY
+#define LCD_OPACITY 0.00
+#endif
+#ifndef SCANLINES
+#define SCANLINES   0.00
+#endif
+vec3 mbGammaScan(vec3 c, vec2 uv, vec2 texSize) {
+    c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / max(GAMMA, 0.01)));
+    if (SCANLINES > 0.0) {
+        float s = 0.5 + 0.5 * cos(uv.y * texSize.y * 6.2831853);
+        c *= mix(1.0, 0.55 + 0.45 * s, SCANLINES);
+    }
+    return clamp(c, 0.0, 1.0);
+}
 
 // ==========================================
 // PARÂMETROS AJUSTÁVEIS
 // ==========================================
-#define BRIGHTNESS    0.00    // Brilho: -1.0 até 1.0
-#define CONTRAST      1.20    // Contraste: 1.0 padrão
-#define SATURATION    1.20    // Saturação: 1.0 padrão
-#define SHARPNESS     0.00    // Nitidez: 0.0 desligado
-#define LCD_OPACITY   0.10    // Grade LCD: 0.0 desligado até 1.0
 
 #define EQUAL_COLOR_TOLERANCE 0.117647
 #define STEEP_THRESHOLD 2.2
@@ -149,6 +174,7 @@ void main() {
     if (SATURATION != 1.0) res = mix(vec3(dot(res, vec3(0.2126, 0.7152, 0.0722))), res, SATURATION);
     if (LCD_OPACITY > 0.0) res *= mix(1.0, abs(sin(vTexCoord.x * rubyTextureSize.x * 9.42477)) * abs(sin(vTexCoord.y * rubyTextureSize.y * 9.42477)), LCD_OPACITY);
 
+    res = mbGammaScan(res, vTexCoord, rubyTextureSize);
     gl_FragColor = vec4(clamp(res, 0.0, 1.0), 1.0);
 }
 ]]></fragment>

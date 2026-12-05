@@ -71,7 +71,50 @@
         const float saturation = 1.30;
         const float brightness = 0.95;
 
-        void main()
+        // ==== MYBOY PARAMS (o emulador pode injetar #defines ANTES deste bloco) ====
+#ifndef BRIGHTNESS
+#define BRIGHTNESS  0.00
+#endif
+#ifndef CONTRAST
+#define CONTRAST    1.00
+#endif
+#ifndef SATURATION
+#define SATURATION  1.00
+#endif
+#ifndef GAMMA
+#define GAMMA       1.00
+#endif
+#ifndef SHARPNESS
+#define SHARPNESS   0.00
+#endif
+#ifndef LCD_OPACITY
+#define LCD_OPACITY 0.00
+#endif
+#ifndef SCANLINES
+#define SCANLINES   0.00
+#endif
+uniform vec2 rubyTextureSize;
+vec3 mbGammaScan(vec3 c, vec2 uv, vec2 texSize) {
+    c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / max(GAMMA, 0.01)));
+    if (SCANLINES > 0.0) {
+        float s = 0.5 + 0.5 * cos(uv.y * texSize.y * 6.2831853);
+        c *= mix(1.0, 0.55 + 0.45 * s, SCANLINES);
+    }
+    return clamp(c, 0.0, 1.0);
+}
+vec3 mbPost(vec3 c, vec2 uv, vec2 ts) {
+    c += BRIGHTNESS;
+    c = (c - 0.5) * CONTRAST + 0.5;
+    float g = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = clamp(mix(vec3(g), c, SATURATION), 0.0, 1.0);
+    if (LCD_OPACITY > 0.0) {
+        vec2 gr = abs(sin(uv * ts * 9.42477796));
+        c *= mix(1.0, clamp(gr.x * gr.y + 0.03, 0.0, 1.0), LCD_OPACITY);
+    }
+    return mbGammaScan(c, uv, ts);
+}
+
+void mbMain()
         {
                 vec3 c  = texture2D(rubyTexture, vTexCoord[0].xy).xyz;
                 vec3 i1 = texture2D(rubyTexture, vTexCoord[1].xy).xyz;
@@ -135,5 +178,10 @@
 
                 gl_FragColor.rgb = clamp(color, 0.0, 1.0);
         }
-    ]]></fragment>
+    
+void main() {
+    mbMain();
+    gl_FragColor = vec4(mbPost(gl_FragColor.rgb, vTexCoord[0].xy, rubyTextureSize), 1.0);
+}
+]]></fragment>
 </shader>

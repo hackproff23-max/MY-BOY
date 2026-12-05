@@ -121,31 +121,59 @@
         <item>xbr.shader</item>
         <item>nearest.shader</item>
         <item>linear.shader</item>
-        <item>gba-color.shader</item>
-        <item>grayscale.shader</item>
-        <item>hq2x.shader</item>
+        <item>xbr-lv2-5x.shader</item>
+        <item>xbr-lv2-5x-leve.shader</item>
+        <item>xbr-lv2-5x-mini.shader</item>
+        <item>xbr-lv2-3x.shader</item>
+        <item>xbr-lv2-3x-leve.shader</item>
+        <item>hq3x-lcd.shader</item>
+        <item>hq3x-lcd-leve.shader</item>
         <item>hq4x.shader</item>
-        <item>2xbr.shader</item>
-        <item>4xbr.shader</item>
-        <item>motion-blur.shader</item>
-        <item>lcd3x.shader</item>
-        <item>scanlines.shader</item>
-        <item>quilez.shader</item>
+        <item>hq4x-leve.shader</item>
+        <item>hq4x-mini.shader</item>
+        <item>xbr-4x.shader</item>
+        <item>xbrz-lcd-forte.shader</item>
+        <item>xbrz-lcd-forte-leve.shader</item>
+        <item>xbrz-lcd-forte-mini.shader</item>
+        <item>xbrz-lcd-suave.shader</item>
+        <item>xbrz-lcd-suave-leve.shader</item>
+        <item>xbrz-lcd-suave-mini.shader</item>
+        <item>xbrz-cor.shader</item>
+        <item>xbrz-cor-leve.shader</item>
+        <item>xbrz-motion-blur.shader</item>
+        <item>xbrz-motion-blur-leve.shader</item>
+        <item>xbrz-motion-blur-mini.shader</item>
+        <item>xbrz-grade.shader</item>
+        <item>xbrz-grade-leve.shader</item>
     </string-array>
     <string-array name="shader_names">
         <item>xBRZ (com controles)</item>
         <item>xBR (com controles)</item>
         <item>Puro - Nearest (com controles)</item>
         <item>Puro - Linear (com controles)</item>
-        <item>GBA color</item>
-        <item>Grayscale</item>
-        <item>HQ2x</item>
-        <item>HQ4x</item>
-        <item>2xBR</item>
-        <item>4xBR</item>
-        <item>Motion blur</item>
-        <item>LCD3x</item>
-        <item>Scanlines</item>
-        <item>Quilez</item>
+        <item>xBR lv2 5x (com controles)</item>
+        <item>xBR lv2 5x (leve) (com controles)</item>
+        <item>xBR lv2 5x (mini) (com controles)</item>
+        <item>xBR lv2 3x (com controles)</item>
+        <item>xBR lv2 3x (leve) (com controles)</item>
+        <item>HQ3x + LCD (com controles)</item>
+        <item>HQ3x + LCD (leve) (com controles)</item>
+        <item>HQ4x (com controles)</item>
+        <item>HQ4x (leve) (com controles)</item>
+        <item>HQ4x (mini) (com controles)</item>
+        <item>xBR 4x (com controles)</item>
+        <item>xBRZ LCD forte (com controles)</item>
+        <item>xBRZ LCD forte (leve) (com controles)</item>
+        <item>xBRZ LCD forte (mini) (com controles)</item>
+        <item>xBRZ LCD suave (com controles)</item>
+        <item>xBRZ LCD suave (leve) (com controles)</item>
+        <item>xBRZ LCD suave (mini) (com controles)</item>
+        <item>xBRZ cores (com controles)</item>
+        <item>xBRZ cores (leve) (com controles)</item>
+        <item>xBRZ motion blur (com controles)</item>
+        <item>xBRZ motion blur (leve) (com controles)</item>
+        <item>xBRZ motion blur (mini) (com controles)</item>
+        <item>xBRZ grade LCD (com controles)</item>
+        <item>xBRZ grade LCD (leve) (com controles)</item>
     </string-array>
 </resources>
