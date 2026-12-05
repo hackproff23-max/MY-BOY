@@ -194,6 +194,18 @@
 
     invoke-virtual {v4, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    const/16 v2, 0x38
+
+    invoke-direct {p0, v2}, Lcom/fastemulator/gba/ShaderMenu;->dp(I)I
+
+    move-result v2
+
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setMinWidth(I)V
+
+    invoke-virtual {v4, v2}, Landroid/view/View;->setMinimumWidth(I)V
+
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setWidth(I)V
+
     const-string v2, "prev"
 
     invoke-virtual {v4, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
@@ -216,13 +228,17 @@
 
     invoke-virtual {v4, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v2, 0xa0
+    const/16 v2, 0xb4
 
     invoke-direct {p0, v2}, Lcom/fastemulator/gba/ShaderMenu;->dp(I)I
 
     move-result v2
 
-    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setMinWidth(I)V
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setWidth(I)V
+
+    const v2, 0xFFFFFFFF
+
+    invoke-virtual {v4, v2}, Landroid/view/View;->setBackgroundColor(I)V
 
     invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -233,6 +249,18 @@
     const-string v2, ">"
 
     invoke-virtual {v4, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/16 v2, 0x38
+
+    invoke-direct {p0, v2}, Lcom/fastemulator/gba/ShaderMenu;->dp(I)I
+
+    move-result v2
+
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setMinWidth(I)V
+
+    invoke-virtual {v4, v2}, Landroid/view/View;->setMinimumWidth(I)V
+
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setWidth(I)V
 
     const-string v2, "next"
 
@@ -347,6 +375,36 @@
     invoke-direct {v10, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v10, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v1, v10}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    move-object v10, v1
 
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
@@ -657,7 +715,9 @@
 
     invoke-direct {p0}, Lcom/fastemulator/gba/ShaderMenu;->refresh()V
 
-    invoke-direct {p0}, Lcom/fastemulator/gba/ShaderMenu;->hide()V
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lcom/fastemulator/gba/ShaderMenu;->hide(Landroid/view/View;)V
 
     iget-object v0, v4, Lcom/fastemulator/gba/EmulatorActivity;->d:Lhm;
 
@@ -678,8 +738,8 @@
     return-void
 .end method
 
-.method private hide()V
-    .locals 2
+.method private hide(Landroid/view/View;)V
+    .locals 7
 
     iget-object v0, p0, Lcom/fastemulator/gba/ShaderMenu;->b:Landroid/os/Handler;
 
@@ -689,10 +749,81 @@
 
     iget-object v0, p0, Lcom/fastemulator/gba/ShaderMenu;->c:Landroid/view/View;
 
-    const/4 v1, 0x0
+    check-cast v0, Landroid/view/ViewGroup;
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
+
+    # titulo some; a linha das setas e do nome fica
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    # v4 = indice do slider em uso (-2 = nenhum); o rotulo fica em v4-1
+    const/4 v4, -0x2
+
+    if-eqz p1, :start
+
+    invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+
+    move-result v4
+
+    :start
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v5
+
+    :loop
+    if-ge v2, v5, :end
+
+    const/4 v3, 0x0
+
+    if-eq v2, v4, :show
+
+    add-int/lit8 v6, v4, -0x1
+
+    if-ne v2, v6, :set
+
+    :show
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    :set
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setAlpha(F)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :loop
+
+    :end
     return-void
 .end method
 
@@ -726,7 +857,7 @@
 .method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
     .locals 0
 
-    invoke-direct {p0}, Lcom/fastemulator/gba/ShaderMenu;->hide()V
+    invoke-direct {p0, p1}, Lcom/fastemulator/gba/ShaderMenu;->hide(Landroid/view/View;)V
 
     return-void
 .end method
@@ -797,7 +928,9 @@
     return-void
 
     :reset
-    invoke-direct {p0}, Lcom/fastemulator/gba/ShaderMenu;->hide()V
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v1}, Lcom/fastemulator/gba/ShaderMenu;->hide(Landroid/view/View;)V
 
     const/4 v0, 0x0
 
