@@ -1,16 +1,34 @@
 <shader language="GLSL">
 <vertex><![CDATA[
-uniform vec2 rubyTextureSize;
+uniform mediump vec2 rubyTextureSize;
 attribute vec2 aPosition;
 attribute vec2 aTexCoord;
 varying vec2 vTexCoord;
+varying vec2 vA;
+varying vec2 vB;
+varying vec2 vC;
+varying vec2 vD;
+varying vec2 vF;
+varying vec2 vG;
+varying vec2 vH;
+varying vec2 vI;
 
 void main() {
+    vec2 t = 1.0 / rubyTextureSize;
+    vA = aTexCoord + t * vec2(-1.0, -1.0);
+    vB = aTexCoord + t * vec2(0.0, -1.0);
+    vC = aTexCoord + t * vec2(1.0, -1.0);
+    vD = aTexCoord + t * vec2(-1.0, 0.0);
+    vF = aTexCoord + t * vec2(1.0, 0.0);
+    vG = aTexCoord + t * vec2(-1.0, 1.0);
+    vH = aTexCoord + t * vec2(0.0, 1.0);
+    vI = aTexCoord + t * vec2(1.0, 1.0);
+
     gl_Position = vec4(aPosition, 0.0, 1.0);
     vTexCoord = aTexCoord;
 }
 ]]></vertex>
-<fragment filter="nearest" output_width="300%" output_height="300%"><![CDATA[
+<fragment filter="nearest" output_width="280%" output_height="280%"><![CDATA[
 #ifdef GL_ES
 precision mediump float;
 #endif
@@ -18,6 +36,14 @@ precision mediump float;
 uniform sampler2D rubyTexture;
 uniform vec2 rubyTextureSize;
 varying vec2 vTexCoord;
+varying vec2 vA;
+varying vec2 vB;
+varying vec2 vC;
+varying vec2 vD;
+varying vec2 vF;
+varying vec2 vG;
+varying vec2 vH;
+varying vec2 vI;
 // ==== MYBOY PARAMS (o emulador pode injetar #defines ANTES deste bloco) ====
 #ifndef BRIGHTNESS
 #define BRIGHTNESS  0.00
@@ -91,11 +117,11 @@ void main() {
     vec2 coord = vTexCoord - pos * texel;
 
     // Amostragem da matriz xBR
-    vec3 B = P( 0.0, -1.0, coord, texel);
-    vec3 D = P(-1.0,  0.0, coord, texel);
-    vec3 E = P( 0.0,  0.0, coord, texel);
-    vec3 F = P( 1.0,  0.0, coord, texel);
-    vec3 H = P( 0.0,  1.0, coord, texel);
+    vec3 B = texture2D(rubyTexture, vB).rgb;
+    vec3 D = texture2D(rubyTexture, vD).rgb;
+    vec3 E = texture2D(rubyTexture, vTexCoord).rgb;
+    vec3 F = texture2D(rubyTexture, vF).rgb;
+    vec3 H = texture2D(rubyTexture, vH).rgb;
 
     // J5 Prime: um canto so mistura se E difere dos dois vizinhos dele.
     bool ef = (E != F), eh = (E != H), ed = (E != D), eb = (E != B);
@@ -103,10 +129,10 @@ void main() {
     vec3 A = E, C = E, G = E, I = E;
     // Area lisa ou borda reta: pula as leituras extras (saida identica)
     if (cz || cw || cy || cx) {
-        A = P(-1.0, -1.0, coord, texel);
-        C = P( 1.0, -1.0, coord, texel);
-        G = P(-1.0,  1.0, coord, texel);
-        I = P( 1.0,  1.0, coord, texel);
+        A = texture2D(rubyTexture, vA).rgb;
+        C = texture2D(rubyTexture, vC).rgb;
+        G = texture2D(rubyTexture, vG).rgb;
+        I = texture2D(rubyTexture, vI).rgb;
     }
 
     // Controle de Blending (0.0 = NONE, 1.0 = NORMAL, 2.0 = DOMINANT)
