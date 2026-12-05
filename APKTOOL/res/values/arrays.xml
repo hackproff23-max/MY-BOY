@@ -146,6 +146,7 @@
         <item>xbrz-motion-blur-mini.shader</item>
         <item>xbrz-grade.shader</item>
         <item>xbrz-grade-leve.shader</item>
+        <item>hq4x-custom.shader</item>
     </string-array>
     <string-array name="shader_names">
         <item>xBRZ (com controles)</item>
@@ -177,5 +178,6 @@
         <item>xBRZ motion blur (mini) (com controles)</item>
         <item>xBRZ grade LCD (com controles)</item>
         <item>xBRZ grade LCD (leve) (com controles)</item>
+        <item>HQ4x Custom (com controles)</item>
     </string-array>
 </resources>
