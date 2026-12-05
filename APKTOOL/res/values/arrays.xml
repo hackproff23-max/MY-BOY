@@ -140,6 +140,7 @@
         <item>xbrz-lcd-suave-mini.shader</item>
         <item>xbrz-cor.shader</item>
         <item>xbrz-cor-leve.shader</item>
+        <item>xbrz-cor-j5prime.shader</item>
         <item>xbrz-motion-blur.shader</item>
         <item>xbrz-motion-blur-leve.shader</item>
         <item>xbrz-motion-blur-mini.shader</item>
@@ -170,6 +171,7 @@
         <item>xBRZ LCD suave (mini) (com controles)</item>
         <item>xBRZ cores (com controles)</item>
         <item>xBRZ cores (leve) (com controles)</item>
+        <item>J5 Prime xBRZ cores (com controles)</item>
         <item>xBRZ motion blur (com controles)</item>
         <item>xBRZ motion blur (leve) (com controles)</item>
         <item>xBRZ motion blur (mini) (com controles)</item>
