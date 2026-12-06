@@ -63,6 +63,12 @@
 
     iput-object v0, p0, Lbm;->c:Ljava/util/Map;
 
+    iget v1, p0, Lbm;->f:I
+
+    iget v2, p0, Lbm;->g:I
+
+    invoke-static {v0, v1, v2}, Lcom/fastemulator/gba/MbHole;->fix(Ljava/util/Map;II)V
+
     iget v0, p0, Lbm;->f:I
 
     iget v1, p0, Lbm;->g:I
@@ -103,6 +109,14 @@
     check-cast v0, Landroid/graphics/Rect;
 
     :goto_0
+    iget v1, p0, Lbm;->f:I
+
+    iget v4, p0, Lbm;->g:I
+
+    invoke-static {v1, v4, v0, v3}, Lcom/fastemulator/gba/MbHole;->rect(IILandroid/graphics/Rect;Lcom/fastemulator/gba/EmulatorActivity;)Landroid/graphics/Rect;
+
+    move-result-object v0
+
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1

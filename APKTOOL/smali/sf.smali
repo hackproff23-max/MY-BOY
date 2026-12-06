@@ -35,6 +35,14 @@
 
     iput-object v0, p0, Lsf;->b:Landroid/graphics/RectF;
 
+    new-instance p3, Landroid/graphics/Rect;
+
+    const/16 v0, -0x7d0
+
+    const/16 p2, -0x7cf
+
+    invoke-direct {p3, v0, v0, p2, p2}, Landroid/graphics/Rect;-><init>(IIII)V
+
     iput-object p3, p0, Lsf;->c:Landroid/graphics/Rect;
 
     iput p1, p0, Lsf;->a:I
