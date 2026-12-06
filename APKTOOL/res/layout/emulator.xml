@@ -3,7 +3,7 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <SurfaceView android:id="@id/emulator" android:layout_width="match_parent" android:layout_height="match_parent" />
     <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
-      android:src="@drawable/mb_gba_shell" android:scaleType="fitXY"
+      android:src="@drawable/mb_gba_shell_image" android:scaleType="fitXY"
       android:clickable="false" android:focusable="false"
       android:importantForAccessibility="no" />
 </FrameLayout>
