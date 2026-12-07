@@ -189,13 +189,25 @@
 
     const-string v1, "start"
 
-    const/16 v4, 0x242
+    const/16 v4, 0x141
 
-    const/16 v5, 0x1af1
+    const/16 v5, 0x1a7a
 
-    const/16 v6, 0x579
+    const/16 v6, 0x589
 
-    const/16 v7, 0x2018
+    const/16 v7, 0x200c
+
+    invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
+
+    const-string v1, "select"
+
+    const/16 v4, 0x2187
+
+    const/16 v5, 0x1a7a
+
+    const/16 v6, 0x25cf
+
+    const/16 v7, 0x200c
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 

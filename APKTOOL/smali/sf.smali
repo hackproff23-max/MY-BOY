@@ -35,21 +35,10 @@
 
     iput-object v0, p0, Lsf;->b:Landroid/graphics/RectF;
 
-    # FIX controles: a regiao da textura (p3) volta a ser a original do atlas.
-    # Antes TODO controle era trocado por um retangulo fora do atlas (-2000),
-    # que amostrava o pixel opaco do canto e virava bloco preto.
-    # Somente os botoes A e B dos cantos (zonas de toque nos ombros vermelhos
-    # da moldura, que ja trazem a letra desenhada) ficam sem desenho: usam uma
-    # area 100% transparente do atlas (256 x 256 -> x 100..104, y 140..144).
-    sget-object v0, Lev;->e:Landroid/graphics/Rect;
-
-    if-eq p3, v0, :mb_hide
-
-    sget-object v0, Lev;->h:Landroid/graphics/Rect;
-
-    if-ne p3, v0, :mb_keep
-
-    :mb_hide
+    # Os botoes ja vem DESENHADOS na imagem da moldura (mb_shell.png).
+    # Entao nenhum controle e desenhado por cima: todos usam uma area 100%
+    # transparente do atlas (256 x 256 -> x 100..104, y 140..144).
+    # As zonas de toque usam o retangulo de destino (b), nao esta regiao.
     new-instance p3, Landroid/graphics/Rect;
 
     const/16 v0, 0x64
@@ -62,7 +51,6 @@
 
     invoke-direct {p3, v0, v1, v2, v3}, Landroid/graphics/Rect;-><init>(IIII)V
 
-    :mb_keep
     iput-object p3, p0, Lsf;->c:Landroid/graphics/Rect;
 
     iput p1, p0, Lsf;->a:I
