@@ -664,6 +664,16 @@
 .method public static drawCtl(Lg80;Lsf;)V
     .locals 8
 
+    invoke-static {p0, p1}, Lcom/fastemulator/gba/MbPress;->draw(Lg80;Lsf;)Z
+
+    move-result v0
+
+    if-eqz v0, :mb_press_skip
+
+    return-void
+
+    :mb_press_skip
+
     instance-of v0, p1, Lkk0;
 
     if-nez v0, :tiled
