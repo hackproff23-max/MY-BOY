@@ -13,6 +13,8 @@
 .field public static shV:Lf80;
 .field public static shW:I
 .field public static shH:I
+.field public static shBW:I
+.field public static shBH:I
 
 .method static constructor <clinit>()V
     .locals 1
@@ -1171,8 +1173,9 @@
 .end method
 
 # ---- moldura do console desenhada no GL (entre o jogo e os botoes) ------
+# Usa MbHole.xf(): corta a margem transparente do PNG e mantem a proporcao
 .method public static drawShell(Lg80;Lbm;)V
-    .locals 6
+    .locals 10
 
     :try_start_0
     iget v0, p1, Lbm;->f:I
@@ -1207,6 +1210,18 @@
 
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v4
+
+    sput v4, Lcom/fastemulator/gba/HdPad;->shBW:I
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v4
+
+    sput v4, Lcom/fastemulator/gba/HdPad;->shBH:I
+
     sput-object p0, Lcom/fastemulator/gba/HdPad;->shG:Lg80;
 
     const/4 v4, 0x0
@@ -1239,15 +1254,53 @@
 
     sput v1, Lcom/fastemulator/gba/HdPad;->shH:I
 
+    invoke-static {v0, v1}, Lcom/fastemulator/gba/MbHole;->xf(II)V
+
+    sget v3, Lcom/fastemulator/gba/MbHole;->vx:I
+
+    sget v4, Lcom/fastemulator/gba/MbHole;->vy:I
+
+    sget v5, Lcom/fastemulator/gba/MbHole;->vw:I
+
+    add-int/2addr v5, v3
+
+    sget v8, Lcom/fastemulator/gba/MbHole;->vh:I
+
+    add-int/2addr v8, v4
+
+    int-to-float v3, v3
+
+    int-to-float v4, v4
+
+    int-to-float v5, v5
+
+    int-to-float v8, v8
+
     new-instance v2, Landroid/graphics/RectF;
 
-    int-to-float v3, v0
+    invoke-direct {v2, v3, v4, v5, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    int-to-float v4, v1
+    sget v3, Lcom/fastemulator/gba/HdPad;->shBW:I
 
-    const/4 v5, 0x0
+    sget v4, Lcom/fastemulator/gba/HdPad;->shBH:I
 
-    invoke-direct {v2, v5, v5, v3, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
+    const/16 v9, 0x2710
+
+    mul-int/lit8 v6, v3, 0x28
+
+    div-int/2addr v6, v9
+
+    mul-int/lit8 v7, v4, 0x55
+
+    div-int/2addr v7, v9
+
+    sub-int v8, v3, v6
+
+    sub-int v9, v4, v7
+
+    new-instance v5, Landroid/graphics/Rect;
+
+    invoke-direct {v5, v6, v7, v8, v9}, Landroid/graphics/Rect;-><init>(IIII)V
 
     sget-object v3, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
 
