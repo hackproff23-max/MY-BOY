@@ -1092,6 +1092,10 @@
 
     invoke-interface {v5, v7}, Lg80;->m(Le80;)V
 
+    const/16 v6, 0xbe2
+
+    invoke-static {v6}, Landroid/opengl/GLES10;->glEnable(I)V
+
     iget-object v4, v4, Lel0;->j:Ljava/util/ArrayList;
 
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
