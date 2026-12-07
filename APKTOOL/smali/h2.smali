@@ -1078,6 +1078,8 @@
 
     invoke-interface {v8, v5}, Lg80;->o(Lf80;)V
 
+    invoke-static {v8, v3}, Lcom/fastemulator/gba/HdPad;->drawShell(Lg80;Lbm;)V
+
     iget-object v4, v4, Lcom/fastemulator/gba/EmulatorActivity;->L:Lel0;
 
     if-eqz v4, :cond_19

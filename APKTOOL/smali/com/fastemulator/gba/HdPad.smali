@@ -8,6 +8,11 @@
 .field public static scanned:Z
 .field public static sx:F
 .field public static sy:F
+.field public static shG:Lg80;
+.field public static shT:Le80;
+.field public static shV:Lf80;
+.field public static shW:I
+.field public static shH:I
 
 .method static constructor <clinit>()V
     .locals 1
@@ -770,6 +775,29 @@
     or-int/lit8 v1, v1, 0x2
 
     :k2
+    iget v2, p0, Lkk0;->e:I
+
+    const/4 v3, 0x4
+
+    if-ne v2, v3, :k3
+
+    iget v2, p0, Lkk0;->f:I
+
+    const/16 v3, 0x8
+
+    if-ne v2, v3, :k3
+
+    and-int/lit8 v2, v1, 0x1
+
+    shl-int/lit8 v2, v2, 0x1
+
+    shr-int/lit8 v3, v1, 0x1
+
+    and-int/lit8 v3, v3, 0x1
+
+    or-int v1, v2, v3
+
+    :k3
     return v1
 
     :notkk
@@ -948,6 +976,26 @@
 
     const/4 v2, 0x1
 
+    move-object v3, p1
+
+    check-cast v3, Lkk0;
+
+    iget v4, v3, Lkk0;->e:I
+
+    const/4 v5, 0x4
+
+    if-ne v4, v5, :go
+
+    iget v4, v3, Lkk0;->f:I
+
+    const/16 v5, 0x8
+
+    if-ne v4, v5, :go
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x2
+
     goto :go
 
     :dp
@@ -996,7 +1044,7 @@
 
     move-result v11
 
-    const v12, 0x3dcccccd    # 0.1f
+    const v12, 0x3d4ccccd    # 0.05f
 
     mul-float/2addr v10, v12
 
@@ -1118,6 +1166,118 @@
     iget-object v0, p1, Lsf;->d:Lf80;
 
     invoke-interface {p0, v0}, Lg80;->o(Lf80;)V
+
+    return-void
+.end method
+
+# ---- moldura do console desenhada no GL (entre o jogo e os botoes) ------
+.method public static drawShell(Lg80;Lbm;)V
+    .locals 6
+
+    :try_start_0
+    iget v0, p1, Lbm;->f:I
+
+    iget v1, p1, Lbm;->g:I
+
+    if-le v0, v1, :ret
+
+    sget-object v2, Lcom/fastemulator/gba/HdPad;->el:Lel0;
+
+    if-eqz v2, :ret
+
+    sget-object v3, Lcom/fastemulator/gba/HdPad;->shG:Lg80;
+
+    if-eq v3, p0, :same
+
+    iget-object v2, v2, Lel0;->f:Landroid/content/Context;
+
+    invoke-virtual {v2}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object v2
+
+    const-string v3, "mb_shell.png"
+
+    invoke-virtual {v2, v3}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    sput-object p0, Lcom/fastemulator/gba/HdPad;->shG:Lg80;
+
+    const/4 v4, 0x0
+
+    sput-object v4, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
+
+    sput-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
+
+    sput v4, Lcom/fastemulator/gba/HdPad;->shW:I
+
+    invoke-interface {p0, v3}, Lg80;->n(Landroid/graphics/Bitmap;)Le80;
+
+    move-result-object v4
+
+    sput-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
+
+    :same
+    sget v2, Lcom/fastemulator/gba/HdPad;->shW:I
+
+    if-ne v2, v0, :rebuild
+
+    sget v2, Lcom/fastemulator/gba/HdPad;->shH:I
+
+    if-eq v2, v1, :draw
+
+    :rebuild
+    sput v0, Lcom/fastemulator/gba/HdPad;->shW:I
+
+    sput v1, Lcom/fastemulator/gba/HdPad;->shH:I
+
+    new-instance v2, Landroid/graphics/RectF;
+
+    int-to-float v3, v0
+
+    int-to-float v4, v1
+
+    const/4 v5, 0x0
+
+    invoke-direct {v2, v5, v5, v3, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    sget-object v3, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
+
+    sget-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
+
+    invoke-interface {p0, v3, v2, v5, v4}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
+
+    move-result-object v3
+
+    sput-object v3, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
+
+    :draw
+    sget-object v2, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
+
+    if-eqz v2, :ret
+
+    sget-object v3, Lcom/fastemulator/gba/HdPad;->shT:Le80;
+
+    invoke-interface {p0, v3}, Lg80;->m(Le80;)V
+
+    invoke-interface {p0, v2}, Lg80;->o(Lf80;)V
+
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
+    :ret
+    return-void
+
+    :catch_0
+    move-exception v0
 
     return-void
 .end method

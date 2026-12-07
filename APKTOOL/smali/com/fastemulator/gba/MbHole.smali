@@ -141,25 +141,25 @@
 
     const-string v1, "dpad"
 
-    const/16 v4, 0xcb
+    const/16 v4, 0xd6
 
     const/16 v5, 0xcea
 
-    const/16 v6, 0x6ba
+    const/16 v6, 0x6af
 
-    const/16 v7, 0x19eb
+    const/16 v7, 0x19df
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 
     const-string v1, "ab"
 
-    const/16 v4, 0x1fc0
+    const/16 v4, 0x1fb6
 
-    const/16 v5, 0x1265
+    const/16 v5, 0x118f
 
-    const/16 v6, 0x26e5
+    const/16 v6, 0x26eb
 
-    const/16 v7, 0x1bde
+    const/16 v7, 0x1bd2
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 
@@ -189,13 +189,13 @@
 
     const-string v1, "start"
 
-    const/16 v4, 0x217
+    const/16 v4, 0x242
 
-    const/16 v5, 0x1a7a
+    const/16 v5, 0x1af1
 
-    const/16 v6, 0x5bf
+    const/16 v6, 0x579
 
-    const/16 v7, 0x2083
+    const/16 v7, 0x2018
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 
@@ -205,21 +205,21 @@
 
     const/16 v5, 0xd90
 
-    const/16 v6, 0x22d8
+    const/16 v6, 0x22f3
 
-    const/16 v7, 0x1235
+    const/16 v7, 0x127c
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 
     const-string v1, "ff"
 
-    const/16 v4, 0x22ed
+    const/16 v4, 0x22d2
 
-    const/16 v5, 0xca2
+    const/16 v5, 0xc67
 
-    const/16 v6, 0x24ef
+    const/16 v6, 0x2514
 
-    const/16 v7, 0x1118
+    const/16 v7, 0x116b
 
     invoke-static/range {v0 .. v7}, Lcom/fastemulator/gba/MbHole;->put(Ljava/util/Map;Ljava/lang/String;IIIIII)V
 
