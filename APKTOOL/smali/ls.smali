@@ -1010,7 +1010,11 @@
     return-void
 
     :cond_0
-    invoke-static {p1}, Landroid/opengl/GLES10;->glDisable(I)V
+    # FIX blend nos controles: antes desligava o blend aqui e os botoes
+    # (textura vkeypad com alfa) viravam blocos pretos opacos por cima
+    # do jogo. Blend sempre ligado; o quadro do jogo e opaco (alfa 1.0),
+    # entao ligar o blend nao muda o jogo nem a moldura.
+    invoke-static {p1}, Landroid/opengl/GLES10;->glEnable(I)V
 
     return-void
 .end method
