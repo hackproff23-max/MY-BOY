@@ -140,7 +140,7 @@
 .end method
 
 # copia do retangulo encolhida 7% em cada lado
-.method private static ins(Landroid/graphics/RectF;)Landroid/graphics/RectF;
+.method private static ins(Landroid/graphics/RectF;F)Landroid/graphics/RectF;
     .locals 4
 
     new-instance v0, Landroid/graphics/RectF;
@@ -155,15 +155,63 @@
 
     move-result v2
 
-    const v3, 0x3d8f5c29    # 0.07f
+    mul-float/2addr v1, p1
 
-    mul-float/2addr v1, v3
-
-    mul-float/2addr v2, v3
+    mul-float/2addr v2, p1
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/RectF;->inset(FF)V
 
     return-object v0
+.end method
+
+.method private static step(Lsf;Z)V
+    .locals 3
+
+    iget v0, p0, Lsf;->an:F
+
+    const v1, 0x3e99999a    # 0.3f
+
+    if-eqz p1, :s_down
+
+    add-float/2addr v0, v1
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v0, v2
+
+    if-lez v1, :s_st
+
+    move v0, v2
+
+    goto :s_st
+
+    :s_down
+    sub-float/2addr v0, v1
+
+    const/4 v2, 0x0
+
+    cmpg-float v1, v0, v2
+
+    if-gez v1, :s_st
+
+    move v0, v2
+
+    :s_st
+    iput v0, p0, Lsf;->an:F
+
+    const/high16 v1, 0x40000000    # 2.0f
+
+    sub-float/2addr v1, v0
+
+    mul-float/2addr v1, v0
+
+    const v2, 0x3d8f5c29    # 0.07f
+
+    mul-float/2addr v1, v2
+
+    iput v1, p0, Lsf;->af:F
+
+    return-void
 .end method
 
 .method public static draw(Lg80;Lsf;)Z
@@ -195,19 +243,45 @@
 
     iget-boolean v1, p1, Lsf;->p:Z
 
-    if-eqz v1, :yes
+    invoke-static {p1, v1}, Lcom/fastemulator/gba/MbPress;->step(Lsf;Z)V
 
+    iget v2, p1, Lsf;->an:F
+
+    if-nez v1, :np_go
+
+    const/4 v3, 0x0
+
+    cmpl-float v3, v2, v3
+
+    if-nez v3, :np_go
+
+    const/4 v3, 0x0
+
+    iput-boolean v3, p1, Lsf;->q:Z
+
+    goto :yes
+
+    :np_go
     iget-boolean v1, p1, Lsf;->q:Z
 
-    if-nez v1, :draw1
+    if-eqz v1, :np_rb
 
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    cmpl-float v3, v2, v3
+
+    if-eqz v3, :draw1
+
+    :np_rb
     invoke-static {p1}, Lcom/fastemulator/gba/MbPress;->shellRect(Lsf;)Landroid/graphics/Rect;
 
     move-result-object v2
 
     iget-object v3, p1, Lsf;->b:Landroid/graphics/RectF;
 
-    invoke-static {v3}, Lcom/fastemulator/gba/MbPress;->ins(Landroid/graphics/RectF;)Landroid/graphics/RectF;
+    iget v4, p1, Lsf;->af:F
+
+    invoke-static {v3, v4}, Lcom/fastemulator/gba/MbPress;->ins(Landroid/graphics/RectF;F)Landroid/graphics/RectF;
 
     move-result-object v4
 
@@ -270,7 +344,39 @@
 
     move-result v1
 
+    if-eqz v1, :t_rel
+
+    const/4 v2, 0x1
+
+    invoke-static {p1, v2}, Lcom/fastemulator/gba/MbPress;->step(Lsf;Z)V
+
+    goto :t_go
+
+    :t_rel
+    const/4 v2, 0x0
+
+    invoke-static {p1, v2}, Lcom/fastemulator/gba/MbPress;->step(Lsf;Z)V
+
+    iget v2, p1, Lsf;->an:F
+
+    const/4 v3, 0x0
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :t_hold
+
+    const/4 v2, 0x0
+
+    iput v2, p1, Lsf;->r:I
+
+    goto :yes
+
+    :t_hold
+    iget v1, p1, Lsf;->r:I
+
     if-eqz v1, :yes
+
+    :t_go
 
     instance-of v2, p1, Lkk0;
 
@@ -286,6 +392,14 @@
 
     :dims
     mul-int v5, v3, v4
+
+    iget v6, p1, Lsf;->an:F
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    cmpl-float v6, v6, v7
+
+    if-nez v6, :build
 
     iget v6, p1, Lsf;->r:I
 
@@ -353,7 +467,9 @@
 
     move-result-object v13
 
-    invoke-static {v12}, Lcom/fastemulator/gba/MbPress;->ins(Landroid/graphics/RectF;)Landroid/graphics/RectF;
+    iget v2, p1, Lsf;->af:F
+
+    invoke-static {v12, v2}, Lcom/fastemulator/gba/MbPress;->ins(Landroid/graphics/RectF;F)Landroid/graphics/RectF;
 
     move-result-object v2
 

@@ -4,6 +4,10 @@
 
 
 # instance fields
+.field public an:F
+
+.field public af:F
+
 .field public a:I
 
 .field public b:Landroid/graphics/RectF;
