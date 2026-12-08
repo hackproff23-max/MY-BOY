@@ -147,6 +147,10 @@
         <item>xbrz-grade.shader</item>
         <item>xbrz-grade-leve.shader</item>
         <item>hq4x-custom.shader</item>
+        <item>xbr-nivel-1x.shader</item>
+        <item>xbr-nivel-2x.shader</item>
+        <item>xbr-nivel-3x.shader</item>
+        <item>xbr-nivel-4x.shader</item>
     </string-array>
     <string-array name="shader_names">
         <item>xBRZ (com controles)</item>
@@ -179,5 +183,9 @@
         <item>xBRZ grade LCD (com controles)</item>
         <item>xBRZ grade LCD (leve) (com controles)</item>
         <item>HQ4x Custom (com controles)</item>
+        <item>xBR Nível 1x - pixels originais (com controles)</item>
+        <item>xBR Nível 2x - suave (com controles)</item>
+        <item>xBR Nível 3x - equilibrado (com controles)</item>
+        <item>xBR Nível 4x - máxima qualidade (com controles)</item>
     </string-array>
 </resources>

@@ -1,0 +1,50 @@
+MY BOY - SHADERS xBR NIVEL 1x / 2x / 3x / 4x
+============================================
+(trabalho na branch hq4x, criada a partir do commit 066d788)
+
+O QUE FOI FEITO
+- 4 shaders novos, todos com o MESMO algoritmo (xBR-lv2, o mesmo do
+  xbr-lv2-3x que ja estava no repo). So muda a escala de saida, que e o
+  "controle de qualidade / suavizacao de bordas":
+    xbr-nivel-1x.shader  saida 100%  pixels originais, sem suavizacao
+                         (o xBR so age a partir de 2x; e o ponto de comparacao)
+    xbr-nivel-2x.shader  saida 200%  bordas suavizadas, mais leve
+    xbr-nivel-3x.shader  saida 300%  equilibrado
+    xbr-nivel-4x.shader  saida 400%  bordas mais finas, mais pesado
+- Todos usam os sliders do menu (brilho, contraste, saturacao, gamma, nitidez,
+  grade LCD, scanlines). Ajustes fixos iguais ao xbr-lv2-3x: contraste 1.10 e
+  saturacao 1.10 (neutros nos demais).
+- NOVO: o slider Nitidez agora funciona nestes shaders (soma por cima do valor
+  fixo 0.00). Na posicao padrao nada muda.
+- Nomes no menu:
+    xBR Nivel 1x - pixels originais / 2x - suave / 3x - equilibrado /
+    4x - maxima qualidade   (todos "com controles")
+- Os shaders antigos NAO foram mexidos (xBR, xBR lv2 3x/5x, xBR 4x etc.).
+
+O QUE JA FOI DESCOBERTO
+- Lista de shaders = APKTOOL/res/values/arrays.xml ("shaders" e
+  "shader_names", sempre com o mesmo numero de itens: agora 34 e 34).
+- O workflow so compilava push em main/master. O build.yml deste zip inclui
+  a branch hq4x no gatilho, para o push na hq4x gerar o APK sozinho.
+  (Sem ele: GitHub > Actions > Build MyBoy HD APK > Run workflow > escolher hq4x.)
+- ATENCAO: o enviar.sh faz "git push origin main". Na branch hq4x NAO use ele.
+- O shader 4x pesa mais que o 2x. Se o celular engasgar, use 2x ou 3x.
+
+ARQUIVOS DO ZIP
+- APKTOOL/assets/xbr-nivel-1x.shader ... xbr-nivel-4x.shader   (novos)
+- APKTOOL/res/values/arrays.xml                                (+4 itens)
+- .github/workflows/build.yml                                  (+ branch hq4x)
+
+COMO APLICAR (Termux)
+1) Criar a branch (so na primeira vez) e entrar nela:
+     cd ~/MY-BOY
+     git fetch origin
+     git checkout -b hq4x 066d788   # se ja existir: git checkout hq4x
+2) Extrair o zip e enviar para a hq4x:
+     unzip -o ~/storage/downloads/xbr-niveis.zip -d ~/MY-BOY
+     git add -A
+     git commit -m "Adiciona shaders xBR nivel 1x a 4x com controles"
+     git push -u origin hq4x
+3) O GitHub Actions compila o APK da branch hq4x. Baixe em Actions > artefato
+   MyBoy-HD-apk. No jogo, escolha "xBR Nivel ..." no menu de shaders.
+Voltar para a main: git checkout main
