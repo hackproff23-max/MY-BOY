@@ -32,6 +32,15 @@
     return-void
 
     :filt
+    const/16 v1, 0x63
+
+    if-ne v0, v1, :mb_norm
+
+    invoke-virtual {p0}, Lcom/fastemulator/gba/CatAdapter;->mbRecent()V
+
+    return-void
+
+    :mb_norm
     invoke-super {p0}, Landroid/widget/ArrayAdapter;->getCount()I
 
     move-result v1
@@ -220,6 +229,49 @@
     invoke-virtual {p0}, Lcom/fastemulator/gba/CatAdapter;->rebuild()V
 
     invoke-super {p0}, Landroid/widget/ArrayAdapter;->notifyDataSetChanged()V
+
+    return-void
+.end method
+
+
+.method public final mbRecent()V
+    .locals 4
+
+    invoke-super {p0}, Landroid/widget/ArrayAdapter;->getCount()I
+
+    move-result v0
+
+    new-array v1, v0, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    :mb_lp
+    if-ge v2, v0, :mb_dn
+
+    invoke-super {p0, v2}, Landroid/widget/ArrayAdapter;->getItem(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    aput-object v3, v1, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :mb_lp
+
+    :mb_dn
+    invoke-virtual {p0}, Landroid/widget/ArrayAdapter;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lcom/fastemulator/gba/MbRecent;->build(Landroid/content/Context;[Ljava/lang/String;)[I
+
+    move-result-object v2
+
+    iput-object v2, p0, Lcom/fastemulator/gba/CatAdapter;->map:[I
 
     return-void
 .end method

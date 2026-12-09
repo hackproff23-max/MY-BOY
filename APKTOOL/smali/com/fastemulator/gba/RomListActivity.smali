@@ -1017,15 +1017,16 @@
 .method public mbFav(Landroid/view/View;)V
     .locals 2
 
-    const-string v0, "Favoritos: em breve"
+    sget v0, Lcom/fastemulator/gba/Cat;->cur:I
+
+    const/16 v1, 0x63
+
+    if-ne v0, v1, :mb_on
 
     const/4 v1, 0x0
 
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :mb_on
+    invoke-static {p0, v1}, Lcom/fastemulator/gba/Cat;->select(Lcom/fastemulator/gba/RomListActivity;I)V
 
     return-void
 .end method

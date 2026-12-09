@@ -121,6 +121,8 @@
 .method public static upd(Lcom/fastemulator/gba/RomListActivity;)V
     .locals 8
 
+    invoke-static {p0}, Lcom/fastemulator/gba/MbRecent;->title(Lcom/fastemulator/gba/RomListActivity;)V
+
     iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 
     if-eqz v0, :hl

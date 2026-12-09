@@ -105,7 +105,7 @@
 .end method
 
 # save state mais recente da ROM (ou null)
-.method private static latest(Ljava/lang/String;)Ljava/io/File;
+.method public static latest(Ljava/lang/String;)Ljava/io/File;
     .locals 10
 
     const-string v0, "save"
@@ -157,6 +157,13 @@
     goto :lp
 
     :done
+    if-nez v3, :mb_hv
+
+    invoke-static {p0}, Lcom/fastemulator/gba/MbRecent;->sav(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v3
+
+    :mb_hv
     return-object v3
 .end method
 
@@ -296,7 +303,7 @@
 
     check-cast v3, Landroid/widget/ImageView;
 
-    const-string v4, "mb_row_pad"
+    const-string v4, "mb_gba_roxo"
 
     const-string v5, "drawable"
 
@@ -306,7 +313,6 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    invoke-static {v1, v3, v0}, Lcom/fastemulator/gba/Cover;->bind(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;)V
 
     :nothumb
     invoke-static {v1, p1}, Lcom/fastemulator/gba/MbRow;->size(Landroid/content/Context;Ld90;)Ljava/lang/String;

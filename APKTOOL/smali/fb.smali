@@ -77,6 +77,8 @@
 
     check-cast p1, Ld90;
 
+    invoke-static {p0, p1}, Lcom/fastemulator/gba/MbRecent;->mark(Landroid/content/Context;Ljava/lang/Object;)V
+
     iget-object p1, p1, Ld90;->b:Landroid/net/Uri;
 
     new-instance p2, Landroid/content/Intent;

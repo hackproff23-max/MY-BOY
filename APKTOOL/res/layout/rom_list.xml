@@ -66,7 +66,7 @@
         </HorizontalScrollView>
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="16dp" android:paddingTop="10dp" android:paddingRight="18dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
             <View android:background="@drawable/mb_dk_bar" android:layout_width="5dp" android:layout_height="30dp" />
-            <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="0dp" android:layout_weight="1.0" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="Meus Jogos" />
+            <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="0dp" android:layout_weight="1.0" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:id="@+id/mb_title" android:text="Meus Jogos" />
             <TextView android:textSize="16.0sp" android:textColor="#ffa0a0b8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total: " />
             <TextView android:id="@+id/mb_count" android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ff9b6bff" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         </LinearLayout>
@@ -78,8 +78,8 @@
             <View android:background="@drawable/mb_dk_bar" android:layout_width="64dp" android:layout_height="4dp" android:layout_marginTop="5dp" />
         </LinearLayout>
         <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="mbFav" android:clickable="true" android:focusable="true">
-            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_dk_star" android:importantForAccessibility="no" />
-            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff8d8da3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Favoritos" />
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/mb_dk_recent" android:importantForAccessibility="no" />
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff8d8da3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Recentes" />
             <View android:layout_width="64dp" android:layout_height="4dp" android:layout_marginTop="5dp" />
         </LinearLayout>
         <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="mbSettings" android:clickable="true" android:focusable="true">
