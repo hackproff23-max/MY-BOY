@@ -1284,7 +1284,7 @@
 
 # monta as 36 celulas do d-pad; mask: 1=cima 2=baixo 4=esquerda 8=direita
 .method public static buildPersp(Lg80;Lsf;I)V
-    .locals 11
+    .locals 9
 
     sget-object v0, Lcom/fastemulator/gba/HdPad;->el:Lel0;
 
@@ -1298,7 +1298,7 @@
 
     if-nez v1, :have
 
-    const/16 v1, 0x24
+    const/4 v1, 0x1
 
     new-array v1, v1, [Lf80;
 
@@ -1339,65 +1339,56 @@
     sub-float/2addr v3, v4
 
     :nu
-    const/4 v4, 0x0
+    new-instance v5, Landroid/graphics/RectF;
 
-    cmpl-float v5, v2, v4
+    iget-object v6, p1, Lsf;->b:Landroid/graphics/RectF;
 
-    if-eqz v5, :nodiag
+    invoke-direct {v5, v6}, Landroid/graphics/RectF;-><init>(Landroid/graphics/RectF;)V
 
-    cmpl-float v5, v3, v4
+    invoke-virtual {v5}, Landroid/graphics/RectF;->width()F
 
-    if-eqz v5, :nodiag
+    move-result v6
 
-    const v4, 0x3f3504f3
+    invoke-virtual {v5}, Landroid/graphics/RectF;->height()F
 
-    mul-float/2addr v2, v4
+    move-result v7
 
-    mul-float/2addr v3, v4
+    const v8, 0x3d3851ec    # afunda 4.5%
 
-    :nodiag
-    const/4 v4, 0x0
+    mul-float v4, v6, v8
 
-    :loop
-    const/16 v5, 0x24
+    mul-float/2addr v8, v7
 
-    if-ge v4, v5, :done
+    invoke-virtual {v5, v4, v8}, Landroid/graphics/RectF;->inset(FF)V
 
-    rem-int/lit8 v5, v4, 0x6
+    const v8, 0x3cb43958    # empurra 2.2% para o lado apertado
 
-    div-int/lit8 v6, v4, 0x6
+    mul-float/2addr v6, v8
 
-    iget-object v7, p1, Lsf;->b:Landroid/graphics/RectF;
+    mul-float/2addr v6, v2
 
-    invoke-static {v7, v5, v6, v2, v3}, Lcom/fastemulator/gba/HdPad;->tileP(Landroid/graphics/RectF;IIFF)Landroid/graphics/RectF;
+    mul-float/2addr v7, v8
+
+    mul-float/2addr v7, v3
+
+    invoke-virtual {v5, v6, v7}, Landroid/graphics/RectF;->offset(FF)V
+
+    iget-object v4, p1, Lsf;->c:Landroid/graphics/Rect;
+
+    invoke-static {v4}, Lcom/fastemulator/gba/HdPad;->s(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+
+    move-result-object v4
+
+    const/4 v6, 0x0
+
+    aget-object v7, v1, v6
+
+    invoke-interface {p0, v7, v5, v4, v0}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
 
     move-result-object v7
 
-    iget-object v8, p1, Lsf;->c:Landroid/graphics/Rect;
+    aput-object v7, v1, v6
 
-    const/4 v9, 0x6
-
-    invoke-static {v8, v5, v9, v6, v9}, Lcom/fastemulator/gba/HdPad;->tileSrc(Landroid/graphics/Rect;IIII)Landroid/graphics/Rect;
-
-    move-result-object v8
-
-    invoke-static {v8}, Lcom/fastemulator/gba/HdPad;->s(Landroid/graphics/Rect;)Landroid/graphics/Rect;
-
-    move-result-object v8
-
-    aget-object v10, v1, v4
-
-    invoke-interface {p0, v10, v7, v8, v0}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
-
-    move-result-object v10
-
-    aput-object v10, v1, v4
-
-    add-int/lit8 v4, v4, 0x1
-
-    goto :loop
-
-    :done
     iput p2, p1, Lsf;->r:I
 
     :ret
