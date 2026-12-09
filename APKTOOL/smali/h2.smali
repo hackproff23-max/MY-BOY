@@ -1078,8 +1078,6 @@
 
     invoke-interface {v8, v5}, Lg80;->o(Lf80;)V
 
-    invoke-static {v8, v3}, Lcom/fastemulator/gba/HdPad;->drawShell(Lg80;Lbm;)V
-
     iget-object v4, v4, Lcom/fastemulator/gba/EmulatorActivity;->L:Lel0;
 
     if-eqz v4, :cond_19
@@ -1091,10 +1089,6 @@
     if-eqz v7, :cond_19
 
     invoke-interface {v5, v7}, Lg80;->m(Le80;)V
-
-    const/16 v6, 0xbe2
-
-    invoke-static {v6}, Landroid/opengl/GLES10;->glEnable(I)V
 
     iget-object v4, v4, Lel0;->j:Ljava/util/ArrayList;
 

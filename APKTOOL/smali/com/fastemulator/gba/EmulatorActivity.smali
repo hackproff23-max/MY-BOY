@@ -4821,8 +4821,6 @@
     move v1, p2
 
     :goto_6
-    const/4 v1, 0x0
-
     invoke-virtual {p0, v1}, Landroid/app/Activity;->setRequestedOrientation(I)V
 
     return-void

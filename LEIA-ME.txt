@@ -1,3 +1,0 @@
-cd ~/MY-BOY && unzip -o ~/storage/downloads/ESTE.zip
-git rm -f --ignore-unmatch APKTOOL/res/drawable-nodpi/mb_gba_shell_image.webp APKTOOL/res/layout-port/emulator.xml
-git add -A && git commit -m "Moldura desenhada no GL + botoes que afundam" && git push

@@ -584,36 +584,15 @@
 
     move-result v11
 
-    if-eqz v11, :mb_sel
-
-    new-instance v9, Ln9;
-
-    const/16 v10, 0x8
-
-    invoke-direct {v9, v10}, Ln9;-><init>(I)V
-
-    sget-object v10, Lev;->l:Landroid/graphics/Rect;
-
-    const/16 v11, 0x64
-
-    invoke-virtual {v9, v11, v12, v10}, Lsf;->a(ILandroid/graphics/Rect;Landroid/graphics/Rect;)V
-
-    goto :goto_3
-
-    :mb_sel
-    const-string v11, "select"
-
-    invoke-virtual {v11, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
     if-eqz v11, :cond_10
 
-    new-instance v9, Ln9;
+    new-instance v9, Lkk0;
 
     const/4 v10, 0x4
 
-    invoke-direct {v9, v10}, Ln9;-><init>(I)V
+    const/16 v11, 0x8
+
+    invoke-direct {v9, v10, v11}, Lkk0;-><init>(II)V
 
     sget-object v10, Lev;->l:Landroid/graphics/Rect;
 

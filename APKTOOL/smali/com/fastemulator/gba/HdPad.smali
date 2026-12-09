@@ -8,13 +8,6 @@
 .field public static scanned:Z
 .field public static sx:F
 .field public static sy:F
-.field public static shG:Lg80;
-.field public static shT:Le80;
-.field public static shV:Lf80;
-.field public static shW:I
-.field public static shH:I
-.field public static shBW:I
-.field public static shBH:I
 
 .method static constructor <clinit>()V
     .locals 1
@@ -664,16 +657,6 @@
 .method public static drawCtl(Lg80;Lsf;)V
     .locals 8
 
-    invoke-static {p0, p1}, Lcom/fastemulator/gba/MbPress;->draw(Lg80;Lsf;)Z
-
-    move-result v0
-
-    if-eqz v0, :mb_press_skip
-
-    return-void
-
-    :mb_press_skip
-
     instance-of v0, p1, Lkk0;
 
     if-nez v0, :tiled
@@ -787,29 +770,6 @@
     or-int/lit8 v1, v1, 0x2
 
     :k2
-    iget v2, p0, Lkk0;->e:I
-
-    const/4 v3, 0x4
-
-    if-ne v2, v3, :k3
-
-    iget v2, p0, Lkk0;->f:I
-
-    const/16 v3, 0x8
-
-    if-ne v2, v3, :k3
-
-    and-int/lit8 v2, v1, 0x1
-
-    shl-int/lit8 v2, v2, 0x1
-
-    shr-int/lit8 v3, v1, 0x1
-
-    and-int/lit8 v3, v3, 0x1
-
-    or-int v1, v2, v3
-
-    :k3
     return v1
 
     :notkk
@@ -988,26 +948,6 @@
 
     const/4 v2, 0x1
 
-    move-object v3, p1
-
-    check-cast v3, Lkk0;
-
-    iget v4, v3, Lkk0;->e:I
-
-    const/4 v5, 0x4
-
-    if-ne v4, v5, :go
-
-    iget v4, v3, Lkk0;->f:I
-
-    const/16 v5, 0x8
-
-    if-ne v4, v5, :go
-
-    const/4 v1, 0x1
-
-    const/4 v2, 0x2
-
     goto :go
 
     :dp
@@ -1056,7 +996,7 @@
 
     move-result v11
 
-    const v12, 0x3d4ccccd    # 0.05f
+    const v12, 0x3dcccccd    # 0.1f
 
     mul-float/2addr v10, v12
 
@@ -1178,169 +1118,6 @@
     iget-object v0, p1, Lsf;->d:Lf80;
 
     invoke-interface {p0, v0}, Lg80;->o(Lf80;)V
-
-    return-void
-.end method
-
-# ---- moldura do console desenhada no GL (entre o jogo e os botoes) ------
-# Usa MbHole.xf(): corta a margem transparente do PNG e mantem a proporcao
-.method public static drawShell(Lg80;Lbm;)V
-    .locals 10
-
-    :try_start_0
-    iget v0, p1, Lbm;->f:I
-
-    iget v1, p1, Lbm;->g:I
-
-    if-le v0, v1, :ret
-
-    sget-object v2, Lcom/fastemulator/gba/HdPad;->el:Lel0;
-
-    if-eqz v2, :ret
-
-    sget-object v3, Lcom/fastemulator/gba/HdPad;->shG:Lg80;
-
-    if-eq v3, p0, :same
-
-    iget-object v2, v2, Lel0;->f:Landroid/content/Context;
-
-    invoke-virtual {v2}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
-
-    move-result-object v2
-
-    const-string v3, "mb_shell.png"
-
-    invoke-virtual {v2, v3}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
-
-    move-result-object v2
-
-    invoke-static {v2}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
-
-    move-result-object v3
-
-    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
-
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v4
-
-    sput v4, Lcom/fastemulator/gba/HdPad;->shBW:I
-
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v4
-
-    sput v4, Lcom/fastemulator/gba/HdPad;->shBH:I
-
-    sput-object p0, Lcom/fastemulator/gba/HdPad;->shG:Lg80;
-
-    const/4 v4, 0x0
-
-    sput-object v4, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
-
-    sput-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
-
-    sput v4, Lcom/fastemulator/gba/HdPad;->shW:I
-
-    invoke-interface {p0, v3}, Lg80;->n(Landroid/graphics/Bitmap;)Le80;
-
-    move-result-object v4
-
-    sput-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
-
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
-
-    :same
-    sget v2, Lcom/fastemulator/gba/HdPad;->shW:I
-
-    if-ne v2, v0, :rebuild
-
-    sget v2, Lcom/fastemulator/gba/HdPad;->shH:I
-
-    if-eq v2, v1, :draw
-
-    :rebuild
-    sput v0, Lcom/fastemulator/gba/HdPad;->shW:I
-
-    sput v1, Lcom/fastemulator/gba/HdPad;->shH:I
-
-    invoke-static {v0, v1}, Lcom/fastemulator/gba/MbHole;->xf(II)V
-
-    sget v3, Lcom/fastemulator/gba/MbHole;->vx:I
-
-    sget v4, Lcom/fastemulator/gba/MbHole;->vy:I
-
-    sget v5, Lcom/fastemulator/gba/MbHole;->vw:I
-
-    add-int/2addr v5, v3
-
-    sget v8, Lcom/fastemulator/gba/MbHole;->vh:I
-
-    add-int/2addr v8, v4
-
-    int-to-float v3, v3
-
-    int-to-float v4, v4
-
-    int-to-float v5, v5
-
-    int-to-float v8, v8
-
-    new-instance v2, Landroid/graphics/RectF;
-
-    invoke-direct {v2, v3, v4, v5, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
-
-    sget v3, Lcom/fastemulator/gba/HdPad;->shBW:I
-
-    sget v4, Lcom/fastemulator/gba/HdPad;->shBH:I
-
-    const/16 v9, 0x2710
-
-    mul-int/lit8 v6, v3, 0x28
-
-    div-int/2addr v6, v9
-
-    mul-int/lit8 v7, v4, 0x55
-
-    div-int/2addr v7, v9
-
-    sub-int v8, v3, v6
-
-    sub-int v9, v4, v7
-
-    new-instance v5, Landroid/graphics/Rect;
-
-    invoke-direct {v5, v6, v7, v8, v9}, Landroid/graphics/Rect;-><init>(IIII)V
-
-    sget-object v3, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
-
-    sget-object v4, Lcom/fastemulator/gba/HdPad;->shT:Le80;
-
-    invoke-interface {p0, v3, v2, v5, v4}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
-
-    move-result-object v3
-
-    sput-object v3, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
-
-    :draw
-    sget-object v2, Lcom/fastemulator/gba/HdPad;->shV:Lf80;
-
-    if-eqz v2, :ret
-
-    sget-object v3, Lcom/fastemulator/gba/HdPad;->shT:Le80;
-
-    invoke-interface {p0, v3}, Lg80;->m(Le80;)V
-
-    invoke-interface {p0, v2}, Lg80;->o(Lf80;)V
-
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catch_0
-
-    :ret
-    return-void
-
-    :catch_0
-    move-exception v0
 
     return-void
 .end method
