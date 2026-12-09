@@ -276,3 +276,24 @@
 
     return-void
 .end method
+
+
+# Limpa so o filtro interno do adapter (indices crus); a categoria escolhida (cur) continua a mesma.
+.method public static keep(Lcom/fastemulator/gba/RomListActivity;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
+
+    instance-of v1, v0, Lcom/fastemulator/gba/CatAdapter;
+
+    if-eqz v1, :mb_end
+
+    check-cast v0, Lcom/fastemulator/gba/CatAdapter;
+
+    const/4 v1, 0x0
+
+    iput-object v1, v0, Lcom/fastemulator/gba/CatAdapter;->map:[I
+
+    :mb_end
+    return-void
+.end method

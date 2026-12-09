@@ -331,9 +331,7 @@
 .method public final j(Landroid/content/ContentResolver;Lrn;)I
     .locals 4
 
-    const/4 v0, 0x0
-
-    invoke-static {p0, v0}, Lcom/fastemulator/gba/Cat;->select(Lcom/fastemulator/gba/RomListActivity;I)V
+    invoke-static {p0}, Lcom/fastemulator/gba/Cat;->keep(Lcom/fastemulator/gba/RomListActivity;)V
 
     new-instance v0, Lq;
 
