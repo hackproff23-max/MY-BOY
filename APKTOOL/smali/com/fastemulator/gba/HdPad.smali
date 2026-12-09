@@ -781,50 +781,32 @@
 
     and-int/lit16 v2, v0, 0x40
 
-    and-int/lit16 v3, v0, 0x80
-
-    and-int/lit16 v4, v0, 0x20
-
-    and-int/lit16 v5, v0, 0x10
-
-    if-eqz v2, :no_up
-
-    or-int/lit8 v1, v1, 0x2
-
-    if-eqz v4, :up_nl
+    if-eqz v2, :pa
 
     or-int/lit8 v1, v1, 0x1
 
-    :up_nl
-    if-eqz v5, :no_up
+    :pa
+    and-int/lit16 v2, v0, 0x80
+
+    if-eqz v2, :pb
+
+    or-int/lit8 v1, v1, 0x2
+
+    :pb
+    and-int/lit8 v2, v0, 0x20
+
+    if-eqz v2, :pc
 
     or-int/lit8 v1, v1, 0x4
 
-    :no_up
-    if-eqz v3, :no_dn
+    :pc
+    and-int/lit8 v2, v0, 0x10
 
-    or-int/lit16 v1, v1, 0x80
-
-    if-eqz v4, :dn_nl
-
-    or-int/lit8 v1, v1, 0x40
-
-    :dn_nl
-    if-eqz v5, :no_dn
-
-    or-int/lit16 v1, v1, 0x100
-
-    :no_dn
-    if-eqz v4, :no_l
+    if-eqz v2, :pd
 
     or-int/lit8 v1, v1, 0x8
 
-    :no_l
-    if-eqz v5, :no_r
-
-    or-int/lit8 v1, v1, 0x20
-
-    :no_r
+    :pd
     return v1
 
     :none
@@ -940,6 +922,15 @@
 
     if-eqz v0, :ret
 
+    instance-of v1, p1, Lmj;
+
+    if-eqz v1, :mb_orig
+
+    invoke-static {p0, p1, p2}, Lcom/fastemulator/gba/HdPad;->buildPersp(Lg80;Lsf;I)V
+
+    return-void
+
+    :mb_orig
     instance-of v1, p1, Lkk0;
 
     if-eqz v1, :dp
@@ -1119,5 +1110,296 @@
 
     invoke-interface {p0, v0}, Lg80;->o(Lf80;)V
 
+    return-void
+.end method
+
+
+# ---- d-pad em perspectiva (grade 6x6) -------------------------------------
+
+# fator de escala (0..1) no ponto (u,v) de -1 a 1; o lado apertado (tx,ty) fica menor
+.method private static pp2(FFFF)F
+    .locals 2
+
+    mul-float v0, p0, p2
+
+    mul-float v1, p1, p3
+
+    add-float/2addr v0, v1
+
+    const/high16 v1, -0x40800000
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    const/high16 v1, 0x3f800000
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    add-float/2addr v0, v1
+
+    const/high16 v1, 0x3f000000
+
+    mul-float/2addr v0, v1
+
+    const v1, 0x3e23d70a
+
+    mul-float/2addr v0, v1
+
+    const/high16 v1, 0x3f800000
+
+    sub-float v0, v1, v0
+
+    const v1, 0x3f7851ec
+
+    mul-float/2addr v0, v1
+
+    return v0
+.end method
+
+# retangulo de destino da celula (col,row) da grade 6x6 com a inclinacao (tx,ty)
+.method public static tileP(Landroid/graphics/RectF;IIFF)Landroid/graphics/RectF;
+    .locals 11
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->centerX()F
+
+    move-result v0
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->centerY()F
+
+    move-result v1
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
+
+    move-result v2
+
+    const/high16 v10, 0x3f000000
+
+    mul-float/2addr v2, v10
+
+    invoke-virtual {p0}, Landroid/graphics/RectF;->height()F
+
+    move-result v3
+
+    mul-float/2addr v3, v10
+
+    int-to-float v4, p1
+
+    const v10, 0x3eaaaaab
+
+    mul-float/2addr v4, v10
+
+    const/high16 v10, -0x40800000
+
+    add-float/2addr v4, v10
+
+    const v10, 0x3eaaaaab
+
+    add-float v5, v4, v10
+
+    int-to-float v6, p2
+
+    mul-float/2addr v6, v10
+
+    const/high16 v10, -0x40800000
+
+    add-float/2addr v6, v10
+
+    const v10, 0x3eaaaaab
+
+    add-float v7, v6, v10
+
+    add-float v8, v4, v5
+
+    const/high16 v10, 0x3f000000
+
+    mul-float/2addr v8, v10
+
+    add-float v9, v6, v7
+
+    mul-float/2addr v9, v10
+
+    invoke-static {v4, v9, p3, p4}, Lcom/fastemulator/gba/HdPad;->pp2(FFFF)F
+
+    move-result v10
+
+    mul-float/2addr v10, v4
+
+    mul-float/2addr v10, v2
+
+    add-float/2addr v10, v0
+
+    move p1, v10
+
+    invoke-static {v5, v9, p3, p4}, Lcom/fastemulator/gba/HdPad;->pp2(FFFF)F
+
+    move-result v10
+
+    mul-float/2addr v10, v5
+
+    mul-float/2addr v10, v2
+
+    add-float/2addr v10, v0
+
+    move p2, v10
+
+    invoke-static {v8, v6, p3, p4}, Lcom/fastemulator/gba/HdPad;->pp2(FFFF)F
+
+    move-result v10
+
+    mul-float/2addr v10, v6
+
+    mul-float/2addr v10, v3
+
+    add-float/2addr v10, v1
+
+    move v4, v10
+
+    invoke-static {v8, v7, p3, p4}, Lcom/fastemulator/gba/HdPad;->pp2(FFFF)F
+
+    move-result v10
+
+    mul-float/2addr v10, v7
+
+    mul-float/2addr v10, v3
+
+    add-float/2addr v10, v1
+
+    move v5, v10
+
+    const/high16 v10, 0x3f800000
+
+    add-float/2addr p2, v10
+
+    add-float/2addr v5, v10
+
+    new-instance v10, Landroid/graphics/RectF;
+
+    invoke-direct {v10, p1, v4, p2, v5}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v10
+.end method
+
+# monta as 36 celulas do d-pad; mask: 1=cima 2=baixo 4=esquerda 8=direita
+.method public static buildPersp(Lg80;Lsf;I)V
+    .locals 11
+
+    sget-object v0, Lcom/fastemulator/gba/HdPad;->el:Lel0;
+
+    if-eqz v0, :ret
+
+    iget-object v0, v0, Lel0;->q:Le80;
+
+    if-eqz v0, :ret
+
+    iget-object v1, p1, Lsf;->t:[Lf80;
+
+    if-nez v1, :have
+
+    const/16 v1, 0x24
+
+    new-array v1, v1, [Lf80;
+
+    iput-object v1, p1, Lsf;->t:[Lf80;
+
+    :have
+    const/high16 v4, 0x3f800000
+
+    const/4 v2, 0x0
+
+    and-int/lit8 v5, p2, 0x8
+
+    if-eqz v5, :nr
+
+    add-float/2addr v2, v4
+
+    :nr
+    and-int/lit8 v5, p2, 0x4
+
+    if-eqz v5, :nl
+
+    sub-float/2addr v2, v4
+
+    :nl
+    const/4 v3, 0x0
+
+    and-int/lit8 v5, p2, 0x2
+
+    if-eqz v5, :nd
+
+    add-float/2addr v3, v4
+
+    :nd
+    and-int/lit8 v5, p2, 0x1
+
+    if-eqz v5, :nu
+
+    sub-float/2addr v3, v4
+
+    :nu
+    const/4 v4, 0x0
+
+    cmpl-float v5, v2, v4
+
+    if-eqz v5, :nodiag
+
+    cmpl-float v5, v3, v4
+
+    if-eqz v5, :nodiag
+
+    const v4, 0x3f3504f3
+
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v3, v4
+
+    :nodiag
+    const/4 v4, 0x0
+
+    :loop
+    const/16 v5, 0x24
+
+    if-ge v4, v5, :done
+
+    rem-int/lit8 v5, v4, 0x6
+
+    div-int/lit8 v6, v4, 0x6
+
+    iget-object v7, p1, Lsf;->b:Landroid/graphics/RectF;
+
+    invoke-static {v7, v5, v6, v2, v3}, Lcom/fastemulator/gba/HdPad;->tileP(Landroid/graphics/RectF;IIFF)Landroid/graphics/RectF;
+
+    move-result-object v7
+
+    iget-object v8, p1, Lsf;->c:Landroid/graphics/Rect;
+
+    const/4 v9, 0x6
+
+    invoke-static {v8, v5, v9, v6, v9}, Lcom/fastemulator/gba/HdPad;->tileSrc(Landroid/graphics/Rect;IIII)Landroid/graphics/Rect;
+
+    move-result-object v8
+
+    invoke-static {v8}, Lcom/fastemulator/gba/HdPad;->s(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+
+    move-result-object v8
+
+    aget-object v10, v1, v4
+
+    invoke-interface {p0, v10, v7, v8, v0}, Lg80;->j(Lf80;Landroid/graphics/RectF;Landroid/graphics/Rect;Le80;)Lf80;
+
+    move-result-object v10
+
+    aput-object v10, v1, v4
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :loop
+
+    :done
+    iput p2, p1, Lsf;->r:I
+
+    :ret
     return-void
 .end method
