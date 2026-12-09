@@ -361,7 +361,7 @@
 
     if-eqz v7, :settext
 
-    const-string v7, "  |  "
+    const-string v7, "\n"
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
