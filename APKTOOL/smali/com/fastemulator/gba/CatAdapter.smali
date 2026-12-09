@@ -117,7 +117,7 @@
 .end method
 
 .method public final getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 4
+    .locals 5
 
     invoke-super {p0, p1, p2, p3}, Landroid/widget/ArrayAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
 
@@ -126,6 +126,8 @@
     invoke-virtual {p0, p1}, Lcom/fastemulator/gba/CatAdapter;->getItem(I)Ljava/lang/Object;
 
     move-result-object p1
+
+    move-object v4, p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -176,7 +178,7 @@
     
 
     :done
-    
+    invoke-static {p2, v4}, Lcom/fastemulator/gba/MbRow;->fill(Landroid/view/View;Ljava/lang/Object;)V
 
     return-object p2
 .end method
