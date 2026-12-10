@@ -535,8 +535,20 @@
 
     move-result-object v3
 
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v4, 0x1e
+
+    if-lt v2, v4, :cutold
+
+    const/4 v2, 0x3
+
+    goto :cutset
+
+    :cutold
     const/4 v2, 0x1
 
+    :cutset
     iput v2, v3, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
