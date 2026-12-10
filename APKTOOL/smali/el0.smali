@@ -214,6 +214,35 @@
 
     iget-object v5, v0, Lel0;->o:Landroid/util/SparseArray;
 
+    sget v6, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v7, 0x1d
+
+    if-lt v6, v7, :nogx
+
+    if-nez v3, :nogx
+
+    move-object/from16 v6, p1
+
+    new-instance v7, Landroid/graphics/Rect;
+
+    invoke-virtual {v6}, Landroid/view/View;->getWidth()I
+
+    move-result v8
+
+    invoke-virtual {v6}, Landroid/view/View;->getHeight()I
+
+    move-result v9
+
+    invoke-direct {v7, v4, v4, v8, v9}, Landroid/graphics/Rect;-><init>(IIII)V
+
+    invoke-static {v7}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemGestureExclusionRects(Ljava/util/List;)V
+
+    :nogx
     packed-switch v3, :pswitch_data_0
 
     return v4
