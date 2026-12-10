@@ -220,8 +220,6 @@
 
     if-lt v6, v7, :nogx
 
-    if-nez v3, :nogx
-
     move-object/from16 v6, p1
 
     new-instance v7, Landroid/graphics/Rect;

@@ -525,6 +525,10 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setSystemGestureExclusionRects(Ljava/util/List;)V
 
     :skipex
+    const/16 v2, 0x300
+
+    invoke-virtual {v0, v2}, Landroid/view/Window;->addFlags(I)V
+
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1c
