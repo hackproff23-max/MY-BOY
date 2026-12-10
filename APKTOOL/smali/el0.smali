@@ -522,6 +522,11 @@
 
     return v0
 
+    :pswitch_cancel
+    const/4 v0, 0x1
+
+    return v0
+
     nop
 
     :pswitch_data_0
@@ -529,7 +534,7 @@
         :pswitch_1
         :pswitch_0
         :pswitch_2
-        :pswitch_0
+        :pswitch_cancel
         :pswitch_2
         :pswitch_1
         :pswitch_1
