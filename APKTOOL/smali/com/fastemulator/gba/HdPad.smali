@@ -489,7 +489,7 @@
 .end method
 
 .method public static imersivo(Landroid/app/Activity;)V
-    .locals 4
+    .locals 7
 
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -504,6 +504,27 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setSystemUiVisibility(I)V
 
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1d
+
+    if-lt v2, v3, :skipex
+
+    new-instance v2, Landroid/graphics/Rect;
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x2710
+
+    invoke-direct {v2, v3, v3, v4, v4}, Landroid/graphics/Rect;-><init>(IIII)V
+
+    invoke-static {v2}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setSystemGestureExclusionRects(Ljava/util/List;)V
+
+    :skipex
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1c
