@@ -20,6 +20,11 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.Toast;
 import java.io.File;
+import android.widget.TextView;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.ArrayList;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.lang.reflect.Field;
@@ -30,7 +35,17 @@ import java.util.concurrent.Executors;
 
 /** Capas da biblioteca: mostrar, arredondar e menu ao segurar. */
 public final class MbCover {
-    private static final ExecutorService NET = Executors.newSingleThreadExecutor();
+    private static final ExecutorService NET = Executors.newFixedThreadPool(6);
+    private static final ExecutorService DISK = Executors.newFixedThreadPool(2);
+    private static final ConcurrentHashMap<String, Bitmap> MEM = new ConcurrentHashMap<String, Bitmap>();
+    private static final AtomicInteger pending = new AtomicInteger();
+    private static boolean onlyMissing;
+    private static ListView current;
+    private static final Runnable REDRAW = new Runnable() {
+        public void run() {
+            refresh(current);
+        }
+    };
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private static final HashSet<String> TRIED = new HashSet<String>();
 
@@ -82,31 +97,82 @@ public final class MbCover {
         return new File(d, "user_" + Integer.toHexString(name.hashCode()) + ext);
     }
 
-    private static void show(final Context c, ImageView img, final String name, final Object rom) throws Exception {
-        if (custom(c, name, ".none").exists()) return;
-        File mine = custom(c, name, ".png");
-        if (mine.exists()) {
-            img.setImageBitmap(BitmapFactory.decodeFile(mine.getPath()));
-            return;
-        }
-        cover("bind", new Class<?>[] {Context.class, ImageView.class, String.class}, c, img, name);
-        String file = (String) cover("res", new Class<?>[] {Context.class, String.class}, c, name);
-        boolean have = file.length() > 0 && new File(new File(c.getFilesDir(), "capas"), file).exists();
-        if (!have && TRIED.add(name)) {
-            final ListView list = (ListView) img.getRootView().findViewById(
-                    c.getResources().getIdentifier("rom_list", "id", c.getPackageName()));
-            download(c, name, rom, list, false);
+    private static void show(Context c, ImageView img, String name, Object rom) {
+        img.setTag(name);
+        Bitmap b = MEM.get(name);
+        if (b != null) img.setImageBitmap(b);
+        ListView list = (ListView) img.getRootView().findViewById(
+                c.getResources().getIdentifier("rom_list", "id", c.getPackageName()));
+        if (list == null) return;
+        current = list;
+        if (!(list.getAdapter() instanceof ArrayAdapter)) return;
+        try {
+            Method all = list.getAdapter().getClass().getMethod("all");
+            for (Object o : (ArrayList<?>) all.invoke(list.getAdapter())) {
+                if (TRIED.add(o.toString())) queue(c, o.toString(), o);
+            }
+        } catch (Exception e) {
+            android.util.Log.w("MbCover", e);
         }
     }
 
-    private static void download(final Context c, final String name, final Object rom,
-            final ListView list, final boolean warn) {
+    /** Carrega do aparelho ou baixa, fora da tela principal. */
+    private static void queue(Context c, final String name, final Object rom) {
         final Context app = c.getApplicationContext();
+        pending.incrementAndGet();
+        DISK.execute(new Runnable() {
+            public void run() {
+                try {
+                    if (custom(app, name, ".none").exists()) {
+                        done();
+                        return;
+                    }
+                    File mine = custom(app, name, ".png");
+                    if (!mine.exists()) {
+                        ready(app);
+                        String f = (String) cover("res", new Class<?>[] {Context.class, String.class}, app, name);
+                        mine = new File(new File(app.getFilesDir(), "capas"), f);
+                        if (f.length() == 0 || !mine.isFile()) {
+                            download(app, name, rom, false);
+                            return;
+                        }
+                    }
+                    keep(name, mine);
+                } catch (Exception e) {
+                    android.util.Log.w("MbCover", e);
+                }
+                done();
+            }
+        });
+    }
+
+    private static synchronized void ready(Context c) throws Exception {
+        cover("load", new Class<?>[] {Context.class}, c);
+    }
+
+    private static void keep(String name, File f) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        o.inSampleSize = 1;
+        while (Math.min(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= 128) o.inSampleSize *= 2;
+        o.inJustDecodeBounds = false;
+        Bitmap b = BitmapFactory.decodeFile(f.getPath(), o);
+        if (b != null) MEM.put(name, b);
+    }
+
+    private static void done() {
+        pending.decrementAndGet();
+        UI.removeCallbacks(REDRAW);
+        UI.postDelayed(REDRAW, 120);
+    }
+
+    private static void download(final Context app, final String name, final Object rom, final boolean warn) {
         NET.execute(new Runnable() {
             public void run() {
                 boolean ok = false;
                 try {
-                    cover("load", new Class<?>[] {Context.class}, app);
+                    ready(app);
                     int i = (Integer) cover("idx", new Class<?>[] {Context.class, String.class, Uri.class},
                             app, name, uri(rom));
                     if (i >= 0) {
@@ -114,22 +180,27 @@ public final class MbCover {
                         h.setAccessible(true);
                         String href = ((String[]) h.get(null))[i];
                         String file = (String) cover("file", new Class<?>[] {String.class}, href);
-                        ok = (Boolean) cover("fetch", new Class<?>[] {String.class, String.class}, href, file);
+                        File out = new File(new File(app.getFilesDir(), "capas"), file);
+                        ok = out.isFile()
+                                || (Boolean) cover("fetch", new Class<?>[] {String.class, String.class}, href, file)
+                                || out.isFile();
                         if (ok) {
                             String key = (String) cover("norm", new Class<?>[] {String.class}, name);
-                            cover("remember", new Class<?>[] {String.class, String.class}, key, file);
+                            synchronized (MbCover.class) {
+                                cover("remember", new Class<?>[] {String.class, String.class}, key, file);
+                            }
+                            keep(name, out);
                         }
                     }
                 } catch (Exception e) {
                     android.util.Log.w("MbCover", e);
                 }
-                final boolean done = ok;
-                UI.post(new Runnable() {
+                if (!ok && warn) UI.post(new Runnable() {
                     public void run() {
-                        if (done) refresh(list);
-                        else if (warn) toast(app, "Capa não encontrada. Use Importar capa.");
+                        toast(app, "Capa não encontrada. Use Importar capa.");
                     }
                 });
+                done();
             }
         });
     }
@@ -137,6 +208,41 @@ public final class MbCover {
     private static void refresh(ListView list) {
         if (list != null && list.getAdapter() instanceof ArrayAdapter) {
             ((ArrayAdapter<?>) list.getAdapter()).notifyDataSetChanged();
+        }
+    }
+
+    /** Item "Jogos sem capa" dos 3 pontos. */
+    public static void toggleMissing(Activity a) {
+        onlyMissing = !onlyMissing;
+        if (onlyMissing && pending.get() > 0) toast(a, "Ainda carregando capas, a lista se ajusta sozinha");
+        title(a, onlyMissing ? "Jogos sem capa (segure para adicionar)" : "Meus Jogos");
+        refresh(current);
+    }
+
+    public static void showAll(Activity a) {
+        if (onlyMissing) title(a, "Meus Jogos");
+        onlyMissing = false;
+    }
+
+    private static void title(Activity a, String s) {
+        TextView t = (TextView) a.findViewById(id(a, "mb_title"));
+        if (t != null) t.setText(s);
+    }
+
+    /** Chamado por CatAdapter.rebuild(); true quando o filtro foi aplicado. */
+    public static boolean filter(Object adapter) {
+        if (!onlyMissing) return false;
+        try {
+            ArrayList<?> all = (ArrayList<?>) adapter.getClass().getMethod("all").invoke(adapter);
+            int[] map = new int[all.size()];
+            int n = 0;
+            for (int i = 0; i < all.size(); i++) {
+                if (!MEM.containsKey(all.get(i).toString())) map[n++] = i;
+            }
+            adapter.getClass().getField("map").set(adapter, Arrays.copyOf(map, n));
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 
@@ -177,14 +283,18 @@ public final class MbCover {
                             Picker.target = custom(a, name, ".png");
                             Picker.none = custom(a, name, ".none");
                             Picker.list = list;
+                            Picker.name = name;
                             a.getFragmentManager().beginTransaction().add(p, "mbpick").commit();
                         } else if (which == 2) {
                             custom(a, name, ".none").delete();
                             custom(a, name, ".png").delete();
+                            MEM.remove(name);
                             toast(a, "Baixando capa...");
-                            download(a, name, rom, list, true);
+                            pending.incrementAndGet();
+                            download(a.getApplicationContext(), name, rom, true);
                         } else if (which == 3) {
                             custom(a, name, ".png").delete();
+                            MEM.remove(name);
                             try {
                                 custom(a, name, ".none").createNewFile();
                             } catch (Exception e) {
@@ -250,6 +360,7 @@ public final class MbCover {
     public static class Picker extends Fragment {
         static File target, none;
         static ListView list;
+        static String name;
 
         @Override
         public void onCreate(Bundle b) {
@@ -281,6 +392,7 @@ public final class MbCover {
                     bm.compress(Bitmap.CompressFormat.PNG, 100, out);
                     out.close();
                     none.delete();
+                    keep(name, target);
                     refresh(list);
                 } catch (Exception e) {
                     toast(a, "Não foi possível abrir essa imagem");

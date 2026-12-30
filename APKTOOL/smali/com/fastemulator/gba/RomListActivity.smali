@@ -713,6 +713,8 @@
 .method public mbCat(Landroid/view/View;)V
     .locals 1
 
+    invoke-static {p0}, Lcom/fastemulator/gba/MbCover;->showAll(Landroid/app/Activity;)V
+
     invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v0
@@ -931,7 +933,7 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const/4 v1, 0x3
+    const/4 v1, 0x4
 
     new-array v1, v1, [Ljava/lang/CharSequence;
 
@@ -950,6 +952,12 @@
     const/4 v2, 0x2
 
     const-string v3, "Baixar capas"
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x3
+
+    const-string v3, "Jogos sem capa / todos"
 
     aput-object v3, v1, v2
 
@@ -1008,6 +1016,8 @@
 
 .method public mbFav(Landroid/view/View;)V
     .locals 2
+
+    invoke-static {p0}, Lcom/fastemulator/gba/MbCover;->showAll(Landroid/app/Activity;)V
 
     sget v0, Lcom/fastemulator/gba/Cat;->cur:I
 

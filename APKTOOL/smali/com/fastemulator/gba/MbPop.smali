@@ -47,6 +47,15 @@
     return-void
 
     :mb_c2
+    const/4 v1, 0x3
+
+    if-ne p2, v1, :mb_c3
+
+    invoke-static {v0}, Lcom/fastemulator/gba/MbCover;->toggleMissing(Landroid/app/Activity;)V
+
+    return-void
+
+    :mb_c3
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/fastemulator/gba/RomListActivity;->mbCovers(Landroid/view/View;)V

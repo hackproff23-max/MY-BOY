@@ -21,6 +21,16 @@
 .method public final rebuild()V
     .locals 7
 
+    invoke-static {p0}, Lcom/fastemulator/gba/MbCover;->filter(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :mb_all
+
+    return-void
+
+    :mb_all
+
     sget v0, Lcom/fastemulator/gba/Cat;->cur:I
 
     if-nez v0, :filt
