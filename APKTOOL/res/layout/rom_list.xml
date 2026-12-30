@@ -5,7 +5,7 @@
 <ImageView android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/mb_p_pad" android:background="@drawable/mb_p_logo" android:padding="10dp"/>
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="12dp">
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="21sp" android:textColor="#fff3f1fb" android:text="Biblioteca" android:textStyle="bold"/>
-<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"><TextView android:id="@+id/mb_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12.5sp" android:textColor="#ffa29ec2"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12.5sp" android:textColor="#ffa29ec2" android:text=" jogos · sua coleção de GBA" /></LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"><TextView android:id="@+id/mb_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12.5sp" android:textColor="#ffa29ec2"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12.5sp" android:textColor="#ffa29ec2" android:text=" · sua coleção de GBA" /></LinearLayout>
 </LinearLayout>
 <ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/mb_p_more" android:background="@drawable/mb_p_btn" android:padding="10dp" android:clickable="true" android:onClick="mbMenu" android:contentDescription="Mais opções"/>
 </LinearLayout>

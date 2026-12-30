@@ -317,13 +317,7 @@
 .end method
 
 .method public injectEvent()V
-    .locals 1
-
-    new-instance v0, Lcom/fastemulator/gba/services/Event;
-
-    invoke-direct {v0, p0}, Lcom/fastemulator/gba/services/Event;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v0}, Lcom/fastemulator/gba/services/Event;->runOn()V
+    .locals 0
 
     return-void
 .end method

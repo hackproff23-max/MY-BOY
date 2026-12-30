@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mb_bg">#ff08080c</color>
+    <color name="mb_bg">#ff0d0c15</color>
     <color name="mb_card">#ff111117</color>
     <color name="mb_card_border">#ff2e2e3a</color>
     <color name="mb_card_pressed">#ff1d1d28</color>
     <color name="mb_selected">#ff9b6bff</color>
-    <color name="mb_primary">#ff6b2cf5</color>
+    <color name="mb_primary">#ff8d78f5</color>
     <color name="mb_secondary">#ff8b4dff</color>
-    <color name="mb_text">#ffffffff</color>
-    <color name="mb_text2">#ffa0a0b8</color>
+    <color name="mb_text">#fff3f1fb</color>
+    <color name="mb_text2">#ffa29ec2</color>
     <color name="mb_ripple">#448b4dff</color>
 
     <style name="MyBoy.Theme" parent="Theme.AppCompat">

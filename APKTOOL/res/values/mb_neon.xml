@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mn_bg">#ff08080c</color>
-    <color name="mn_panel">#ff111117</color>
-    <color name="mn_panel2">#ff23233a</color>
-    <color name="mn_purple">#ff6b2cf5</color>
-    <color name="mn_neon">#ff9b6bff</color>
-    <color name="mn_border">#ff3a2a70</color>
-    <color name="mn_lilac">#ffa0a0b8</color>
-    <color name="mn_white">#ffffffff</color>
+    <color name="mn_bg">#ff0d0c15</color>
+    <color name="mn_panel">#ff1d1c2b</color>
+    <color name="mn_panel2">#ff292840</color>
+    <color name="mn_purple">#ff8d78f5</color>
+    <color name="mn_neon">#ff8d78f5</color>
+    <color name="mn_border">#14ffffff</color>
+    <color name="mn_lilac">#ffa29ec2</color>
+    <color name="mn_white">#fff3f1fb</color>
 </resources>
