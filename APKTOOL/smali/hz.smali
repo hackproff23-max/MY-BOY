@@ -188,7 +188,7 @@
 
     move-result-object v5
 
-    check-cast v5, Landroid/widget/ListView;
+    check-cast v5, Landroid/widget/GridView;
 
     iget v6, p0, Lhz;->f:I
 
@@ -210,7 +210,7 @@
 
     invoke-direct {v9, v0, v7, v8}, Lcom/fastemulator/gba/MbAdapter;-><init>(Landroid/content/Context;[Ljava/lang/CharSequence;[I)V
 
-    invoke-virtual {v5, v9}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
+    invoke-virtual {v5, v9}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
 
     invoke-virtual {v5, p0}, Landroid/widget/AdapterView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
