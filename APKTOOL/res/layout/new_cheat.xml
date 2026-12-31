@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.fragment.app.FragmentContainerView android:name="com.fastemulator.gba.EditCheatActivity$CheatFragment" android:id="@id/main" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" />
+<androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:name="com.fastemulator.gba.EditCheatActivity$CheatFragment" android:id="@id/main"
+    android:background="#ff0d0c15" android:layout_width="match_parent" android:layout_height="match_parent"/>

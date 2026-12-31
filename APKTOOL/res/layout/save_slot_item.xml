@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="6.0dp" android:paddingTop="5.0dp" android:paddingRight="6.0dp" android:paddingBottom="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?android:listPreferredItemHeight"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:layout_gravity="center_vertical" android:id="@id/screenshot" android:layout_width="120.0dp" android:layout_height="120.0dp" android:layout_marginLeft="5.0dp" android:layout_marginRight="11.0dp" />
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:textAppearance="?android:textAppearanceLarge" android:textStyle="bold" android:ellipsize="marquee" android:id="@id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:singleLine="true" android:textIsSelectable="false" />
-        <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="italic" android:layout_gravity="center_vertical" android:id="@id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-4.0dp" android:textIsSelectable="false" />
-        <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="italic" android:layout_gravity="center_vertical" android:id="@id/time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-4.0dp" android:textIsSelectable="false" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical"
+    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="5dp" android:paddingBottom="5dp"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:padding="10dp"
+      android:background="@drawable/mb_pref_bg_off" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@id/screenshot" android:layout_width="96dp" android:layout_height="72dp"
+        android:layout_marginRight="12dp" android:scaleType="fitCenter"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
+      <TextView android:id="@id/name" android:textSize="15sp" android:textStyle="bold" android:textColor="#fff3f1fb"
+          android:singleLine="true" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+      <TextView android:id="@id/date" android:textSize="12sp" android:textColor="#ffa29ec2" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+      <TextView android:id="@id/time" android:textSize="12sp" android:textColor="#ff8d78f5" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
     </LinearLayout>
+  </LinearLayout>
 </LinearLayout>
