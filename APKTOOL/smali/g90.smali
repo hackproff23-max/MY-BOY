@@ -718,7 +718,7 @@
 
     iget-object p0, p0, Lg90;->a:Lcom/fastemulator/gba/RomListActivity;
 
-    iget-object p0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object p0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     invoke-virtual {p0}, Landroid/widget/AbsListView;->getCheckedItemCount()I
 

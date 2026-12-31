@@ -20,7 +20,7 @@
 # instance fields
 .field public d:Lcom/fastemulator/gba/RomListActivity$c;
 
-.field public f:Landroid/widget/ListView;
+.field public f:Landroid/widget/GridView;
 
 .field public g:Landroid/widget/ArrayAdapter;
 
@@ -236,7 +236,7 @@
 .method public final h()[Ld90;
     .locals 6
 
-    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     invoke-virtual {v0}, Landroid/widget/AbsListView;->getCheckedItemPositions()Landroid/util/SparseBooleanArray;
 
@@ -506,9 +506,9 @@
 
     move-result-object v0
 
-    check-cast v0, Landroid/widget/ListView;
+    check-cast v0, Landroid/widget/GridView;
 
-    iput-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iput-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     new-instance v1, Lfb;
 
@@ -518,11 +518,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/AdapterView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
-    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     invoke-virtual {v0, p1}, Landroid/widget/AbsListView;->setChoiceMode(I)V
 
-    iget-object p1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object p1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->o:Lg90;
 

@@ -1,0 +1,19 @@
+PROJETO: MY-BOY (github.com/hackproff23-max/MY-BOY), pasta no Termux: ~/MY-BOY
+COMO ESTOU FAZENDO: edito o APK decompilado (pasta APKTOOL) com scripts Python; o GitHub Actions compila.
+
+DESCOBERTO:
+- O prototipo HTML mostra Biblioteca e Configuracoes em grade.
+- APKTOOL/res/layout/rom_list.xml ainda usava ListView (lista de 1 coluna).
+- RomListActivity.smali guarda a lista como ListView; precisa virar GridView junto com o XML.
+- menu_grade.py so trata o menu de dentro do jogo, nao a biblioteca.
+
+ESTA ENTREGA: grade_biblioteca.py (biblioteca em 2 colunas). Ainda nao testado no APK.
+FALTA: Configuracoes em grade; etiquetas de categoria nas capas; busca.
+OBS: rodar inicio_prototipo.py de novo desfaz a grade (rode grade_biblioteca.py depois).
+
+COMANDOS:
+cd ~/MY-BOY                      (entra no projeto)
+unzip -o "$(ls -t ~/storage/downloads/MYBOY-grade-bib-3112*.zip | head -1)"   (extrai o zip mais novo)
+python3 grade_biblioteca.py      (aplica a grade; se der ERRO, nada muda)
+git status --short               (mostra o que mudou)
+git add -A && git commit -m "Biblioteca em grade" && git push   (envia; o Actions compila)

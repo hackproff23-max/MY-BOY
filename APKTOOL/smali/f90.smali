@@ -142,13 +142,13 @@
 
     move-result-object v2
 
-    iget-object v4, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object v4, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     invoke-virtual {p0, v0, v2}, Lcom/fastemulator/gba/RomListActivity;->j(Landroid/content/ContentResolver;Lrn;)I
 
     move-result v2
 
-    invoke-virtual {v4, v2}, Landroid/widget/ListView;->setSelection(I)V
+    invoke-virtual {v4, v2}, Landroid/widget/GridView;->setSelection(I)V
 
     invoke-virtual {v0, p1, v1}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
 
@@ -243,11 +243,11 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ArrayAdapter;->sort(Ljava/util/Comparator;)V
 
-    iget-object p1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object p1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     iget-object v0, p0, Lcom/fastemulator/gba/RomListActivity;->g:Landroid/widget/ArrayAdapter;
 
-    invoke-virtual {p1, v0}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
+    invoke-virtual {p1, v0}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
 
     invoke-virtual {p0}, Lcom/fastemulator/gba/RomListActivity;->l()V
 

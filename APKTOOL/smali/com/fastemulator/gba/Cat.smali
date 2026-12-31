@@ -253,7 +253,7 @@
 
     if-eqz v1, :nl
 
-    iget-object v1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/ListView;
+    iget-object v1, p0, Lcom/fastemulator/gba/RomListActivity;->f:Landroid/widget/GridView;
 
     const/4 v2, 0x0
 
@@ -267,7 +267,7 @@
 
     invoke-virtual {v0}, Landroid/widget/ArrayAdapter;->notifyDataSetChanged()V
 
-    invoke-virtual {v1, v2}, Landroid/widget/ListView;->setSelection(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/GridView;->setSelection(I)V
 
     invoke-virtual {p0}, Lcom/fastemulator/gba/RomListActivity;->l()V
 
