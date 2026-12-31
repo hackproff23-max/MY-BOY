@@ -668,7 +668,6 @@
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-virtual {p1, p2, p0}, Lx20;->a(Luv;Lo20;)V
 
     :cond_3
     return-void

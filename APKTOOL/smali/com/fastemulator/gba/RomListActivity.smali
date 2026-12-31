@@ -1032,3 +1032,31 @@
 
     return-void
 .end method
+
+.method public onResume()V
+    .locals 2
+
+    invoke-super {p0}, Li4;->onResume()V
+
+    sget-boolean v0, Lcom/fastemulator/gba/settings/EmulatorSettings;->mbRec:Z
+
+    if-eqz v0, :mb_semrec
+
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/fastemulator/gba/settings/EmulatorSettings;->mbRec:Z
+
+    sget v0, Lcom/fastemulator/gba/Cat;->cur:I
+
+    const/16 v1, 0x63
+
+    if-eq v0, v1, :mb_semrec
+
+    invoke-static {p0}, Lcom/fastemulator/gba/MbCover;->showAll(Landroid/app/Activity;)V
+
+    invoke-static {p0, v1}, Lcom/fastemulator/gba/Cat;->select(Lcom/fastemulator/gba/RomListActivity;I)V
+
+    :mb_semrec
+
+    return-void
+.end method

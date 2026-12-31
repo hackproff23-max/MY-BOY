@@ -24,6 +24,8 @@
 
 
 # static fields
+.field public static mbRec:Z
+
 .field public static final synthetic d:I
 
 
@@ -131,7 +133,7 @@
 
 # virtual methods
 .method public final onCreate(Landroid/os/Bundle;)V
-    .locals 1
+    .locals 3
 
     invoke-super {p0, p1}, Landroidx/fragment/app/t;->onCreate(Landroid/os/Bundle;)V
 
@@ -139,6 +141,162 @@
 
     invoke-virtual {p0, p1}, Li4;->setContentView(I)V
 
+    const p1, 0x7f090118
+
+    invoke-virtual {p0, p1}, Li4;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    const-string v1, "initialPage"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :mb_pagina
+
+    const-string v0, "mb_frag"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    goto :mb_fim
+
+    :mb_pagina
+    const-string v2, "Configurações"
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$VideoFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n0
+
+    const-string v2, "Vídeo"
+
+    :mb_n0
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$AudioFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n1
+
+    const-string v2, "Áudio"
+
+    :mb_n1
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$InputFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n2
+
+    const-string v2, "Entrada"
+
+    :mb_n2
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$VKeypadFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n3
+
+    const-string v2, "Teclado virtual"
+
+    :mb_n3
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$MiscFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n4
+
+    const-string v2, "Diversos"
+
+    :mb_n4
+
+    const-string v1, "com.fastemulator.gba.settings.EmulatorSettings$AdvancedFragment"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_n5
+
+    const-string v2, "Avançado"
+
+    :mb_n5
+
+    const-string v1, "mb_titulo"
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const-string v0, "mb_voltar"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v0, "mb_logo"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v0, "mb_grade"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v0, "mb_nav"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :mb_fim
     const p1, 0x7f090118
 
     invoke-virtual {p0, p1}, Li4;->findViewById(I)Landroid/view/View;
@@ -163,6 +321,82 @@
     .locals 0
 
     invoke-virtual {p0}, Landroid/app/Activity;->onBackPressed()V
+
+    return-void
+.end method
+
+
+.method public mbGo(Landroid/view/View;)V
+    .locals 3
+
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    const-string v1, "sobre"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :mb_outro
+
+    new-instance v0, Lcom/fastemulator/gba/settings/EmulatorSettings$AboutDialog;
+
+    invoke-direct {v0}, Lcom/fastemulator/gba/settings/EmulatorSettings$AboutDialog;-><init>()V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/t;->getSupportFragmentManager()Landroidx/fragment/app/y;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroidx/fragment/app/i;->show(Landroidx/fragment/app/y;Ljava/lang/String;)V
+
+    return-void
+
+    :mb_outro
+    new-instance v1, Landroid/content/Intent;
+
+    const-class v2, Lcom/fastemulator/gba/settings/EmulatorSettings;
+
+    invoke-direct {v1, p0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v2, "layouts"
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :mb_pag
+
+    const-class v2, Lcom/fastemulator/gba/settings/LayoutsActivity;
+
+    invoke-virtual {v1, p0, v2}, Landroid/content/Intent;->setClass(Landroid/content/Context;Ljava/lang/Class;)Landroid/content/Intent;
+
+    goto :mb_abrir
+
+    :mb_pag
+    const-string v2, "initialPage"
+
+    invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    :mb_abrir
+    invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public mbRecentes(Landroid/view/View;)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/fastemulator/gba/settings/EmulatorSettings;->mbRec:Z
+
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
     return-void
 .end method
