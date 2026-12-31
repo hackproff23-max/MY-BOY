@@ -1,0 +1,20 @@
+PROJETO: MY-BOY (github.com/hackproff23-max/MY-BOY), Termux ~/MY-BOY. GitHub Actions compila.
+COMO ESTOU FAZENDO: scripts Python que editam a pasta APKTOOL.
+
+DESCOBERTO:
+- Biblioteca em grade ja funciona (grade_biblioteca.py, visto em print).
+- O botao + abre um menu ancorado nele; no canto, o menu parecia sair cortado ("Adiciona...").
+- EmulatorSettings aceita o extra "initialPage" com o nome do fragmento (o app ja usa isso).
+
+ESTA ENTREGA (config_grade.py, ainda nao testado no APK):
+- botao + vai para o topo, ao lado dos tres pontos;
+- Configuracoes vira uma tela em grade; cada cartao abre a secao antiga.
+A VERIFICAR: a classe com/android/unityengine/UnityPIayerNativeActivity (com "I" no lugar do "l"),
+chamada no onCreate, tem nome suspeito para um emulador.
+
+COMANDOS:
+cd ~/MY-BOY                       (entra no projeto)
+unzip -o "$(ls -t ~/storage/downloads/MYBOY-config-grade-b*.zip | head -1)"   (extrai)
+python3 config_grade.py           (aplica; se der ERRO, nada muda)
+git status --short                (mostra o que mudou)
+git add -A && git commit -m "Configuracoes em grade e botao + no topo" && git push
