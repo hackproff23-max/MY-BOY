@@ -17,7 +17,7 @@ import android.provider.DocumentsContract;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
-import android.widget.ListView;
+import android.widget.AbsListView;
 import android.widget.Toast;
 import java.io.File;
 import android.widget.TextView;
@@ -40,7 +40,7 @@ public final class MbCover {
     private static final ConcurrentHashMap<String, Bitmap> MEM = new ConcurrentHashMap<String, Bitmap>();
     private static final AtomicInteger pending = new AtomicInteger();
     private static boolean onlyMissing;
-    private static ListView current;
+    private static AbsListView current;
     private static final Runnable REDRAW = new Runnable() {
         public void run() {
             refresh(current);
@@ -101,7 +101,9 @@ public final class MbCover {
         img.setTag(name);
         Bitmap b = MEM.get(name);
         if (b != null) img.setImageBitmap(b);
-        ListView list = (ListView) img.getRootView().findViewById(
+        Activity act = activity(c);
+        if (act == null) return;
+        AbsListView list = (AbsListView) act.findViewById(
                 c.getResources().getIdentifier("rom_list", "id", c.getPackageName()));
         if (list == null) return;
         current = list;
@@ -205,7 +207,7 @@ public final class MbCover {
         });
     }
 
-    private static void refresh(ListView list) {
+    private static void refresh(AbsListView list) {
         if (list != null && list.getAdapter() instanceof ArrayAdapter) {
             ((ArrayAdapter<?>) list.getAdapter()).notifyDataSetChanged();
         }
@@ -251,8 +253,8 @@ public final class MbCover {
     }
 
     private static void play(View row, Object rom) {
-        if (row.getParent() instanceof ListView) {
-            ListView l = (ListView) row.getParent();
+        if (row.getParent() instanceof AbsListView) {
+            AbsListView l = (AbsListView) row.getParent();
             int pos = l.getPositionForView(row);
             l.performItemClick(row, pos, l.getItemIdAtPosition(pos));
         }
@@ -268,8 +270,8 @@ public final class MbCover {
 
     private static void menu(final View row, final String name, final Object rom) {
         final Activity a = activity(row.getContext());
-        if (a == null || !(row.getParent() instanceof ListView)) return;
-        final ListView list = (ListView) row.getParent();
+        if (a == null || !(row.getParent() instanceof AbsListView)) return;
+        final AbsListView list = (AbsListView) row.getParent();
         String[] items = {"Jogar", "Importar capa", "Baixar capa da internet", "Apagar capa",
                 "Apagar saves", "Apagar jogo"};
         new AlertDialog.Builder(a, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
@@ -308,7 +310,7 @@ public final class MbCover {
                 }).show();
     }
 
-    private static void confirm(final Activity a, final ListView list, final String name,
+    private static void confirm(final Activity a, final AbsListView list, final String name,
             final Object rom, final boolean game) {
         String msg = game ? "Apagar o arquivo do jogo do aparelho? Os saves são mantidos."
                 : "Apagar todos os saves e save states deste jogo?";
@@ -359,7 +361,7 @@ public final class MbCover {
     /** Fragmento sem tela que recebe a imagem escolhida na galeria. */
     public static class Picker extends Fragment {
         static File target, none;
-        static ListView list;
+        static AbsListView list;
         static String name;
 
         @Override
