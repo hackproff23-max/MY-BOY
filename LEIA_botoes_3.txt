@@ -1,0 +1,14 @@
+PROJETO: MY-BOY (github.com/hackproff23-max/MY-BOY), Termux ~/MY-BOY. GitHub Actions compila.
+DESCOBERTO: os botoes sao desenhados em java/com/fastemulator/gba/MbPad.java, que tambem e o editor de layout.
+ESTA ENTREGA (botoes_opacidade.py), no editor de layout:
+- OPACIDADE - / + (10% a 100%, vale para todos os botoes);
+- toque num botao e use IMPORTAR IMG, EXPORTAR IMG ou TIRAR IMG;
+- na alavanca a imagem troca so a bolinha.
+Imagem de ate 2048x2048, de preferencia PNG transparente.
+AINDA NAO COMPILADO nem testado.
+COMANDOS:
+cd ~/MY-BOY                      (entra no projeto)
+unzip -o "$(ls -t ~/storage/downloads/MYBOY-botoes-img-d*.zip | head -1)"   (extrai)
+python3 botoes_opacidade.py      (aplica; se der ERRO, nada muda)
+git status --short               (mostra o que mudou)
+git add -A && git commit -m "Opacidade e imagem nos botoes" && git push
