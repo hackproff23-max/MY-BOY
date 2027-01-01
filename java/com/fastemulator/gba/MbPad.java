@@ -2,6 +2,7 @@ package com.fastemulator.gba;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
 import android.graphics.LinearGradient;
@@ -92,6 +93,7 @@ public final class MbPad extends View {
 
     /** Chamado no onCreate do editor de layout: edita os botoes novos. */
     public static void editor(Activity act) {
+        act.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         MbPad view = new MbPad(act);
         view.editing = true;
         act.addContentView(view, new FrameLayout.LayoutParams(-1, -1));
@@ -127,6 +129,7 @@ public final class MbPad extends View {
 
     /** Desliga o teclado virtual antigo; respeita a opcao "teclado virtual". */
     private void takeOver() {
+        act.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         try {
             SharedPreferences prefs = (SharedPreferences) get("i");
             boolean on = prefs.getBoolean("enableVKeypad", true);
@@ -186,21 +189,21 @@ public final class MbPad extends View {
         portrait = h >= w;
         for (Btn btn : all) btn.visible = false;
         if (portrait) {
-            u = Math.min(w / 380f, h / 620f);
-            float ox = (w / u - 380) / 2, top = h / u - 412;
-            at(la, ox + 6, top + 6, 40, 40); at(lb, ox + 51, top + 6, 40, 40); at(l, ox + 96, top + 6, 62, 40);
-            at(lr, ox + 163, top + 6, 54, 40); at(r, ox + 222, top + 6, 62, 40);
-            at(ra, ox + 289, top + 6, 40, 40); at(rb, ox + 334, top + 6, 40, 40);
-            dpad(ox + 16, top + 58, 52);
-            at(stick, ox + 216, top + 62, 136, 136);
-            at(select, ox + 14, top + 240, 84, 30); at(start, ox + 108, top + 240, 84, 30);
-            at(b, ox + 212, top + 222, 64, 64); at(a, ox + 294, top + 248, 64, 64);
-            at(tb, ox + 218, top + 314, 58, 34); at(ta, ox + 296, top + 314, 58, 34);
-            at(save, ox + 6, top + 356, 88, 50); at(ff, ox + 99, top + 356, 88, 50);
-            at(shot, ox + 193, top + 356, 88, 50); at(load, ox + 286, top + 356, 88, 50);
-            // escondidos por padrao (aparecem no editor)
-            hidden(x, ox + 310, top - 60, 48); hidden(y, ox + 255, top - 60, 48);
-            hidden(ab, ox + 200, top - 60, 48); hidden(menu, ox + 166, top - 56, 44);
+            // arranjo do print, em pe: jogo em cima e todos os controles embaixo
+            u = Math.min(w / 380f, h / 700f);
+            float ox = (w / u - 380) / 2, top = h / u - 404;
+            at(l, ox + 4, top, 66, 42); at(lr, ox + 74, top, 44, 44); at(menu, ox + 168, top + 2, 44, 40);
+            at(ab, ox + 262, top, 44, 44); at(r, ox + 310, top, 66, 42);
+            at(la, ox + 4, top + 50, 52, 34); at(lb, ox + 60, top + 50, 52, 34);
+            at(ra, ox + 268, top + 50, 52, 34); at(rb, ox + 324, top + 50, 52, 34);
+            dpad(ox + 8, top + 90, 48);
+            at(y, ox + 232, top + 96, 60, 60); at(x, ox + 306, top + 96, 60, 60);
+            at(b, ox + 222, top + 168, 72, 72); at(a, ox + 302, top + 168, 72, 72);
+            at(tb, ox + 228, top + 256, 60, 30); at(ta, ox + 308, top + 256, 60, 30);
+            at(stick, ox + 24, top + 238, 104, 104);
+            at(select, ox + 140, top + 300, 74, 28); at(start, ox + 222, top + 300, 74, 28);
+            at(save, ox + 6, top + 352, 88, 46); at(ff, ox + 99, top + 352, 88, 46);
+            at(shot, ox + 193, top + 352, 88, 46); at(load, ox + 286, top + 352, 88, 46);
         } else {
             u = Math.min(h / 360f, w / 720f);
             // posicoes do print
@@ -229,7 +232,7 @@ public final class MbPad extends View {
     }
 
     private String key(Btn btn) {
-        return (portrait ? "p_" : "l_") + (btn == menu ? "MENU" : btn.label);
+        return (portrait ? "v2_" : "l_") + (btn == menu ? "MENU" : btn.label);
     }
 
     private SharedPreferences saved() {
@@ -654,7 +657,7 @@ public final class MbPad extends View {
 
     private void drawLeds(Canvas c, boolean fast) {
         if (!portrait || !select.visible) return;
-        float ox = select.r.left, y = select.r.bottom + 34 * u;
+        float ox = select.r.left, y = select.r.bottom + 16 * u;
         String[] names = {"TURBO A", "TURBO B", "FAST FWD"};
         boolean[] on = {turboA, turboB, fast};
         int[] color = {0xffffc24d, 0xffffc24d, 0xffff5b45};
