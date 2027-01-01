@@ -1,0 +1,13 @@
+PROJETO: MY-BOY (github.com/hackproff23-max/MY-BOY), Termux ~/MY-BOY. GitHub Actions compila.
+DESCOBERTO:
+- java/com/fastemulator/gba/MbShader.java monta o menu de shader; o nivel 1x-5x troca
+  "500%" e "XBR_SCALE = 3.0;" dentro de APKTOOL/assets/xbr-unico.shader.
+ESTA ENTREGA: shaders_hq_sabr.py cria hq-unico.shader e sabr-unico.shader com o mesmo nivel.
+HQ e uma versao no estilo hq2x (sem tabela); SABR e baseado no de Joshua Street.
+AINDA NAO TESTADO no aparelho (GLSL nao foi compilado). Em 1x, HQ e SABR nao filtram.
+COMANDOS:
+cd ~/MY-BOY                    (entra no projeto)
+unzip -o "$(ls -t ~/storage/downloads/MYBOY-hq-sabr-c*.zip | head -1)"   (extrai)
+python3 shaders_hq_sabr.py     (aplica; se der ERRO, nada muda)
+git status --short             (mostra o que mudou)
+git add -A && git commit -m "Shaders HQ e SABR 1x a 5x" && git push

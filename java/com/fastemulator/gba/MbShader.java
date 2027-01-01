@@ -34,7 +34,7 @@ import org.w3c.dom.Element;
 
 /** Shaders: um xBR com nivel de 1x a 5x e shaders importados pelo usuario. */
 public final class MbShader {
-    private static final String NONE = "none", XBR = "xbr-unico.shader", EXT = "ext:", LEVEL = "sh_xbr_level";
+    private static final String NONE = "none", XBR = "xbr-unico.shader", HQ = "hq-unico.shader", SABR = "sabr-unico.shader", EXT = "ext:", LEVEL = "sh_xbr_level";
     private static final String[] KEYS = {"sh_brightness", "sh_contrast", "sh_saturation", "sh_gamma", "sh_sharpness", "sh_lcd", "sh_scanlines"};
     private static final String[] LABELS = {"Brilho", "Contraste", "Saturação", "Gamma", "Nitidez", "Grade LCD", "Scanlines"};
     private static final int[] DEF = {50, 50, 100, 50, 0, 0, 0};
@@ -60,7 +60,7 @@ public final class MbShader {
     /** Substitui o AssetManager.open no carregamento do shader. */
     public static InputStream open(AssetManager assets, String name) throws IOException {
         if (name.startsWith(EXT)) return new FileInputStream(new File(dir, name.substring(EXT.length())));
-        if (!XBR.equals(name)) return assets.open(name);
+        if (!escala(name)) return assets.open(name);
         int level = prefs == null ? 3 : prefs.getInt(LEVEL, 3);
         String xml = new String(read(assets.open(name)), "UTF-8");
         xml = xml.replace("\"500%\"", "\"" + level * 100 + "%\"");
@@ -82,6 +82,10 @@ public final class MbShader {
         }
     }
 
+    private static boolean escala(String name) {
+        return XBR.equals(name) || HQ.equals(name) || SABR.equals(name);
+    }
+
     private static String current() {
         return prefs.getString("shader", NONE);
     }
@@ -90,6 +94,8 @@ public final class MbShader {
         ArrayList<String> list = new ArrayList<String>();
         list.add(NONE);
         list.add(XBR);
+        list.add(HQ);
+        list.add(SABR);
         String[] files = dir.list();
         if (files != null) {
             Arrays.sort(files);
@@ -101,6 +107,8 @@ public final class MbShader {
     private static String title(String name) {
         if (NONE.equals(name)) return "Sem shader";
         if (XBR.equals(name)) return "xBR";
+        if (HQ.equals(name)) return "HQ";
+        if (SABR.equals(name)) return "SABR";
         return name.substring(EXT.length()).replace(".shader", "");
     }
 
@@ -156,8 +164,8 @@ public final class MbShader {
         final Runnable refresh = new Runnable() { public void run() {
             String now = current();
             name.setText(title(now));
-            levelText.setText("Nível do xBR: " + (level.getProgress() + 1) + "x");
-            int xbr = XBR.equals(now) ? View.VISIBLE : View.GONE;
+            levelText.setText("Nível do " + title(now) + ": " + (level.getProgress() + 1) + "x");
+            int xbr = escala(now) ? View.VISIBLE : View.GONE;
             levelText.setVisibility(xbr);
             level.setVisibility(xbr);
             remove.setVisibility(now.startsWith(EXT) ? View.VISIBLE : View.GONE);
@@ -188,7 +196,7 @@ public final class MbShader {
                 refresh.run();
                 if (user) {   // muda na hora: recarrega o xBR no novo tamanho
                     prefs.edit().putInt(LEVEL, p + 1).apply();
-                    apply(act, XBR);
+                    apply(act, current());
                 }
             }
         });
