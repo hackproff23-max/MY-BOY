@@ -879,7 +879,7 @@
 .method public final onBackPressed()V
     .locals 0
 
-    invoke-virtual {p0}, Lcom/fastemulator/gba/settings/LayoutEditor;->openOptionsMenu()V
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
     return-void
 .end method
@@ -1446,23 +1446,9 @@
 .end method
 
 .method public final onPause()V
-    .locals 2
+    .locals 0
 
     invoke-super {p0}, Landroidx/fragment/app/t;->onPause()V
-
-    iget-object v0, p0, Lcom/fastemulator/gba/settings/LayoutEditor;->f:Lcom/fastemulator/gba/settings/CanvasView;
-
-    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
-
-    move-result v0
-
-    iget-object v1, p0, Lcom/fastemulator/gba/settings/LayoutEditor;->f:Lcom/fastemulator/gba/settings/CanvasView;
-
-    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
-
-    move-result v1
-
-    invoke-virtual {p0, v0, v1}, Lcom/fastemulator/gba/settings/LayoutEditor;->i(II)V
 
     return-void
 .end method

@@ -506,7 +506,7 @@ public final class MbPad extends View {
         lastFrame = now;
         boolean again = false;
         boolean fast = fastForward();
-        int alpha = portrait || editing ? 255 : 190;
+        int alpha = editing ? 255 : transparencia(portrait || false ? 255 : 190);
         if (editing) c.drawColor(0xff0b1a30);
         c.saveLayerAlpha(0, 0, getWidth(), getHeight(), alpha);
 
@@ -544,6 +544,13 @@ public final class MbPad extends View {
         }
         c.restore();
         if (again) postInvalidateOnAnimation(); else lastFrame = 0;
+    }
+
+    /** controlsTransparency: 0 = normal, 10 = quase invisivel. */
+    private int transparencia(int base) {
+        int t = android.preference.PreferenceManager.getDefaultSharedPreferences(act)
+                .getInt("controlsTransparency", 0);
+        return base * (100 - 9 * Math.max(0, Math.min(10, t))) / 100;
     }
 
     private void fill(int color) {
