@@ -1126,6 +1126,8 @@
 
     invoke-virtual {p0, p1}, Lld;->setContentView(I)V
 
+    invoke-static {p0}, Lcom/fastemulator/gba/MbPad;->editor(Landroid/app/Activity;)V
+
     const p1, 0x7f09008a
 
     invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;

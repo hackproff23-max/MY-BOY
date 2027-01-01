@@ -28,7 +28,7 @@ public final class MbPad extends View {
     private static final int A = 0x1, B = 0x2, SELECT = 0x4, START = 0x8, RIGHT = 0x10, LEFT = 0x20,
             UP = 0x40, DOWN = 0x80, R = 0x100, L = 0x200, TURBO_A = 0x1000, TURBO_B = 0x2000,
             LOAD = 0x10000, SAVE = 0x20000, SHOT = 0x80000;
-    private static final int RECT = 0, ROUND = 1, TURBO = 2, ACTION = 3;
+    private static final int RECT = 0, ROUND = 1, TURBO = 2, ACTION = 3, STICK = 4, MENU = 5;
     private static final int ACT_FF = -1;
 
     private static final class Btn {
@@ -36,6 +36,7 @@ public final class MbPad extends View {
         final RectF r = new RectF();
         float p;            // 0 = solto, 1 = afundado
         long flash;
+        boolean visible = true;
         Btn(String label, int bits, int kind, int top, int bottom) {
             this.label = label; this.bits = bits; this.kind = kind; this.top = top; this.bottom = bottom;
         }
@@ -56,7 +57,20 @@ public final class MbPad extends View {
             ta = new Btn("A TURBO", TURBO_A, TURBO, 0xff4a4430, 0xff332e20),
             save = action("SAVE", SAVE), ff = action("FAST FORWARD", ACT_FF),
             shot = action("SCREENSHOT", SHOT), load = action("AUTO CARREGAR", LOAD);
-    private final Btn[] all = {la, lb, l, lr, r, ra, rb, up, left, right, down, select, start, a, b, tb, ta, save, ff, shot, load};
+    // botoes do print: X = turbo A, Y = turbo B (segurar), AB e menu
+    private final Btn x = new Btn("X", TURBO_A, ROUND, 0xff8ab8f5, 0xff3a7bd0),
+            y = new Btn("Y", TURBO_B, ROUND, 0xffffe08a, 0xffe0a818),
+            ab = new Btn("AB", A | B, ROUND, 0xff8f7dff, 0xff5a62d8),
+            menu = new Btn("\u2630", 0, MENU, 0xff3a404c, 0xff262b34),
+            stick = new Btn("STICK", 0, STICK, 0, 0);
+    private final Btn[] all = {la, lb, l, lr, r, ra, rb, up, left, right, down, select, start, a, b, x, y, ab,
+            menu, stick, tb, ta, save, ff, shot, load};
+
+    // editor
+    private boolean editing, resizing;
+    private Btn selected;
+    private float dragX, dragY;
+    private final RectF done = new RectF(), hide = new RectF(), reset = new RectF(), handle = new RectF();
 
     private final Activity act;
     private Object input;
@@ -65,7 +79,7 @@ public final class MbPad extends View {
     private final Btn[] held = new Btn[32];   // por id do dedo
     private boolean turboA, turboB;
     private int stickId = -1, stickBits;
-    private float sx, sy, sr, kx, ky, fromX, fromY;
+    private float kx, ky, fromX, fromY;
     private long springStart;
     private float u = 1;                       // unidade do desenho em pixels
     private boolean portrait = true;
@@ -75,6 +89,13 @@ public final class MbPad extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF tmp = new RectF();
+
+    /** Chamado no onCreate do editor de layout: edita os botoes novos. */
+    public static void editor(Activity act) {
+        MbPad view = new MbPad(act);
+        view.editing = true;
+        act.addContentView(view, new FrameLayout.LayoutParams(-1, -1));
+    }
 
     private MbPad(Activity act) {
         super(act);
@@ -116,6 +137,7 @@ public final class MbPad extends View {
                 ((ArrayList<?>) get("J")).remove(old);
                 act.getClass().getField("L").set(act, null);
             }
+            if (getWidth() > 0) place(getWidth(), getHeight());   // layout editado
             fitScreen();
         } catch (Throwable t) {
             android.util.Log.e("MbPad", "takeOver", t);
@@ -140,46 +162,109 @@ public final class MbPad extends View {
     public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
         releaseAll();
-        if (focus) takeOver();
+        if (focus && !editing) takeOver();
     }
 
     // ---------------------------------------------------------------- posicoes
 
     private void at(Btn btn, float x, float y, float w, float h) {
         btn.r.set(x * u, y * u, (x + w) * u, (y + h) * u);
+        btn.visible = true;
+    }
+
+    /** Retangulo em pixels do print 1600x720. ax/ay: 0 = inicio, 1 = meio, 2 = fim. */
+    private void print(Btn btn, int ax, int ay, float px, float py, float pw, float ph) {
+        int w = getWidth(), h = getHeight();
+        float k = Math.min(w / 1600f, h / 720f);
+        float left = ax == 0 ? px * k : ax == 1 ? w / 2f + (px - 800) * k : w - (1600 - px) * k;
+        float top = ay == 0 ? py * k : ay == 1 ? h / 2f + (py - 360) * k : h - (720 - py) * k;
+        btn.r.set(left, top, left + pw * k, top + ph * k);
+        btn.visible = true;
+    }
+
+    private void place(int w, int h) {
+        portrait = h >= w;
+        for (Btn btn : all) btn.visible = false;
+        if (portrait) {
+            u = Math.min(w / 380f, h / 620f);
+            float ox = (w / u - 380) / 2, top = h / u - 412;
+            at(la, ox + 6, top + 6, 40, 40); at(lb, ox + 51, top + 6, 40, 40); at(l, ox + 96, top + 6, 62, 40);
+            at(lr, ox + 163, top + 6, 54, 40); at(r, ox + 222, top + 6, 62, 40);
+            at(ra, ox + 289, top + 6, 40, 40); at(rb, ox + 334, top + 6, 40, 40);
+            dpad(ox + 16, top + 58, 52);
+            at(stick, ox + 216, top + 62, 136, 136);
+            at(select, ox + 14, top + 240, 84, 30); at(start, ox + 108, top + 240, 84, 30);
+            at(b, ox + 212, top + 222, 64, 64); at(a, ox + 294, top + 248, 64, 64);
+            at(tb, ox + 218, top + 314, 58, 34); at(ta, ox + 296, top + 314, 58, 34);
+            at(save, ox + 6, top + 356, 88, 50); at(ff, ox + 99, top + 356, 88, 50);
+            at(shot, ox + 193, top + 356, 88, 50); at(load, ox + 286, top + 356, 88, 50);
+            // escondidos por padrao (aparecem no editor)
+            hidden(x, ox + 310, top - 60, 48); hidden(y, ox + 255, top - 60, 48);
+            hidden(ab, ox + 200, top - 60, 48); hidden(menu, ox + 166, top - 56, 44);
+        } else {
+            u = Math.min(h / 360f, w / 720f);
+            // posicoes do print
+            print(l, 0, 0, 0, 15, 195, 96); print(lr, 0, 0, 269, 11, 94, 94); print(menu, 1, 0, 764, 4, 72, 72);
+            print(ab, 2, 0, 1210, 11, 94, 94); print(r, 2, 0, 1405, 15, 195, 96);
+            print(up, 0, 2, 118, 382, 105, 101); print(left, 0, 2, 0, 498, 103, 104);
+            print(right, 0, 2, 233, 498, 104, 104); print(down, 0, 2, 118, 614, 105, 100);
+            print(y, 2, 2, 1231, 413, 118, 118); print(x, 2, 2, 1423, 413, 118, 118);
+            print(b, 2, 2, 1214, 564, 140, 140); print(a, 2, 2, 1442, 564, 140, 140);
+            print(select, 1, 2, 684, 657, 95, 40); print(start, 1, 2, 819, 657, 95, 40);
+            // os outros ficam escondidos ate serem mostrados no editor
+            Btn[] extra = {la, lb, ra, rb, tb, ta, save, ff, shot, load};
+            for (int i = 0; i < extra.length; i++) {
+                float col = w / u / 2 - 180 + (i % 5) * 74;
+                hidden(extra[i], col, 60 + (i / 5) * 48, 66);
+                if (i < 4) extra[i].r.bottom = extra[i].r.top + extra[i].r.width() * .65f;
+            }
+            hidden(stick, w / u / 2 - 180, 226, 90);
+        }
+        load(w, h);
+    }
+
+    private void hidden(Btn btn, float x, float y, float w) {
+        at(btn, x, y, w, btn.kind == ACTION || btn.kind == TURBO || btn.kind == RECT ? w * .65f : w);
+        btn.visible = false;
+    }
+
+    private String key(Btn btn) {
+        return (portrait ? "p_" : "l_") + (btn == menu ? "MENU" : btn.label);
+    }
+
+    private SharedPreferences saved() {
+        return act.getSharedPreferences("mbpad", 0);
+    }
+
+    /** Cada botao salvo: centro x, centro y, largura, altura (fracao da tela) e visivel. */
+    private void load(int w, int h) {
+        SharedPreferences prefs = saved();
+        for (Btn btn : all) {
+            String value = prefs.getString(key(btn), null);
+            if (value == null) continue;
+            try {
+                String[] v = value.split(",");
+                float cx = Float.parseFloat(v[0]) * w, cy = Float.parseFloat(v[1]) * h;
+                float hw = Float.parseFloat(v[2]) * w / 2, hh = Float.parseFloat(v[3]) * h / 2;
+                btn.r.set(cx - hw, cy - hh, cx + hw, cy + hh);
+                btn.visible = "1".equals(v[4]);
+            } catch (RuntimeException e) {
+                android.util.Log.e("MbPad", "layout", e);
+            }
+        }
+    }
+
+    private void save(Btn btn) {
+        float w = getWidth(), h = getHeight();
+        saved().edit().putString(key(btn), btn.r.centerX() / w + "," + btn.r.centerY() / h + ","
+                + btn.r.width() / w + "," + btn.r.height() / h + "," + (btn.visible ? "1" : "0")).apply();
     }
 
     @Override
     protected void onSizeChanged(int w, int h, int ow, int oh) {
         releaseAll();
-        portrait = h >= w;
-        if (portrait) {
-            u = Math.min(w / 380f, h / 620f);
-            float ox = (w / u - 380) / 2, y = h / u - 412;
-            at(la, ox + 6, y + 6, 40, 40); at(lb, ox + 51, y + 6, 40, 40); at(l, ox + 96, y + 6, 62, 40);
-            at(lr, ox + 163, y + 6, 54, 40); at(r, ox + 222, y + 6, 62, 40);
-            at(ra, ox + 289, y + 6, 40, 40); at(rb, ox + 334, y + 6, 40, 40);
-            dpad(ox + 16, y + 58, 52);
-            stick(ox + 284, y + 130, 68);
-            at(select, ox + 14, y + 240, 84, 30); at(start, ox + 108, y + 240, 84, 30);
-            at(b, ox + 212, y + 222, 64, 64); at(a, ox + 294, y + 248, 64, 64);
-            at(tb, ox + 218, y + 314, 58, 34); at(ta, ox + 296, y + 314, 58, 34);
-            at(save, ox + 6, y + 356, 88, 50); at(ff, ox + 99, y + 356, 88, 50);
-            at(shot, ox + 193, y + 356, 88, 50); at(load, ox + 286, y + 356, 88, 50);
-        } else {
-            u = Math.min(h / 360f, w / 720f);
-            float W = w / u, H = h / u;
-            at(la, 8, 8, 44, 40); at(lb, 58, 8, 44, 40); at(l, 108, 8, 90, 40);
-            at(r, W - 198, 8, 90, 40); at(ra, W - 102, 8, 44, 40); at(rb, W - 52, 8, 44, 40);
-            float ax = W / 2 - 144;
-            at(save, ax, 8, 66, 44); at(ff, ax + 72, 8, 78, 44); at(shot, ax + 156, 8, 66, 44); at(load, ax + 228, 8, 78, 44);
-            dpad(14, H - 170, 52);
-            stick(236, H - 90, 62);
-            at(select, W / 2 - 92, H - 40, 84, 30); at(start, W / 2 + 8, H - 40, 84, 30);
-            at(lr, W / 2 - 28, H - 86, 56, 36);
-            at(b, W - 172, H - 140, 68, 68); at(a, W - 88, H - 114, 68, 68);
-            at(tb, W - 168, H - 46, 60, 34); at(ta, W - 84, H - 40, 60, 34);
-        }
+        place(w, h);
+        if (editing) return;
         post(new Runnable() { public void run() {
             try { fitScreen(); } catch (Throwable t) { android.util.Log.e("MbPad", "fitScreen", t); }
         }});
@@ -190,29 +275,115 @@ public final class MbPad extends View {
         at(right, x + 2 * s, y + s, s, s); at(down, x + s, y + 2 * s, s, s);
     }
 
-    private void stick(float cx, float cy, float radius) {
-        sx = cx * u; sy = cy * u; sr = radius * u;
+    // ---------------------------------------------------------------- editor
+
+    private Btn hit(float px, float py) {
+        for (int i = all.length - 1; i >= 0; i--) {
+            if ((editing || all[i].visible) && all[i].r.contains(px, py)) return all[i];
+        }
+        return null;
+    }
+
+    private void edit(MotionEvent e) {
+        float px = e.getX(0), py = e.getY(0);
+        int action = e.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            resizing = false;
+            if (done.contains(px, py)) {
+                act.finish();
+            } else if (reset.contains(px, py)) {
+                for (Btn btn : all) saved().edit().remove(key(btn)).apply();
+                selected = null;
+                place(getWidth(), getHeight());
+            } else if (selected != null && hide.contains(px, py)) {
+                selected.visible = !selected.visible;
+                save(selected);
+            } else if (selected != null && handle.contains(px, py)) {
+                resizing = true;
+            } else {
+                selected = hit(px, py);
+                if (selected != null) {
+                    dragX = px - selected.r.centerX();
+                    dragY = py - selected.r.centerY();
+                }
+            }
+        } else if (action == MotionEvent.ACTION_MOVE && selected != null) {
+            RectF q = selected.r;
+            float cx = q.centerX(), cy = q.centerY(), w = q.width(), h = q.height();
+            if (resizing) {
+                float scale = Math.max((px - cx) * 2 / w, (py - cy) * 2 / h);
+                scale = Math.max(28 * u / Math.max(w, h), Math.min(scale, getHeight() * .6f / h));
+                w *= scale;
+                h *= scale;
+            } else if (dragX != 0 || dragY != 0 || q.contains(px, py)) {
+                cx = Math.max(0, Math.min(getWidth(), px - dragX));
+                cy = Math.max(0, Math.min(getHeight(), py - dragY));
+            }
+            q.set(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
+        } else if (action == MotionEvent.ACTION_UP && selected != null) {
+            save(selected);
+        }
+        invalidate();
+    }
+
+    private void drawEditor(Canvas c) {
+        float cx = getWidth() / 2f, cy = getHeight() * (portrait ? .22f : .5f);
+        if (selected != null) {
+            fill(0xffffffff);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(2 * u);
+            c.drawRect(selected.r, paint);
+            handle.set(selected.r.right - 18 * u, selected.r.bottom - 18 * u,
+                    selected.r.right + 18 * u, selected.r.bottom + 18 * u);
+            fill(0xffffffff);
+            c.drawRect(handle, paint);
+            text.setColor(0xff11141a);
+            text.setTextSize(22 * u);
+            c.drawText("\u2921", handle.centerX(), handle.centerY() + 8 * u, text);
+        }
+        done.set(cx - 150 * u, cy - 18 * u, cx - 52 * u, cy + 18 * u);
+        hide.set(cx - 48 * u, cy - 18 * u, cx + 48 * u, cy + 18 * u);
+        reset.set(cx + 52 * u, cy - 18 * u, cx + 150 * u, cy + 18 * u);
+        tool(c, done, "CONCLUIR", true);
+        tool(c, hide, selected != null && !selected.visible ? "MOSTRAR" : "OCULTAR", selected != null);
+        tool(c, reset, "PADR\u00c3O", true);
+        text.setColor(0xff9aa4b4);
+        text.setTextSize(11 * u);
+        c.drawText("Arraste para mover \u00b7 puxe o canto para redimensionar", cx, cy + 36 * u, text);
+    }
+
+    private void tool(Canvas c, RectF q, String label, boolean enabled) {
+        fill(enabled ? 0xff5b62d8 : 0xff343a46);
+        c.drawRoundRect(q, 10 * u, 10 * u, paint);
+        text.setColor(0xffffffff);
+        text.setTextSize(12 * u);
+        c.drawText(label, q.centerX(), q.centerY() + 4 * u, text);
     }
 
     // ---------------------------------------------------------------- toque
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
+        if (editing) {
+            edit(e);
+            return true;
+        }
         int action = e.getActionMasked(), i = e.getActionIndex(), id = e.getPointerId(i);
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             float x = e.getX(i), y = e.getY(i);
-            if (stickId < 0 && Math.hypot(x - sx, y - sy) <= sr) {
-                stickId = id;
-                springStart = 0;
-                moveStick(x, y);
+            Btn btn = hit(x, y);
+            if (btn == stick) {
+                if (stickId < 0) {
+                    stickId = id;
+                    springStart = 0;
+                    moveStick(x, y);
+                }
                 return true;
             }
-            for (Btn btn : all) {
-                if (id < held.length && btn.r.contains(x, y)) {
-                    held[id] = btn;
-                    pressed(btn);
-                    return true;
-                }
+            if (btn != null && id < held.length) {
+                held[id] = btn;
+                pressed(btn);
+                return true;
             }
             return action != MotionEvent.ACTION_DOWN;
         }
@@ -232,7 +403,9 @@ public final class MbPad extends View {
 
     private void pressed(Btn btn) {
         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-        if (btn.kind == TURBO) {
+        if (btn.kind == MENU) {
+            act.openOptionsMenu();
+        } else if (btn.kind == TURBO) {
             boolean on;
             if (btn == ta) on = turboA = !turboA; else on = turboB = !turboB;
             toast("Turbo " + (btn == ta ? "A" : "B") + (on ? " LIGADO" : " desligado"));
@@ -277,7 +450,8 @@ public final class MbPad extends View {
     }
 
     private void moveStick(float x, float y) {
-        float max = sr * 0.6f, dx = x - sx, dy = y - sy;
+        float sx = stick.r.centerX(), sy = stick.r.centerY();
+        float max = stick.r.width() * 0.3f, dx = x - sx, dy = y - sy;
         float dist = (float) Math.hypot(dx, dy);
         if (dist > max) { dx = dx / dist * max; dy = dy / dist * max; }
         kx = dx; ky = dy;
@@ -300,6 +474,7 @@ public final class MbPad extends View {
     }
 
     private boolean fastForward() {
+        if (editing) return false;
         try { return (Boolean) get("p"); } catch (Throwable t) { return false; }
     }
 
@@ -328,10 +503,12 @@ public final class MbPad extends View {
         lastFrame = now;
         boolean again = false;
         boolean fast = fastForward();
-        int alpha = portrait ? 255 : 170;
+        int alpha = portrait || editing ? 255 : 190;
+        if (editing) c.drawColor(0xff0b1a30);
         c.saveLayerAlpha(0, 0, getWidth(), getHeight(), alpha);
 
         for (Btn btn : all) {
+            if (btn == stick || (!btn.visible && !editing)) continue;
             float target = isHeld(btn) || btn.flash > now ? 1 : 0;
             if (btn.p != target) {
                 btn.p = target > btn.p ? Math.min(target, btn.p + step) : Math.max(target, btn.p - step);
@@ -340,10 +517,16 @@ public final class MbPad extends View {
             if (btn.flash > now) again = true;
             boolean lit = ((btn == l || btn == r) && isHeld(lr)) || (btn == ta && turboA)
                     || (btn == tb && turboB) || (btn == ff && fast);
+            if (!btn.visible) c.saveLayerAlpha(0, 0, getWidth(), getHeight(), 70);
             drawButton(c, btn, lit, fast);
+            if (!btn.visible) c.restore();
         }
-        again |= drawStick(c, now);
-        drawLeds(c, fast);
+        if (stick.visible || editing) {
+            if (!stick.visible) c.saveLayerAlpha(0, 0, getWidth(), getHeight(), 70);
+            again |= drawStick(c, now);
+            if (!stick.visible) c.restore();
+        }
+        if (editing) drawEditor(c); else drawLeds(c, fast);
 
         if (toastUntil > now) {
             text.setTextSize(13 * u);
@@ -369,7 +552,7 @@ public final class MbPad extends View {
 
     private void drawButton(Canvas c, Btn btn, boolean lit, boolean fast) {
         RectF q = btn.r;
-        float radius = btn.kind == ROUND ? q.width() / 2
+        float radius = btn.kind == ROUND ? Math.min(q.width(), q.height()) / 2
                 : (btn == select || btn == start) ? q.height() / 2 : (btn.kind == ACTION ? 14 : 11) * u;
         // sombra: encolhe quando o botao afunda
         fill(0x73000000);
@@ -383,7 +566,7 @@ public final class MbPad extends View {
         c.scale(s, s, q.centerX(), q.centerY());
         fill(0xff000000);
         if (btn.kind == ROUND) {
-            int dark = btn == a ? 0xff9c3222 : 0xff226641;
+            int dark = 0xff000000 | ((btn.bottom & 0xfefefe) >> 1);
             paint.setShader(new RadialGradient(q.left + q.width() * .32f, q.top + q.height() * .28f, q.width() * .8f,
                     new int[]{btn.top, btn.bottom, dark}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));
         } else {
@@ -405,16 +588,16 @@ public final class MbPad extends View {
         if (btn.kind == ACTION) {
             String icon = btn == save ? "\uD83D\uDCBE" : btn == ff ? "\u23E9" : btn == shot ? "\uD83D\uDCF7" : "\uD83D\uDCC2";
             text.setColor(0xffffffff);
-            text.setTextSize(18 * u);
-            c.drawText(icon, cx, cy + u, text);
+            text.setTextSize(q.height() * .36f);
+            c.drawText(icon, cx, cy + q.height() * .04f, text);
             text.setColor(btn == ff && fast ? 0xffffd36e : 0xff9aa4b4);
-            text.setTextSize(9 * u);
-            c.drawText(btn.label, cx, q.bottom - 7 * u, text);
+            fit(btn.label, q.height() * .18f, q.width() * .92f);
+            c.drawText(btn.label, cx, q.bottom - q.height() * .14f, text);
         } else {
-            float size = btn.kind == ROUND ? 20 : btn.kind == TURBO ? 10 : btn == up || btn == down || btn == left || btn == right ? 17 : 12;
-            text.setTextSize(size * u);
+            boolean big = btn.kind == ROUND || btn.kind == MENU || btn == up || btn == down || btn == left || btn == right;
             text.setColor(btn.kind == TURBO ? 0xffffd98a : 0xffffffff);
-            c.drawText(btn.label, cx, cy + size * u * .36f, text);
+            fit(btn.label, q.height() * (big ? .42f : .36f), q.width() * .82f);
+            c.drawText(btn.label, cx, cy + text.getTextSize() * .36f, text);
         }
         if (btn.kind == TURBO) {
             fill(lit ? 0xffffc24d : 0xff4a4128);
@@ -423,7 +606,14 @@ public final class MbPad extends View {
         c.restore();
     }
 
+    private void fit(String label, float size, float width) {
+        text.setTextSize(size);
+        float needed = text.measureText(label);
+        if (needed > width) text.setTextSize(size * width / needed);
+    }
+
     private boolean drawStick(Canvas c, long now) {
+        float sx = stick.r.centerX(), sy = stick.r.centerY(), sr = Math.min(stick.r.width(), stick.r.height()) / 2;
         boolean moving = false;
         if (stickId < 0) {
             float t = springStart == 0 ? 1 : (now - springStart) / 180f;
@@ -463,7 +653,7 @@ public final class MbPad extends View {
     }
 
     private void drawLeds(Canvas c, boolean fast) {
-        if (!portrait) return;
+        if (!portrait || !select.visible) return;
         float ox = select.r.left, y = select.r.bottom + 34 * u;
         String[] names = {"TURBO A", "TURBO B", "FAST FWD"};
         boolean[] on = {turboA, turboB, fast};
