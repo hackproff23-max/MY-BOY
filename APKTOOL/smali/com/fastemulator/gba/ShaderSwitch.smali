@@ -92,6 +92,8 @@
 
     invoke-static {v8}, Landroid/opengl/GLES20;->glUseProgram(I)V
 
+    invoke-static {v6}, Lcom/fastemulator/gba/MbShader;->free(Ljava/lang/Object;)V
+
     goto :done
 
     :load
@@ -131,11 +133,7 @@
 
     if-eqz v9, :done
 
-    if-eqz v6, :done
-
-    iget v7, v6, Lgs;->a:I
-
-    invoke-static {v7}, Landroid/opengl/GLES20;->glDeleteProgram(I)V
+    invoke-static {v6}, Lcom/fastemulator/gba/MbShader;->free(Ljava/lang/Object;)V
 
     :done
     :try_end_0

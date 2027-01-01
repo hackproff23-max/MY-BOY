@@ -1,20 +1,20 @@
 package com.fastemulator.gba;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.app.Fragment;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.database.Cursor;
+import android.opengl.GLES20;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
+import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
@@ -40,6 +40,8 @@ public final class MbShader {
     private static final int[] DEF = {50, 50, 100, 50, 0, 0, 0};
     private static final int[] MAX = {100, 100, 200, 150, 100, 100, 100};
 
+    private static final int PANEL = 0xcc1d2129;
+    private static View overlay;
     private static SharedPreferences prefs;
     private static File dir;
 
@@ -128,14 +130,18 @@ public final class MbShader {
 
     public static void show(final Activity act) {
         if (prefs == null) attach(act);
-        final Dialog dialog = new Dialog(act);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        int pad = (int) (14 * act.getResources().getDisplayMetrics().density);
+        close();
+        // painel dentro da propria tela: o jogo nao perde o foco, entao nao pausa
+        float density = act.getResources().getDisplayMetrics().density;
+        final int pad = (int) (14 * density);
 
-        LinearLayout box = new LinearLayout(act);
+        final LinearLayout box = new LinearLayout(act);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad, pad, pad);
-        box.setBackgroundColor(0xcc1d2129);
+        final ScrollView scroll = new ScrollView(act);
+        scroll.setClickable(true);
+        scroll.setBackgroundColor(PANEL);
+        final Fader fader = new Fader(scroll, box);
 
         final TextView name = label(act, "");
         name.setGravity(Gravity.CENTER);
@@ -157,11 +163,13 @@ public final class MbShader {
             remove.setVisibility(now.startsWith(EXT) ? View.VISIBLE : View.GONE);
         }};
 
-        LinearLayout row = new LinearLayout(act);
+        final LinearLayout row = new LinearLayout(act);
         for (final int step : new int[]{-1, 1}) {
             Button b = new Button(act);
             b.setText(step < 0 ? "<" : ">");
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                fader.only(row, null);
+                fader.restoreLater();
                 ArrayList<String> list = names();
                 int i = (Math.max(0, list.indexOf(current())) + step + list.size()) % list.size();
                 apply(act, list.get(i));
@@ -174,21 +182,28 @@ public final class MbShader {
         box.addView(levelText);
         box.addView(level);
         level.setOnSeekBarChangeListener(new Slider() {
-            @Override public void onProgressChanged(SeekBar s, int p, boolean user) { refresh.run(); }
-            @Override public void onStopTrackingTouch(SeekBar s) {
-                prefs.edit().putInt(LEVEL, s.getProgress() + 1).apply();
-                apply(act, XBR);   // o nivel muda o tamanho de saida: recarrega
+            @Override public void onStartTrackingTouch(SeekBar s) { fader.only(s, levelText); }
+            @Override public void onStopTrackingTouch(SeekBar s) { fader.restoreLater(); }
+            @Override public void onProgressChanged(SeekBar s, int p, boolean user) {
+                refresh.run();
+                if (user) {   // muda na hora: recarrega o xBR no novo tamanho
+                    prefs.edit().putInt(LEVEL, p + 1).apply();
+                    apply(act, XBR);
+                }
             }
         });
 
         final SeekBar[] bars = new SeekBar[KEYS.length];
         for (int i = 0; i < KEYS.length; i++) {
             final String key = KEYS[i];
-            box.addView(label(act, LABELS[i]));
+            final TextView caption = label(act, LABELS[i]);
+            box.addView(caption);
             bars[i] = new SeekBar(act);
             bars[i].setMax(MAX[i]);
             bars[i].setProgress(prefs.getInt(key, DEF[i]));
             bars[i].setOnSeekBarChangeListener(new Slider() {
+                @Override public void onStartTrackingTouch(SeekBar s) { fader.only(s, caption); }
+                @Override public void onStopTrackingTouch(SeekBar s) { fader.restoreLater(); }
                 @Override public void onProgressChanged(SeekBar s, int p, boolean user) {
                     prefs.edit().putInt(key, p).apply();
                     updateParams();
@@ -198,7 +213,7 @@ public final class MbShader {
         }
 
         box.addView(button(act, "Importar shader", new View.OnClickListener() { public void onClick(View v) {
-            dialog.dismiss();
+            close();
             Picker picker = new Picker();
             act.getFragmentManager().beginTransaction().add(picker, "mbshader").commitAllowingStateLoss();
         }}));
@@ -213,18 +228,70 @@ public final class MbShader {
             for (int i = 0; i < bars.length; i++) bars[i].setProgress(DEF[i]);
         }}));
         box.addView(button(act, "Fechar", new View.OnClickListener() { public void onClick(View v) {
-            dialog.dismiss();
+            close();
         }}));
 
         refresh.run();
-        ScrollView scroll = new ScrollView(act);
         scroll.addView(box);
-        dialog.setContentView(scroll);
-        dialog.show();
-        Window window = dialog.getWindow();
-        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);   // ver o jogo enquanto ajusta
-        window.setGravity(Gravity.BOTTOM);
-        window.setLayout(-1, act.getResources().getDisplayMetrics().heightPixels / 2);
+        int width = act.getResources().getDisplayMetrics().widthPixels;
+        int height = act.getResources().getDisplayMetrics().heightPixels;
+        FrameLayout root = new FrameLayout(act);   // toques fora do painel continuam no controle
+        root.addView(scroll, new FrameLayout.LayoutParams(
+                Math.min(width - 2 * pad, (int) (340 * density)), (int) (height * 0.7f), Gravity.CENTER));
+        act.addContentView(root, new FrameLayout.LayoutParams(-1, -1));
+        overlay = root;
+    }
+
+    private static void close() {
+        if (overlay != null && overlay.getParent() != null) {
+            ((ViewGroup) overlay.getParent()).removeView(overlay);
+        }
+        overlay = null;
+    }
+
+    /** Enquanto mexe, some tudo menos o controle em uso, para ver a imagem. */
+    private static final class Fader implements Runnable {
+        private final View panel;
+        private final ViewGroup box;
+
+        Fader(View panel, ViewGroup box) { this.panel = panel; this.box = box; }
+
+        void only(View a, View b) {
+            panel.removeCallbacks(this);
+            panel.setBackgroundColor(0);
+            for (int i = 0; i < box.getChildCount(); i++) {
+                View child = box.getChildAt(i);
+                child.setAlpha(child == a || child == b ? 1f : 0f);
+            }
+        }
+
+        void restoreLater() {
+            panel.removeCallbacks(this);
+            panel.postDelayed(this, 1000);
+        }
+
+        public void run() {
+            panel.setBackgroundColor(PANEL);
+            for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setAlpha(1f);
+        }
+    }
+
+    /** Libera a memoria de video do shader anterior (chamado na thread do OpenGL). */
+    public static void free(Object old) {
+        if (old == null) return;
+        try {
+            int[] id = new int[1];
+            id[0] = old.getClass().getField("a").getInt(old);
+            GLES20.glDeleteProgram(id[0]);
+            id[0] = old.getClass().getField("c").getInt(old);
+            if (id[0] != 0) GLES20.glDeleteFramebuffers(1, id, 0);
+            id[0] = old.getClass().getField("d").getInt(old);
+            if (id[0] != 0) GLES20.glDeleteTextures(1, id, 0);
+            id[0] = old.getClass().getField("e").getInt(old);
+            if (id[0] != 0) GLES20.glDeleteBuffers(1, id, 0);
+        } catch (Throwable t) {
+            android.util.Log.e("MbShader", "free", t);
+        }
     }
 
     private static TextView label(Activity act, String text) {
