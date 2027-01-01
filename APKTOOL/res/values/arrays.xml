@@ -118,8 +118,10 @@
     </string-array>
     <string-array name="shaders">
         <item>xbr-unico.shader</item>
+        <item>xbr-leve.shader</item>
     </string-array>
     <string-array name="shader_names">
         <item>xBR (1x a 5x)</item>
+        <item>xBR(leve) (1x a 5x)</item>
     </string-array>
 </resources>
