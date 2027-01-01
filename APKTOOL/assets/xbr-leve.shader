@@ -56,6 +56,7 @@ varying vec2 vTexCoord;
 
 const vec3 W = vec3(14.352, 28.176, 5.472);
 const float EQ = 15.0;
+const float XBR_SCALE = 3.0;
 
 float luma(vec3 c) { return dot(c, W); }
 float df(float a, float b) { return abs(a - b); }
@@ -93,7 +94,8 @@ void main() {
 	vec3 res = E;
 
 	// q.x + q.y < 1.15: fora do alcance de qualquer corte
-	if (e != f && e != h && (q.x + q.y > 1.15 || q.x + 2.0 * q.y > 1.9 || 2.0 * q.x + q.y > 1.9)) {
+	float r = 1.0 / XBR_SCALE;
+	if (XBR_SCALE > 1.6 && e != f && e != h && (q.x + q.y > 1.5 - r || q.x + 2.0 * q.y > 2.0 - r || 2.0 * q.x + q.y > 2.0 - r)) {
 		float b  = luma(T(-dy));
 		float c  = luma(T(dx - dy));
 		float d  = luma(T(-dx));
@@ -108,16 +110,16 @@ void main() {
 		float w2 = df(h,d) + df(h,i5) + df(f,i4) + df(f,b) + 4.0 * df(e,i);
 
 		if (w1 <= w2) {
-			float w = clamp((q.x + q.y - 1.55) * 2.5, 0.0, 1.0);
+			float w = clamp((q.x + q.y - 1.75 + r) * 0.5 * XBR_SCALE, 0.0, 1.0);
 			bool rule = (!eq(f,b) && !eq(f,c)) || (!eq(h,d) && !eq(h,g))
 				|| (eq(e,i) && ((!eq(f,f4) && !eq(f,i4)) || (!eq(h,h5) && !eq(h,i5))))
 				|| eq(e,g) || eq(e,c);
 			if (rule && w1 + 0.1 <= w2) {
-				w = clamp((q.x + q.y - 1.3) * 2.5, 0.0, 1.0);
+				w = clamp((q.x + q.y - 1.5 + r) * 0.5 * XBR_SCALE, 0.0, 1.0);
 				if (2.0 * df(f,g) <= df(h,c) && e != g && d != g)
-					w = max(w, clamp((q.y + 0.5 * q.x - 0.9) * 5.0, 0.0, 1.0));
+					w = max(w, clamp((q.y + 0.5 * q.x - 1.0 + 0.5 * r) * XBR_SCALE, 0.0, 1.0));
 				if (df(f,g) >= 2.0 * df(h,c) && e != c && b != c)
-					w = max(w, clamp((q.y + 2.0 * q.x - 1.8) * 2.5, 0.0, 1.0));
+					w = max(w, clamp((q.y + 2.0 * q.x - 2.0 + r) * 0.5 * XBR_SCALE, 0.0, 1.0));
 			}
 			res = mix(E, df(e,f) <= df(e,h) ? F : H, w);
 		}

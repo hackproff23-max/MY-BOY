@@ -34,7 +34,7 @@ import org.w3c.dom.Element;
 
 /** Shaders: um xBR com nivel de 1x a 5x e shaders importados pelo usuario. */
 public final class MbShader {
-    private static final String NONE = "none", XBR = "xbr-unico.shader", HQ = "hq-unico.shader", SABR = "sabr-unico.shader", EXT = "ext:", LEVEL = "sh_xbr_level";
+    private static final String NONE = "none", XBR = "xbr-unico.shader", LEVE = "xbr-leve.shader", HQ = "hq-unico.shader", SABR = "sabr-unico.shader", EXT = "ext:", LEVEL = "sh_xbr_level";
     private static final String[] KEYS = {"sh_brightness", "sh_contrast", "sh_saturation", "sh_gamma", "sh_sharpness", "sh_lcd", "sh_scanlines"};
     private static final String[] LABELS = {"Brilho", "Contraste", "Saturação", "Gamma", "Nitidez", "Grade LCD", "Scanlines"};
     private static final int[] DEF = {50, 50, 100, 50, 0, 0, 0};
@@ -83,7 +83,7 @@ public final class MbShader {
     }
 
     private static boolean escala(String name) {
-        return XBR.equals(name) || HQ.equals(name) || SABR.equals(name);
+        return XBR.equals(name) || LEVE.equals(name) || HQ.equals(name) || SABR.equals(name);
     }
 
     private static String current() {
@@ -94,6 +94,7 @@ public final class MbShader {
         ArrayList<String> list = new ArrayList<String>();
         list.add(NONE);
         list.add(XBR);
+        list.add(LEVE);
         list.add(HQ);
         list.add(SABR);
         String[] files = dir.list();
@@ -107,6 +108,7 @@ public final class MbShader {
     private static String title(String name) {
         if (NONE.equals(name)) return "Sem shader";
         if (XBR.equals(name)) return "xBR";
+        if (LEVE.equals(name)) return "xBR(leve)";
         if (HQ.equals(name)) return "HQ";
         if (SABR.equals(name)) return "SABR";
         return name.substring(EXT.length()).replace(".shader", "");
