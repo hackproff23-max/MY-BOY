@@ -46,7 +46,7 @@ jobs:
           JAR=$(ls -d $ANDROID_HOME/platforms/android-*/android.jar | sort -V | tail -1)
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           mkdir -p classes dex
-          javac -encoding utf-8 --release 8 -cp "$JAR" -d classes java/com/fastemulator/gba/MbCover.java java/com/fastemulator/gba/MbPad.java
+          javac -encoding utf-8 --release 8 -cp "$JAR" -d classes java/com/fastemulator/gba/MbCover.java java/com/fastemulator/gba/MbPad.java java/com/fastemulator/gba/MbShader.java
           $BT/d8 --min-api 23 --lib "$JAR" --output dex $(find classes -name '*.class')
           if unzip -l unsigned.apk | grep -q classes2.dex; then echo "classes2.dex ja existe"; exit 1; fi
           cp dex/classes.dex classes2.dex

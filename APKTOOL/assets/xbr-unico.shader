@@ -39,7 +39,7 @@
 	}
 ]]></vertex>
 
-<fragment filter="nearest" output_width="300%" output_height="300%"><![CDATA[
+<fragment filter="nearest" output_width="500%" output_height="500%"><![CDATA[
 #ifdef GL_ES
 precision mediump float;
 precision mediump int;
@@ -57,11 +57,6 @@ const float XBR_SCALE = 3.0;
 const float lv2_cf    = 2.0;
 
 // ---------- ajustes de imagem (mude estes valores como quiser) ----------
-const float brightness  = 1.08; // 1.0 = neutro
-const float contrast    = 1.22; // 1.0 = neutro
-const float saturation  = 1.18; // 1.0 = neutro
-const float sharpness   = 0.02; // 0.0 = neutro (desligado)
-const float lcd_amount  = 0.10; // 0.0 = neutro (desligado)
 // -------------------------------------------------------------------------
 
 const float coef          = 2.0;
@@ -283,24 +278,8 @@ void mbMain() {
 
 	// Nitidez (unsharp mask simples usando os vizinhos diretos)
 	vec3 blur = (B + D + F + H) * 0.25;
-	res = res + (res - blur) * sharpness;
+	res = res + (res - blur) * SHARPNESS;
  }
-
-	// Brilho
-	res *= brightness;
-
-	// Contraste
-	res = (res - 0.5) * contrast + 0.5;
-
-	// Saturação
-	float gray = dot(res, vec3(0.299, 0.587, 0.114));
-	res = mix(vec3(gray), res, saturation);
-
-	// Efeito LCD (grade de subpixels/linhas)
-	vec2 pixelPos = gl_FragCoord.xy;
-	float gridX = 1.0 - lcd_amount * step(1.0, mod(pixelPos.x, 2.0));
-	float gridY = 1.0 - lcd_amount * step(1.0, mod(pixelPos.y, 2.0));
-	res *= gridX * gridY;
 
 	res = clamp(res, 0.0, 1.0);
 

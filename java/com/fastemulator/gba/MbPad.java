@@ -85,6 +85,7 @@ public final class MbPad extends View {
 
     /** Chamado no fim do EmulatorActivity.onCreate. */
     public static void attach(final Activity act) {
+        MbShader.attach(act);
         try {
             final MbPad view = new MbPad(act);
             Class<?> cu = Class.forName("cu");

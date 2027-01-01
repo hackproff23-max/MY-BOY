@@ -99,7 +99,7 @@
 
     move-result-object v7
 
-    invoke-virtual {v7, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    invoke-static {v7, v1}, Lcom/fastemulator/gba/MbShader;->open(Landroid/content/res/AssetManager;Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v8
 

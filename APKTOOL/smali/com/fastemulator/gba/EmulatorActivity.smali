@@ -864,11 +864,7 @@
 
     if-ne p1, v0, :sm_not
 
-    new-instance v1, Lcom/fastemulator/gba/ShaderMenu;
-
-    invoke-direct {v1, p0}, Lcom/fastemulator/gba/ShaderMenu;-><init>(Lcom/fastemulator/gba/EmulatorActivity;)V
-
-    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/fastemulator/gba/MbShader;->show(Landroid/app/Activity;)V
 
     return-void
 
