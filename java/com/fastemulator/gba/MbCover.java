@@ -248,6 +248,48 @@ public final class MbCover {
         }
     }
 
+    /** Botão +: mostra as opções no centro da tela. */
+    public static void addMenu(final Activity a, final View anchor) {
+        android.widget.PopupMenu source = new android.widget.PopupMenu(a, anchor);
+        final android.view.Menu menu = source.getMenu();
+        source.getMenuInflater().inflate(
+                a.getResources().getIdentifier("romlist_import", "menu", a.getPackageName()), menu);
+        String[] titles = new String[menu.size()];
+        for (int i = 0; i < titles.length; i++) titles[i] = String.valueOf(menu.getItem(i).getTitle());
+        new AlertDialog.Builder(a, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                .setItems(titles, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        choose(a, anchor, menu.getItem(w));
+                    }
+                }).show();
+    }
+
+    /** Entrega a opção ao mesmo código que o menu antigo usava. */
+    private static void choose(Activity a, View anchor, android.view.MenuItem item) {
+        try {
+            Class<?> popupClass = Class.forName("z40");
+            Object popup = popupClass.getConstructor(Context.class, View.class, int.class, int.class, int.class)
+                    .newInstance(a, anchor, 0, 0x7f040432, 0);
+            Class<?> actionClass = Class.forName("f90");
+            Object action = actionClass.getConstructor(a.getClass(), int.class).newInstance(a, 3);
+            popupClass.getField("c").set(popup, action);
+            Object handler = Class.forName("x1").getConstructor(Object.class, int.class).newInstance(popup, 22);
+            for (Method m : handler.getClass().getDeclaredMethods()) {
+                Class<?>[] p = m.getParameterTypes();
+                if (m.getName().equals("onMenuItemSelected")) {
+                    Object[] args = new Object[p.length];
+                    args[p.length - 1] = item;
+                    m.setAccessible(true);
+                    m.invoke(handler, args);
+                    return;
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.w("MbCover", e);
+            toast(a, "Não foi possível abrir essa opção");
+        }
+    }
+
     private static void toast(Context c, String s) {
         Toast.makeText(c, s, Toast.LENGTH_SHORT).show();
     }

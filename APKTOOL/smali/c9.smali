@@ -67,6 +67,10 @@
     goto :goto_0
 
     :cond_0
+    invoke-static {v3, p1}, Lcom/fastemulator/gba/MbCover;->addMenu(Landroid/app/Activity;Landroid/view/View;)V
+
+    return-void
+
     new-instance v2, Lz40;
 
     const v6, 0x7f040432
