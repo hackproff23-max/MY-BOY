@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/mb_p_card"
     android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <ImageView android:id="@+id/mb_thumb" android:layout_width="match_parent" android:layout_height="112dp"
+    <ImageView android:id="@+id/mb_thumb" android:layout_width="match_parent" android:layout_height="96dp"
         android:scaleType="centerCrop" android:background="@drawable/mb_p_cover" android:clipToOutline="true"
         android:src="@drawable/mb_row_pad"/>
     <TextView android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content"
