@@ -27,6 +27,17 @@ jobs:
           F=APKTOOL/smali/com/fastemulator/gba/CatAdapter.smali
           sed -i 's#^\( *\)invoke-static {p2, v4}, Lcom/fastemulator/gba/MbRow;->fill.*#&\n\n\1invoke-static {p2, v4}, Lcom/fastemulator/gba/MbCover;->attach(Landroid/view/View;Ljava/lang/Object;)V#' $F
           grep -q 'MbCover;->attach' $F
+      - name: Ligar controle touch animado
+        run: |
+          python3 - <<'PY'
+          p = 'APKTOOL/smali/com/fastemulator/gba/EmulatorActivity.smali'
+          s = open(p).read()
+          i = s.index('.method public final onCreate(')
+          r = s.index('    return-void', i)
+          assert r < s.index('.end method', i)
+          hook = '    invoke-static {p0}, Lcom/fastemulator/gba/MbPad;->attach(Landroid/app/Activity;)V\n\n'
+          open(p, 'w').write(s[:r] + hook + s[r:])
+          PY
       - name: Compilar com apktool
         run: |
           java -jar apktool.jar b APKTOOL -o unsigned.apk
@@ -35,7 +46,7 @@ jobs:
           JAR=$(ls -d $ANDROID_HOME/platforms/android-*/android.jar | sort -V | tail -1)
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           mkdir -p classes dex
-          javac -encoding utf-8 --release 8 -cp "$JAR" -d classes java/com/fastemulator/gba/MbCover.java
+          javac -encoding utf-8 --release 8 -cp "$JAR" -d classes java/com/fastemulator/gba/MbCover.java java/com/fastemulator/gba/MbPad.java
           $BT/d8 --min-api 23 --lib "$JAR" --output dex $(find classes -name '*.class')
           if unzip -l unsigned.apk | grep -q classes2.dex; then echo "classes2.dex ja existe"; exit 1; fi
           cp dex/classes.dex classes2.dex
